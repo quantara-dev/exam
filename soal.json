@@ -216,23 +216,23 @@
     "discussion": "Hari 1: xy + 2y(x + 50.000) = 3xy + 100.000y.\nHari 2: 2xy + y(x + 50.000) = 3xy + 50.000y.\nTotal = 6xy + 150.000y = 3y(2x + 50.000) (Jawaban C)."
   },
   {
-    "id": "soal-13",
-    "number": 13,
-    "element": "Aljabar",
-    "subElement": "Fungsi",
-    "type": "PG",
-    "points": 10,
-    "text": "Andi dan Budi menggunakan layanan taksi daring dengan tarif linear (biaya awal/buka pintu ditambah biaya per km).\n• Perjalanan 4 km oleh Andi membayar Rp38.000,00.\n• Perjalanan 7 km oleh Budi membayar Rp56.000,00.\nKedua tarif tersebut sudah dipotong subsidi transportasi sebesar Rp10.000,00.\n\nJika \\(x\\) menyatakan jarak tempuh dalam km dan \\(f(x)\\) rumus fungsi total biaya akhir setelah dipotong subsidi, rumus fungsi yang paling tepat adalah…",
-    "image": "images/soal-13.png",
-    "options": [
-      { "id": "opt-a", "text": "\\(f(x) = 6.000x + 4.000\\)", "image": "" },
-      { "id": "opt-b", "text": "\\(f(x) = 6.000x + 14.000\\)", "image": "" },
-      { "id": "opt-c", "text": "\\(f(x) = 9.000x + 2.000\\)", "image": "" },
-      { "id": "opt-d", "text": "\\(f(x) = 9.000x + 12.000\\)", "image": "" }
-    ],
-    "correctKey": 1,
-    "discussion": "Sebelum subsidi: T(4) = 48.000 dan T(7) = 66.000.\nGradien m = (66.000 - 48.000) / (7 - 4) = 18.000 / 3 = 6.000.\nc = 48.000 - 4(6.000) = 24.000 => T(x) = 6.000x + 24.000.\nSetelah dipotong subsidi Rp10.000: f(x) = 6.000x + 14.000 (Jawaban B)."
-  },
+  "id": "soal-13",
+  "number": 13,
+  "element": "Aljabar",
+  "subElement": "Fungsi",
+  "type": "PG",
+  "points": 10,
+  "text": "Andi dan Budi menggunakan layanan taksi daring untuk menghadiri kegiatan Olimpiade Matematika[cite: 2]. Perusahaan taksi tersebut menerapkan skema tarif linear yang terdiri atas biaya awal (tarif buka pintu) ditambah biaya per kilometer perjalanan[cite: 2].\n\nMenjelang keberangkatan, panitia memberikan kode voucher potongan (subsidi) sebesar Rp10.000,00 untuk masing-masing peserta[cite: 2]. Dengan voucher tersebut, Andi membayar sebesar Rp38.000,00 untuk perjalanan sejauh 4 km, sedangkan Budi membayar sebesar Rp56.000,00 untuk perjalanan sejauh 7 km[cite: 2].\n\nJika \\(x\\) menyatakan jarak tempuh perjalanan dalam kilometer dan \\(f(x)\\) menyatakan rumus fungsi total biaya akhir yang dibayarkan siswa setelah dipotong subsidi, rumus fungsi \\(f(x)\\) yang tepat adalah…[cite: 2]",
+  "image": "images/soal-13.png",
+  "options": [
+    { "id": "opt-a", "text": "\\(f(x) = 6.000x + 4.000\\)", "image": "" },
+    { "id": "opt-b", "text": "\\(f(x) = 6.000x + 14.000\\)", "image": "" },
+    { "id": "opt-c", "text": "\\(f(x) = 9.000x + 2.000\\)", "image": "" },
+    { "id": "opt-d", "text": "\\(f(x) = 9.000x + 12.000\\)", "image": "" }
+  ],
+  "correctKey": 1,
+  "discussion": "Misalkan fungsi tarif dasar sebelum subsidi adalah T(x) = mx + c. Karena nominal yang dibayarkan sudah dipotong voucher Rp10.000,00, maka tarif dasar aslinya adalah T(4) = 38.000 + 10.000 = 48.000 (4m + c = 48.000) dan T(7) = 56.000 + 10.000 = 66.000 (7m + c = 66.000)[cite: 2]. Dengan eliminasi: 3m = 18.000 sehingga diperoleh tarif per km m = 6.000[cite: 2]. Biaya buka pintu c = 48.000 - 4(6.000) = 24.000[cite: 2]. Maka rumus fungsi biaya akhir setelah dipotong voucher subsidi adalah f(x) = (6.000x + 24.000) - 10.000 = 6.000x + 14.000 (Jawaban B)[cite: 2]."
+},
   {
     "id": "soal-14",
     "number": 14,
@@ -258,7 +258,7 @@
     "subElement": "Barisan dan Deret",
     "type": "PG",
     "points": 10,
-    "text": "Amiril sedang bermain kelereng. Dia menyusun bola kelereng pada lantai seperti pada pola konfigurasi berikut:\n• Pola 1 = 4 kelereng\n• Pola 2 = 8 kelereng\n• Pola 3 = 12 kelereng\n\nJika Amiril menyusun kelereng hingga pola ke-10, maka jumlah seluruh kelereng yang dibutuhkan Amiril adalah…",
+    "text": "Amiril sedang bermain kelereng. Dia menyusun bola kelereng pada lantai seperti pada gambar\n• Pola 1 = 4 kelereng\n• Pola 2 = 8 kelereng\n• Pola 3 = 12 kelereng\n\nJika Amiril menyusun kelereng hingga pola ke-10, maka jumlah seluruh kelereng yang dibutuhkan Amiril adalah…",
     "image": "images/soal-15.png",
     "options": [
       { "id": "opt-a", "text": "40", "image": "" },
@@ -276,7 +276,7 @@
     "subElement": "Objek Geometri",
     "type": "PG",
     "points": 10,
-    "text": "Pada sketsa perlintasan sebidang berikut, rel kereta api dan jalan raya berpotongan membentuk sudut \\((2x + 15)^\\circ\\) dan \\((3x - 10)^\\circ\\).\n\nBesar sudut antara rel arah stasiun dan jalan raya arah permukiman, yaitu sudut \\((3x - 10)^\\circ\\), adalah…",
+    "text": "Pada sketsa perlintasan kereta api sebidang berikut, rel kereta api dan jalan raya berpotongan membentuk sudut \\((2x + 15)^\\circ\\) dan \\((3x - 10)^\\circ\\).\n\nBesar sudut antara rel arah stasiun dan jalan raya arah permukiman, yaitu sudut \\((3x - 10)^\\circ\\), adalah…",
     "image": "images/soal-16.png",
     "options": [
       { "id": "opt-a", "text": "41°", "image": "" },
@@ -320,7 +320,7 @@
       { "id": "opt-3", "text": "Besar sudut \\(\\angle AED\\) adalah 60°", "image": "" },
       { "id": "opt-4", "text": "Jumlah sudut dalam pada segitiga ADE adalah 180°", "image": "" }
     ],
-    "correctKeys": [0, 1, 2, 3],
+    "correctKeys": [0, 1, 3],
     "discussion": "DE // BC sehingga \\(\\angle ABC = \\angle ADE = 55^\\circ\\) (sehadap) dan \\(\\angle AED = \\angle ACB = 60^\\circ\\) (sehadap).\n\\(\\angle BAC = 180^\\circ - 55^\\circ - 60^\\circ = 65^\\circ\\).\nJumlah sudut segitiga ADE selalu 180°. Keempat pernyataan bernilai benar."
   },
   {
@@ -330,7 +330,7 @@
     "subElement": "Objek Geometri",
     "type": "PG",
     "points": 10,
-    "text": "Sebuah rancangan rumah memiliki atap bagian depan berbentuk segitiga sama kaki dengan lebar depan rumah 4 meter dan tinggi atap 2 meter. Kayu penyangga genting pada kedua sisi miring atap dilebihkan masing-masing sebesar 25 cm (0,25 m).\n\nJika kayu jati yang tersedia sepanjang 7 meter, kemungkinan sisa kayu setelah digunakan sebagai penyangga bagian depan atap adalah…",
+    "text": "Sebuah rancangan rumah memiliki atap bagian depan berbentuk segitiga sama kaki dengan lebar depan rumah 4 meter dan tinggi atap 2 meter seperti yang terlihat pada gambar. Kayu penyangga genting pada kedua sisi miring atap dilebihkan masing-masing sebesar 25 cm (0,25 m).\n\nJika kayu jati yang tersedia sepanjang 7 meter, kemungkinan sisa kayu setelah digunakan sebagai penyangga bagian depan atap adalah…",
     "image": "images/soal-19.jpg",
     "options": [
       { "id": "opt-a", "text": "Lebih dari 1,5 meter", "image": "" },
@@ -384,13 +384,13 @@
     "subElement": "Pengukuran",
     "type": "PG",
     "points": 10,
-    "text": "Pak Adam memiliki sebidang kebun berbentuk persegi panjang dengan luas 432 m² dan panjang 24 m seperti ditunjukkan pada gambar. Di dalam kebun tersebut terdapat kandang ayam berbentuk persegi panjang dengan salah satu sisinya berukuran 12 m.\n\nJika kebun dan kandang ayam berbentuk persegi panjang yang sebangun, luas kandang ayam adalah…",
+    "text": "Pak Adam memiliki sebidang kebun berbentuk persegi panjang dengan luas 432 m² dan panjang 24 m seperti ditunjukkan pada gambar. Di dalam kebun tersebut terdapat kandang ayam berbentuk persegi panjang dengan salah satu sisinya berukuran 12 m.\n\nJika kebun dan kandang ayam berbentuk persegi panjang yang sebangun, keliling dan luas kandang ayam berturut turut adalah ... .",
     "image": "images/soal-22.jpg",
     "options": [
-      { "id": "opt-a", "text": "108 m²", "image": "" },
-      { "id": "opt-b", "text": "192 m²", "image": "" },
-      { "id": "opt-c", "text": "216 m²", "image": "" },
-      { "id": "opt-d", "text": "288 m²", "image": "" }
+      { "id": "opt-a", "text": "42 m dan 108 m²", "image": "" },
+      { "id": "opt-b", "text": "56 m dan 192 m²", "image": "" },
+      { "id": "opt-c", "text": "84 m dan 216 m²", "image": "" },
+      { "id": "opt-d", "text": "84 m dan 288 m²", "image": "" }
     ],
     "correctKey": 1,
     "discussion": "Lebar kebun = 432 / 24 = 18 m. Kebun berukuran 24 m × 18 m.\nKesebangunan kandang (lebar 12 m bersesuaian dengan 18 m):\nPanjang kandang = (12 / 18) × 24 = 16 m.\nLuas kandang ayam = 12 × 16 = 192 m² (Jawaban B)."
@@ -492,8 +492,8 @@
     "subElement": "Peluang",
     "type": "KAT",
     "points": 10,
-    "text": "Dua pekerja memproduksi bakso:\n• Pekerja A: Bakso biasa (waktu: 5 detik per butir => 12 butir/menit)\n• Pekerja B: Bakso isi telur (waktu: 10 detik per butir => 6 butir/menit)\n\nBakso diletakkan di panci yang sama, mengapung setelah 2 menit, dan matang sempurna setelah 10 menit.\nTentukan Benar atau Salah pada setiap pernyataan berikut:",
-    "image": "",
+    "text": "Dua orang pekerja memproduksi bakso biasa dan bakso isi telur setiap harinya dengan hasil yang ditunjukkan pada tabel\n\nBakso yang baru diproduksi oleh pekerja A dan pekerja B biasanya akan langsung tenggelam dan baru mengapung diatas air yang mendidih setelah 2 menit serta matang sempurna setelah 10 menit. Diketahui bakso tersebut diletakkan secara acak pada satu panci yang sama.\nTentukan Benar atau Salah pada setiap pernyataan berikut:",
+    "image": "images/soal-28.png",
     "catLabels": ["Benar", "Salah"],
     "catRows": [
       { "id": "row-1", "text": "Jika diproduksi dalam waktu 1 menit, peluang terambilnya bakso biasa adalah \\(\\frac{2}{3}\\).", "key": 0 },
@@ -510,7 +510,7 @@
     "subElement": "Peluang",
     "type": "PG",
     "points": 10,
-    "text": "Dalam program Adiwiyata, siswa mengumpulkan botol plastik untuk didaur ulang. Dari 100 botol yang diperiksa, terdapat 35 botol yang masih layak digunakan kembali.\n\nBerdasarkan proporsi tersebut, jika terkumpul 240 botol plastik pada minggu berikutnya, perkiraan jumlah botol yang masih layak digunakan kembali adalah…",
+    "text": "Dalam program Adiwiyata, siswa mengumpulkan botol plastik untuk didaur ulang. Dari 100 botol yang diperiksa, terdapat 35 botol yang masih layak digunakan kembali.\n\nBerdasarkan proporsi tersebut, jika terkumpul 240 botol plastik pada minggu berikutnya, perkiraan jumlah botol yang masih layak digunakan akan memiliki proporsi yang sama. Berapa perkiraan jumlah botol yang masih layak digunakan kembali?",
     "image": "images/soal-29.png",
     "options": [
       { "id": "opt-a", "text": "72 botol", "image": "" },
@@ -522,21 +522,37 @@
     "discussion": "Frekuensi relatif = 35 / 100 = 0,35.\nPerkiraan = 0,35 × 240 = 84 botol (Jawaban B)."
   },
   {
-    "id": "soal-30",
-    "number": 30,
-    "element": "Data dan Peluang",
-    "subElement": "Peluang",
-    "type": "KAT",
-    "points": 10,
-    "text": "Analisis keberhasilan tendangan penalti dari 100 sampel pengamatan:\n• Sisi kanan: 32 Gol, 8 Tidak Gol (Total 40)\n• Sisi kiri: 24 Gol, 6 Tidak Gol (Total 30)\n• Tengah: 18 Gol, 12 Tidak Gol (Total 30)\nTotal: 74 Gol dan 26 Tidak Gol.\n\nBerdasarkan data tersebut, tentukan Benar atau Salah pada setiap pernyataan berikut:",
-    "image": "",
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Peluang empiris sebuah tendangan penalti menghasilkan gol berdasarkan seluruh sampel adalah 74%.", "key": 0 },
-      { "id": "row-2", "text": "Jika dilakukan 200 tendangan penalti dalam kondisi yang sebanding, jumlah gol yang diperkirakan adalah tepat 148 gol.", "key": 1 },
-      { "id": "row-3", "text": "Peluang empiris gol dari tendangan ke sisi kanan dan kiri secara keseluruhan adalah 56/70.", "key": 0 },
-      { "id": "row-4", "text": "Tendangan ke tengah memiliki peluang empiris gagal sebesar 40%, lebih tinggi daripada tendangan ke sisi kanan maupun kiri.", "key": 0 }
-    ],
-    "discussion": "1. Benar (74/100 = 74%).\n2. Salah (148 adalah nilai harapan/estimasi, bukan kepastian pasti tepat 148).\n3. Benar ((32 + 24) / (40 + 30) = 56/70 = 80%).\n4. Benar (gagal tengah = 12/30 = 40%, sedangkan kanan = 8/40 = 20% dan kiri = 6/30 = 20%)."
-  }
+  "id": "soal-30",
+  "number": 30,
+  "element": "Data dan Peluang",
+  "subElement": "Peluang",
+  "type": "KAT",
+  "points": 10,
+  "text": "Analisis Keberhasilan Tendangan Penalti:\n\nDalam sepak bola, tendangan penalti merupakan salah satu situasi yang dapat menentukan hasil pertandingan[cite: 2]. Keberhasilan tendangan dipengaruhi oleh berbagai faktor, seperti ketepatan arah tendangan, kecepatan bola, kemampuan penjaga gawang, dan tekanan psikologis pemain[cite: 2].\n\nTim analisis sebuah akademi sepak bola melakukan penelitian terhadap keberhasilan tendangan penalti untuk mengevaluasi efektivitas latihan[cite: 2]. Dari sejumlah tendangan penalti yang dilakukan dalam kondisi latihan terstandar, dipilih secara acak sampel sebanyak 100 tendangan dari beberapa pemain[cite: 2]. Hasil pengamatan disajikan pada gambar tabel berikut[cite: 2].\n\nTim kemudian menggunakan data sampel tersebut untuk memperkirakan peluang keberhasilan tendangan penalti dan menentukan strategi latihan berikutnya[cite: 2].\n\nBerdasarkan data hasil pengamatan sampel tersebut, tentukan Benar atau Salah pada setiap pernyataan berikut:[cite: 2]",
+  "image": "images/soal-30.png",
+  "catLabels": ["Benar", "Salah"],
+  "catRows": [
+    {
+      "id": "row-1",
+      "text": "Peluang empiris sebuah tendangan penalti menghasilkan gol berdasarkan seluruh sampel adalah 74%.",
+      "key": 0
+    },
+    {
+      "id": "row-2",
+      "text": "Jika dilakukan 200 tendangan penalti dalam kondisi yang sebanding, jumlah gol yang diperkirakan adalah tepat 148 gol.",
+      "key": 1
+    },
+    {
+      "id": "row-3",
+      "text": "Peluang empiris gol dari tendangan ke sisi kanan dan kiri secara keseluruhan adalah 56/70.",
+      "key": 0
+    },
+    {
+      "id": "row-4",
+      "text": "Tendangan ke tengah memiliki peluang empiris gagal sebesar 40%, lebih tinggi daripada tendangan ke sisi kanan maupun kiri.",
+      "key": 0
+    }
+  ],
+  "discussion": "1. Benar: P(Gol) = 74/100 = 74%[cite: 2].\n2. Salah: 200 × 0,74 = 148 gol adalah nilai harapan (ekspektasi/perkiraan), bukan kepastian tepat 148 gol[cite: 2].\n3. Benar: Gol kanan + kiri = 32 + 24 = 56 dari total 40 + 30 = 70 tendangan (P = 56/70)[cite: 2].\n4. Benar: Peluang gagal ke tengah adalah 12/30 = 40%, sedangkan gagal ke kanan adalah 8/40 = 20% dan ke kiri 6/30 = 20%[cite: 2]."
+}
 ]
