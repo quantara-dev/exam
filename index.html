@@ -387,7 +387,7 @@ async function handleStudentLogin() {
         }
 
         // 3. Muat turun fail statik soal.json dari Github/Netlify
-        const res = await fetch('./data/soal.json');
+        const res = await fetch('.soal.json');
         if (!res.ok) {
             throw new Error('Gagal memuat turun data soalan ujian (soal.json).');
         }
