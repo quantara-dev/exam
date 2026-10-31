@@ -913,134 +913,140 @@
         }
 
         // --- 9. PENILAIAN, RESUME, & SINKRONISASI SUPABASE ---
-        async function finishExam() {
-            examRunning = false;
-            clearInterval(timerInterval);
-            closeSubmitModal();
+// ================= SECTION: JAVASCRIPT FINISH EXAM & RESUME =================
+async function finishExam() {
+    examRunning = false;
+    clearInterval(timerInterval);
+    closeSubmitModal();
 
-            if (document.exitFullscreen) {
-                document.exitFullscreen().catch(() => {});
+    if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    document.getElementById('screen-exam').classList.add('hidden');
+    document.getElementById('screen-result').classList.remove('hidden');
+
+    let totalScore = 0;
+    let maxScore = 0;
+    let questionsStatus = {};
+    let answeredCount = 0;
+
+    const answersGridEl = document.getElementById('res-answers-grid');
+    answersGridEl.innerHTML = '';
+
+    examQuestions.forEach((q, idx) => {
+        const pts = q.points || 10;
+        maxScore += pts;
+        let status = "salah";
+        let earnedPoints = 0;
+        let studentDisplayAns = "-"; // Default jika nomor tidak dijawab
+
+        if (q.type === 'PG') {
+            const ans = answers[q.id];
+            if (ans !== undefined) {
+                studentDisplayAns = String.fromCharCode(65 + ans);
+                answeredCount++;
+                if (ans === q.correctKey) {
+                    status = "benar";
+                    earnedPoints = pts;
+                }
             }
 
-            document.getElementById('screen-exam').classList.add('hidden');
-            document.getElementById('screen-result').classList.remove('hidden');
+        } else if (q.type === 'PGK') {
+            const ans = answers[q.id] || [];
+            const keys = q.correctKeys || [];
+            if (ans.length > 0) {
+                studentDisplayAns = ans.map(i => String.fromCharCode(65 + i)).join(', ');
+                answeredCount++;
+            }
 
-            let totalScore = 0;
-            let maxScore = 0;
-            let countBenar = 0;
-            let countSebagian = 0;
-            let countSalah = 0;
-            let questionsStatus = {};
+            const trueMatches = ans.filter(k => keys.includes(k)).length;
+            const wrongMatches = ans.filter(k => !keys.includes(k)).length;
 
-            const gridEl = document.getElementById('res-status-grid');
-            gridEl.innerHTML = '';
+            if (trueMatches === keys.length && wrongMatches === 0) {
+                status = "benar";
+                earnedPoints = pts;
+            } else if (trueMatches > 0 && wrongMatches === 0) {
+                status = "sebagian";
+                earnedPoints = Math.round((trueMatches / keys.length) * pts);
+            } else if (trueMatches > wrongMatches) {
+                status = "sebagian";
+                earnedPoints = Math.max(1, Math.round(((trueMatches - wrongMatches) / keys.length) * pts));
+            }
 
-            examQuestions.forEach((q, idx) => {
-                const pts = q.points || 10;
-                maxScore += pts;
-                let status = "salah";
-                let earnedPoints = 0;
+        } else if (q.type === 'KAT' || q.type === 'PG Kategori') {
+            const ans = answers[q.id] || {};
+            const rows = q.catRows || [];
+            const answeredRows = Object.keys(ans);
+            
+            if (answeredRows.length > 0) {
+                answeredCount++;
+                // Menampilkan daftar status pilihan siswa, contoh: B, S, B, S
+                studentDisplayAns = rows.map(r => ans[r.id] !== undefined ? (ans[r.id] === 0 ? 'B' : 'S') : '-').join(', ');
+            }
 
-                if (q.type === 'PG') {
-                    const ans = answers[q.id];
-                    if (ans !== undefined && ans === q.correctKey) {
-                        status = "benar";
-                        earnedPoints = pts;
-                    }
-
-                } else if (q.type === 'PGK') {
-                    const ans = answers[q.id] || [];
-                    const keys = q.correctKeys || [];
-                    const trueMatches = ans.filter(k => keys.includes(k)).length;
-                    const wrongMatches = ans.filter(k => !keys.includes(k)).length;
-
-                    if (trueMatches === keys.length && wrongMatches === 0) {
-                        status = "benar";
-                        earnedPoints = pts;
-                    } else if (trueMatches > 0 && wrongMatches === 0) {
-                        status = "sebagian";
-                        earnedPoints = Math.round((trueMatches / keys.length) * pts);
-                    } else if (trueMatches > wrongMatches) {
-                        status = "sebagian";
-                        earnedPoints = Math.max(1, Math.round(((trueMatches - wrongMatches) / keys.length) * pts));
-                    }
-
-                } else if (q.type === 'KAT' || q.type === 'PG Kategori') {
-                    const ans = answers[q.id] || {};
-                    const rows = q.catRows || [];
-                    let rCount = 0;
-                    rows.forEach(r => {
-                        if (ans[r.id] === r.key) rCount++;
-                    });
-
-                    if (rCount === rows.length) {
-                        status = "benar";
-                        earnedPoints = pts;
-                    } else if (rCount > 0) {
-                        status = "sebagian";
-                        earnedPoints = Math.round((rCount / rows.length) * pts);
-                    }
-                }
-
-                totalScore += earnedPoints;
-                if (status === 'benar') countBenar++;
-                else if (status === 'sebagian') countSebagian++;
-                else countSalah++;
-
-                questionsStatus[q.id] = { status, score: earnedPoints };
-
-                // Kartu Status Nomor Matriks (Hijau, Kuning, Merah)
-                const gridItem = document.createElement('div');
-                let colorClass = "bg-rose-500 border-rose-600 text-white";
-                if (status === "benar") colorClass = "bg-emerald-500 border-emerald-600 text-white";
-                else if (status === "sebagian") colorClass = "bg-amber-400 border-amber-500 text-white";
-
-                gridItem.className = `h-10 rounded-xl font-extrabold text-xs flex flex-col items-center justify-center border shadow-sm ${colorClass}`;
-                gridItem.innerHTML = `<span>${idx + 1}</span><span class="text-[9px] font-normal leading-none">${earnedPoints}p</span>`;
-                gridEl.appendChild(gridItem);
+            let rCount = 0;
+            rows.forEach(r => {
+                if (ans[r.id] === r.key) rCount++;
             });
 
-            const finalScaledScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
-            
-            // Render Resume Siswa
-            document.getElementById('res-student-name').innerText = currentStudent.student_name;
-            document.getElementById('res-student-nisn').innerText = currentStudent.nisn;
-            document.getElementById('res-school-name').innerText = currentStudent.school_name;
-            
-            const now = new Date();
-            document.getElementById('res-timestamp').innerText = now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
-            
-            document.getElementById('res-score').innerText = finalScaledScore;
-            document.getElementById('stat-benar').innerText = countBenar;
-            document.getElementById('stat-sebagian').innerText = countSebagian;
-            document.getElementById('stat-salah').innerText = countSalah;
-            
-            document.getElementById('res-summary').innerText = 
-                `Total Perolehan: ${totalScore} dari ${maxScore} Poin (${examQuestions.length} Butir Soal)`;
-            document.getElementById('disp-violation-status').innerText = `${violations} Kali`;
-
-            // Kirim ke Supabase dengan Jitter (Anti-Spike 12.000 Siswa)
-            const randomDelay = Math.floor(Math.random() * 3000);
-            setTimeout(async () => {
-                if (!currentStudent) return;
-                try {
-                    await supabaseClient.from('exam_submissions').insert([
-                        {
-                            npsn: currentStudent.npsn,
-                            nisn: currentStudent.nisn,
-                            student_name: currentStudent.student_name,
-                            score: finalScaledScore,
-                            questions_status: questionsStatus,
-                            raw_answers: answers,
-                            violations_count: violations
-                        }
-                    ]);
-                } catch (e) {
-                    console.error("Gagal merekam data ke Supabase:", e);
-                }
-            }, randomDelay);
+            if (rCount === rows.length) {
+                status = "benar";
+                earnedPoints = pts;
+            } else if (rCount > 0) {
+                status = "sebagian";
+                earnedPoints = Math.round((rCount / rows.length) * pts);
+            }
         }
 
+        totalScore += earnedPoints;
+        questionsStatus[q.id] = { status, score: earnedPoints };
+
+        // Render Kotak Resume Netral (Warna abu-abu/slate, tanpa indikator benar/salah)
+        const itemBox = document.createElement('div');
+        itemBox.className = "p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between";
+        itemBox.innerHTML = `
+            <span class="font-extrabold text-xs text-slate-500">No. ${idx + 1}</span>
+            <span class="font-extrabold text-xs text-purple-700 bg-purple-100/70 px-2.5 py-0.5 rounded-lg font-mono">${escapeHtml(studentDisplayAns)}</span>
+        `;
+        answersGridEl.appendChild(itemBox);
+    });
+
+    const finalScaledScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+    
+    // Isi Informasi Siswa & Skor
+    document.getElementById('res-student-name').innerText = currentStudent.student_name;
+    document.getElementById('res-student-nisn').innerText = currentStudent.nisn;
+    document.getElementById('res-school-name').innerText = currentStudent.school_name;
+    
+    const now = new Date();
+    document.getElementById('res-timestamp').innerText = now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+    
+    document.getElementById('res-score').innerText = finalScaledScore;
+    document.getElementById('res-answered-total').innerText = `${answeredCount} / ${examQuestions.length} Terjawab`;
+    document.getElementById('disp-violation-status').innerText = `${violations} Kali`;
+
+    // Pengiriman Nilai & Jawaban ke Supabase (Dengan jeda acak anti-spike)
+    const randomDelay = Math.floor(Math.random() * 3000);
+    setTimeout(async () => {
+        if (!currentStudent) return;
+        try {
+            await supabaseClient.from('exam_submissions').insert([
+                {
+                    npsn: currentStudent.npsn,
+                    nisn: currentStudent.nisn,
+                    student_name: currentStudent.student_name,
+                    score: finalScaledScore,
+                    questions_status: questionsStatus,
+                    raw_answers: answers,
+                    violations_count: violations
+                }
+            ]);
+        } catch (e) {
+            console.error("Gagal merekam data ke Supabase:", e);
+        }
+    }, randomDelay);
+}
         function escapeHtml(text) {
             if (!text) return '';
             return String(text)
