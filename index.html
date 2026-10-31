@@ -273,18 +273,24 @@
             <!-- Box Butir Soal (8 Kolom) -->
             <div class="lg:col-span-8 glass-card rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between min-h-[520px]">
                 <div>
-                    <!-- Header Nomor & Badge Tipe -->
+                    <!-- Header Nomor & Badge Tipe (Poin disembunyikan) -->
                     <div class="flex items-center justify-between border-b pb-3 mb-5 border-slate-100">
                         <span id="st-q-number" class="font-extrabold text-slate-800 text-sm sm:text-base">Soal Nomor 1</span>
                         <div class="flex items-center space-x-2">
                             <span id="st-q-badge" class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700 uppercase tracking-wide">PG</span>
-                            <span id="st-q-points" class="text-xs text-slate-400 font-bold">10 Poin</span>
+                            
+                            <!-- Elemen poin diberi class hidden -->
+                            <span id="st-q-points" class="hidden text-xs text-slate-400 font-bold"></span>
                         </div>
                     </div>
-
-                    <!-- Gambar Lampiran Soal -->
-                    <div id="st-q-image-box" class="hidden mb-4 border border-slate-200/80 rounded-2xl p-2 bg-white max-w-md mx-auto shadow-sm">
-                        <img id="st-q-image" src="" alt="Gambar Soal" class="rounded-xl max-h-64 w-auto object-contain mx-auto">
+                    
+                    <!-- Gambar Lampiran Soal (Bisa diklik untuk diperbesar) -->
+                    <div id="st-q-image-box" class="hidden mb-4 border border-slate-200/80 rounded-2xl p-2 bg-white max-w-md mx-auto shadow-sm group relative cursor-pointer" onclick="openImageModal(document.getElementById('st-q-image').src)">
+                        <img id="st-q-image" src="" alt="Gambar Soal" class="rounded-xl max-h-64 w-auto object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.02]">
+                        <div class="absolute bottom-3 right-3 bg-slate-900/70 hover:bg-slate-900 text-white text-[10px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm flex items-center gap-1 shadow">
+                            <i class="fas fa-magnifying-glass-plus"></i>
+                            <span>Klik untuk perbesar</span>
+                        </div>
                     </div>
 
                     <!-- Teks Soal (Render KaTeX) -->
@@ -1056,5 +1062,17 @@ async function finishExam() {
                 .replace(/'/g, "&#039;");
         }
     </script>
+
+<!-- ================= MODAL PRATINJAU GAMBAR (LIGHTBOX ZOOM) ================= -->
+<div id="image-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out no-print" onclick="closeImageModal()">
+    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
+        <button type="button" onclick="closeImageModal()" class="absolute -top-12 right-0 text-white/80 hover:text-white text-2xl font-bold bg-white/10 hover:bg-white/20 w-10 h-10 rounded-full flex items-center justify-center transition">
+            <i class="fas fa-xmark"></i>
+        </button>
+        <img id="image-modal-content" src="" alt="Perbesar Gambar" class="rounded-2xl max-h-[85vh] w-auto max-w-full object-contain shadow-2xl border border-white/20 cursor-default" onclick="event.stopPropagation()">
+        <p class="text-xs text-white/70 mt-3 font-medium">Klik di mana saja di luar gambar untuk menutup</p>
+    </div>
+</div>
+    
 </body>
 </html>
