@@ -332,68 +332,88 @@
             }
         }
 
-        // --- 4. LOGIN & VERIFIKASI SISWA DI SUPABASE ---
-        async function handleStudentLogin() {
-            const npsn = document.getElementById('inp-npsn').value.trim();
-            const nisn = document.getElementById('inp-nisn').value.trim();
-            const errBox = document.getElementById('login-error');
-            const btnSpinner = document.getElementById('btn-login-spinner');
-            const btnText = document.getElementById('btn-login-text');
+// --- 4. LOGIN & VERIFIKASI SISWA DI SUPABASE ---
+async function handleStudentLogin() {
+    const npsn = document.getElementById('inp-npsn').value.trim();
+    const nisn = document.getElementById('inp-nisn').value.trim();
+    const errBox = document.getElementById('login-error');
+    const btnSpinner = document.getElementById('btn-login-spinner');
+    const btnText = document.getElementById('btn-login-text');
 
-            errBox.classList.add('hidden');
-            if (!npsn || !nisn) {
-                errBox.innerText = 'Sila masukkan kedua-dua NPSN Sekolah dan NISN Siswa!';
-                errBox.classList.remove('hidden');
-                return;
-            }
+    errBox.classList.add('hidden');
+    if (!npsn || !nisn) {
+        errBox.innerText = 'Sila masukkan kedua-dua NPSN Sekolah dan NISN Siswa!';
+        errBox.classList.remove('hidden');
+        return;
+    }
 
-            btnSpinner.classList.remove('hidden');
-            btnText.innerText = 'Mengesahkan...';
+    btnSpinner.classList.remove('hidden');
+    btnText.innerText = 'Mengesahkan...';
 
-            try {
-                // 1. Semak padanan data siswa di jadual students Supabase
-                const { data: studentData, error: studentErr } = await supabaseClient
-                    .from('students')
-                    .select('*, schools(school_name)')
-                    .eq('npsn', npsn)
-                    .eq('nisn', nisn)
-                    .maybeSingle();
+    try {
+        // 1. Kueri langsung ke tabel students tanpa join relasi (jauh lebih stabil)
+        const { data: studentData, error: studentErr } = await supabaseClient
+            .from('students')
+            .select('*')
+            .eq('npsn', npsn)
+            .eq('nisn', nisn)
+            .maybeSingle();
 
-                if (studentErr || !studentData) {
-                    throw new Error('Data siswa atau sekolah tidak dijumpai. Sila periksa NPSN dan NISN anda.');
-                }
-
-                currentStudent = studentData;
-
-                // 2. Muat turun fail statik soal.json dari Github/Netlify
-                const res = await fetch('./data/soal.json');
-                if (!res.ok) {
-                    throw new Error('Gagal memuat turun data soalan ujian (soal.json).');
-                }
-                examQuestions = await res.json();
-
-                // 3. Masuk ke Paparan Ujian
-                document.getElementById('disp-s-name').innerText = currentStudent.student_name;
-                const schoolName = currentStudent.schools?.school_name || currentStudent.npsn;
-                document.getElementById('disp-s-identity').innerText = `${schoolName} | NISN: ${currentStudent.nisn}`;
-
-                requestFullscreen();
-                document.getElementById('screen-login').classList.add('hidden');
-                document.getElementById('screen-exam').classList.remove('hidden');
-
-                examRunning = true;
-                renderNav();
-                loadQ(0);
-                startTimer();
-
-            } catch (err) {
-                errBox.innerText = err.message;
-                errBox.classList.remove('hidden');
-            } finally {
-                btnSpinner.classList.add('hidden');
-                btnText.innerText = 'Masuk & Mulakan Ujian';
-            }
+        // Tampilkan detail log di Console browser jika ada eror teknis
+        if (studentErr) {
+            console.error("Supabase Error Details:", studentErr);
+            throw new Error(`Ralat pangkalan data: ${studentErr.message}`);
         }
+
+        if (!studentData) {
+            throw new Error('Data siswa tidak dijumpai. Sila periksa NPSN dan NISN anda.');
+        }
+
+        currentStudent = studentData;
+
+        // 2. Kueri opsional untuk mengambil nama sekolah jika diperlukan
+        let schoolName = currentStudent.npsn;
+        try {
+            const { data: schoolData } = await supabaseClient
+                .from('schools')
+                .select('school_name')
+                .eq('npsn', npsn)
+                .maybeSingle();
+            if (schoolData && schoolData.school_name) {
+                schoolName = schoolData.school_name;
+            }
+        } catch (e) {
+            console.warn("Nama sekolah tidak dapat dimuat, menggunakan NPSN.");
+        }
+
+        // 3. Muat turun fail statik soal.json dari Github/Netlify
+        const res = await fetch('./data/soal.json');
+        if (!res.ok) {
+            throw new Error('Gagal memuat turun data soalan ujian (soal.json).');
+        }
+        examQuestions = await res.json();
+
+        // 4. Masuk ke Paparan Ujian
+        document.getElementById('disp-s-name').innerText = currentStudent.student_name;
+        document.getElementById('disp-s-identity').innerText = `${schoolName} | NISN: ${currentStudent.nisn}`;
+
+        requestFullscreen();
+        document.getElementById('screen-login').classList.add('hidden');
+        document.getElementById('screen-exam').classList.remove('hidden');
+
+        examRunning = true;
+        renderNav();
+        loadQ(0);
+        startTimer();
+
+    } catch (err) {
+        errBox.innerText = err.message;
+        errBox.classList.remove('hidden');
+    } finally {
+        btnSpinner.classList.add('hidden');
+        btnText.innerText = 'Masuk & Mulakan Ujian';
+    }
+}
 
         // --- 5. KAWALAN FULLSCREEN & ANTI-CURANG ---
         function requestFullscreen() {
