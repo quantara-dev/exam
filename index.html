@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <!-- =========================================================================
+         [HEADER & ASSETS] Meta, Font Plus Jakarta Sans, Icons, Tailwind, KaTeX, Supabase
+         ========================================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Try Out TKA Matematika - MGMP SMP Kota Malang</title>
@@ -20,6 +23,9 @@
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- =========================================================================
+         [CSS STYLES] Glassmorphism & Print Media Setup
+         ========================================================================= -->
     <style>
         * {
             user-select: none;
@@ -33,7 +39,7 @@
             overflow-x: hidden;
         }
 
-        /* Ambient Glow Background Glassmorphism */
+        /* Ambient Glow Glassmorphism */
         .bg-glow-1 {
             position: fixed;
             top: -20%;
@@ -80,6 +86,7 @@
             margin: 0.5em 0 !important;
         }
 
+        /* Penyesuaian Cetak / Unduh PDF */
         @media print {
             body {
                 background: white !important;
@@ -103,11 +110,13 @@
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased" oncontextmenu="return false;">
 
-    <!-- Latar Belakang Gradasi Halus -->
+    <!-- Background Ornamen Gradasi -->
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
 
-    <!-- ================= MODAL PERINGATAN FULLSCREEN & KELUAR WINDOW ================= -->
+    <!-- =========================================================================
+         [SECTION: MODAL PERINGATAN FULLSCREEN & ANTI-CURANG]
+         ========================================================================= -->
     <div id="fs-warning" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 no-print">
         <div class="glass-card bg-slate-900/90 border border-slate-700/80 rounded-[2.5rem] max-w-md w-full p-8 text-center shadow-2xl text-white">
             <div class="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-3xl flex items-center justify-center mx-auto mb-4 text-3xl font-black border border-amber-500/30">
@@ -128,14 +137,16 @@
         </div>
     </div>
 
-    <!-- ================= MODAL KONFIRMASI PENGUMPULAN ================= -->
+    <!-- =========================================================================
+         [SECTION: MODAL KONFIRMASI PENGUMPULAN]
+         ========================================================================= -->
     <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="glass-card rounded-[2.5rem] max-w-md w-full p-7 shadow-2xl space-y-4">
             <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto text-xl">
                 <i class="fas fa-cloud-arrow-up"></i>
             </div>
             <h3 class="text-base font-extrabold text-slate-800 text-center">Konfirmasi Kirim Jawaban</h3>
-            <p class="text-xs text-slate-500 text-center">Pastikan semua butir soal telah diperiksa kembali sebelum dikirimkan ke server.</p>
+            <p class="text-xs text-slate-500 text-center">Pastikan semua butir soal telah diperiksa kembali sebelum dikirimkan ke sistem.</p>
             
             <div class="grid grid-cols-3 gap-2 py-2 text-center text-xs">
                 <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -165,15 +176,16 @@
         </div>
     </div>
 
-    <!-- ================= 1. LOGIN SCREEN (MODERN GLASSMORPHISM) ================= -->
+    <!-- =========================================================================
+         [SECTION: 1. SCREEN LOGIN & PENDAFTARAN SISWA]
+         ========================================================================= -->
     <div id="screen-login" class="flex-1 flex items-center justify-center p-4">
         <div class="w-full max-w-md glass-card rounded-[2.5rem] p-8 relative overflow-hidden my-auto">
             
-            <!-- Aksen Kilau Internal Card -->
             <div class="absolute -top-24 -right-24 w-48 h-48 bg-pink-400/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- Logo & Penyelenggara -->
+            <!-- Header Branding MGMP -->
             <div class="text-center mb-6">
                 <div class="w-16 h-16 bg-gradient-to-tr from-violet-600 via-purple-600 to-pink-500 rounded-2xl mx-auto flex items-center justify-center text-white shadow-xl shadow-pink-500/20 mb-3 transform hover:rotate-6 transition-transform">
                     <i class="fas fa-graduation-cap text-2xl"></i>
@@ -182,10 +194,10 @@
                 <p class="text-slate-500 text-xs mt-1 font-semibold">MGMP Matematika SMP Kota Malang</p>
             </div>
 
-            <!-- Form Autentikasi Siswa -->
-            <div class="space-y-4">
+            <!-- 1.A. FORM LOGIN UTAMA -->
+            <div id="box-login" class="space-y-4">
                 
-                <!-- Autocomplete Pemilihan Sekolah Berdasarkan NPSN & Nama -->
+                <!-- Autocomplete Sekolah -->
                 <div class="relative">
                     <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Asal Sekolah</label>
                     <div class="relative">
@@ -196,11 +208,10 @@
                             class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
                         <input type="hidden" id="selectedNpsn" value="">
                     </div>
-                    <!-- Dropdown List Hasil Pencarian Sekolah -->
                     <div id="schoolDropdown" class="absolute left-0 right-0 mt-1 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto z-50 hidden divide-y divide-slate-100 text-xs font-medium"></div>
                 </div>
 
-                <!-- Input NISN Siswa -->
+                <!-- Input NISN -->
                 <div>
                     <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">NISN / ID Peserta</label>
                     <div class="relative">
@@ -210,6 +221,14 @@
                         <input type="text" id="inp-nisn" placeholder="Masukkan 10 digit NISN Anda..."
                             class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
                     </div>
+                </div>
+
+                <!-- Opsi Ingat ID Saya -->
+                <div class="flex items-center px-1">
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-600 text-xs font-semibold">
+                        <input type="checkbox" id="chk-remember-me" class="w-4 h-4 rounded text-purple-600 focus:ring-purple-500 border-slate-300">
+                        <span>Ingat ID saya</span>
+                    </label>
                 </div>
 
                 <!-- Petunjuk Singkat -->
@@ -224,7 +243,7 @@
                     </ul>
                 </div>
 
-                <!-- Pesan Kesalahan Login -->
+                <!-- Pesan Eror Login -->
                 <div id="login-error" class="hidden text-xs text-rose-600 font-bold bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center"></div>
 
                 <!-- Tombol Submit Login -->
@@ -232,9 +251,81 @@
                     <span id="btn-login-text">Verifikasi & Mulai Ujian</span>
                     <span id="btn-login-spinner" class="hidden animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
                 </button>
+
+                <!-- Tautan Buka Pendaftaran -->
+                <p class="text-center text-xs text-slate-500 font-medium pt-1">
+                    Belum punya ID? 
+                    <button type="button" onclick="toggleFormAuth('register')" class="text-purple-600 font-extrabold hover:underline">
+                        Daftar
+                    </button>
+                </p>
             </div>
 
-            <!-- Footer Keamanan -->
+            <!-- 1.B. FORM PENDAFTARAN SISWA MANDIRI -->
+            <div id="box-register" class="hidden space-y-4">
+                <div class="border-b pb-2 mb-2 border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Pendaftaran Peserta Ujian</span>
+                    <button type="button" onclick="toggleFormAuth('login')" class="text-xs text-slate-400 hover:text-purple-600 font-bold">
+                        <i class="fas fa-arrow-left mr-1"></i> Batal
+                    </button>
+                </div>
+
+                <!-- Autocomplete Sekolah Pendaftaran -->
+                <div class="relative">
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Asal Sekolah</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-school text-purple-400"></i>
+                        </div>
+                        <input type="text" id="regSchoolInput" placeholder="Ketik nama sekolah atau NPSN..." autocomplete="off" oninput="filterRegSchoolOptions(this.value)"
+                            class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
+                        <input type="hidden" id="regSelectedNpsn" value="">
+                    </div>
+                    <div id="regSchoolDropdown" class="absolute left-0 right-0 mt-1 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto z-50 hidden divide-y divide-slate-100 text-xs font-medium"></div>
+                </div>
+
+                <!-- Input NISN Baru -->
+                <div>
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">NISN / ID Peserta</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-fingerprint text-purple-400"></i>
+                        </div>
+                        <input type="text" id="reg-nisn" placeholder="Contoh: 0081112222" maxlength="15"
+                            class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Input Nama Lengkap Siswa -->
+                <div>
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Nama Lengkap Siswa</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-purple-400"></i>
+                        </div>
+                        <input type="text" id="reg-name" placeholder="Nama lengkap sesuai rapor..."
+                            class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
+                    </div>
+                </div>
+
+                <div id="reg-error" class="hidden text-xs text-rose-600 font-bold bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center"></div>
+                <div id="reg-success" class="hidden text-xs text-emerald-700 font-bold bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-center"></div>
+
+                <!-- Tombol Simpan & Daftar -->
+                <button id="btn-register" onclick="handleStudentRegister()" class="w-full py-3.5 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-500 hover:opacity-95 text-white font-bold rounded-2xl text-xs tracking-wide shadow-lg shadow-purple-500/25 transition active:scale-[0.98] flex items-center justify-center space-x-2">
+                    <span id="btn-reg-text">Simpan & Daftar</span>
+                    <span id="btn-reg-spinner" class="hidden animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+                </button>
+
+                <!-- Tautan Kembali Sederhana -->
+                <p class="text-center text-xs text-slate-500 font-medium pt-1">
+                    <button type="button" onclick="toggleFormAuth('login')" class="text-purple-600 font-extrabold hover:underline">
+                        Kembali ke Login
+                    </button>
+                </p>
+            </div>
+
+            <!-- Footer Keamanan Browser -->
             <div class="mt-6 pt-4 border-t border-white/60 flex items-center gap-3">
                 <div class="bg-white/80 p-2 rounded-xl text-purple-500 text-xs shadow-sm">
                     <i class="fas fa-shield-halved"></i>
@@ -246,10 +337,12 @@
         </div>
     </div>
 
-    <!-- ================= 2. EXAM SCREEN ================= -->
+    <!-- =========================================================================
+         [SECTION: 2. SCREEN EXAM / LEMBAR UJIAN AKTIF]
+         ========================================================================= -->
     <div id="screen-exam" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col space-y-4">
         
-        <!-- Header Siswa & Timer -->
+        <!-- Header Siswa & Timer Countdown -->
         <div class="glass-card rounded-[2rem] p-4 sm:p-5 flex items-center justify-between shadow-sm">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 bg-gradient-to-tr from-violet-600 to-pink-500 rounded-2xl flex items-center justify-center text-white shadow-md">
@@ -273,18 +366,16 @@
             <!-- Box Butir Soal (8 Kolom) -->
             <div class="lg:col-span-8 glass-card rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between min-h-[520px]">
                 <div>
-                    <!-- Header Nomor & Badge Tipe (Poin disembunyikan) -->
+                    <!-- Header Nomor & Badge Tipe Soal (Poin disembunyikan untuk siswa) -->
                     <div class="flex items-center justify-between border-b pb-3 mb-5 border-slate-100">
                         <span id="st-q-number" class="font-extrabold text-slate-800 text-sm sm:text-base">Soal Nomor 1</span>
                         <div class="flex items-center space-x-2">
                             <span id="st-q-badge" class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700 uppercase tracking-wide">PG</span>
-                            
-                            <!-- Elemen poin diberi class hidden -->
                             <span id="st-q-points" class="hidden text-xs text-slate-400 font-bold"></span>
                         </div>
                     </div>
-                    
-                    <!-- Gambar Lampiran Soal (Bisa diklik untuk diperbesar) -->
+
+                    <!-- Gambar Lampiran Soal (Interaktif: Klik untuk Memperbesar) -->
                     <div id="st-q-image-box" class="hidden mb-4 border border-slate-200/80 rounded-2xl p-2 bg-white max-w-md mx-auto shadow-sm group relative cursor-pointer" onclick="openImageModal(document.getElementById('st-q-image').src)">
                         <img id="st-q-image" src="" alt="Gambar Soal" class="rounded-xl max-h-64 w-auto object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.02]">
                         <div class="absolute bottom-3 right-3 bg-slate-900/70 hover:bg-slate-900 text-white text-[10px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm flex items-center gap-1 shadow">
@@ -296,11 +387,11 @@
                     <!-- Teks Soal (Render KaTeX) -->
                     <div id="st-q-text" class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6 font-medium"></div>
 
-                    <!-- Opsi Jawaban -->
+                    <!-- Wadah Opsi Pilihan Jawaban -->
                     <div id="st-q-options" class="space-y-3"></div>
                 </div>
 
-                <!-- Footer Navigasi -->
+                <!-- Footer Navigasi Antar Nomor -->
                 <div class="pt-5 border-t border-slate-100 mt-6">
                     <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center w-full">
                         <button id="btn-st-prev" onclick="navQuestion(-1)" class="w-full h-12 px-3 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm">
@@ -328,10 +419,10 @@
                     <span id="nav-answered-counter" class="text-xs font-bold text-purple-600">0 / 0 Terjawab</span>
                 </div>
 
-                <!-- Grid Kotak Nomor -->
+                <!-- Grid Kotak Nomor Soal -->
                 <div id="st-nav-grid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1 py-1"></div>
 
-                <!-- Legenda Status -->
+                <!-- Legenda Status Warna Tombol Soal -->
                 <div class="pt-3 border-t border-slate-100 space-y-2">
                     <p class="font-extrabold text-slate-400 text-[10px] uppercase tracking-wider">Status Nomor:</p>
                     <div class="grid grid-cols-2 gap-y-2 gap-x-2 text-slate-600 text-[11px] font-medium">
@@ -363,69 +454,86 @@
         </div>
     </div>
 
-    <!-- ================= SECTION: 3. RESULT SCREEN (RESUME BERSIH) ================= -->
-<div id="screen-result" class="hidden flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6">
-    <div class="glass-card rounded-[2.5rem] p-6 sm:p-8 my-6 space-y-6 print-card">
-        
-        <!-- Header Kartu Bukti Ujian -->
-        <div class="text-center pb-4 border-b border-slate-200">
-            <div class="w-14 h-14 bg-gradient-to-tr from-emerald-400 to-teal-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl font-black shadow-lg shadow-teal-500/20">
-                <i class="fas fa-check"></i>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">KARTU HASIL TRY OUT TKA MATEMATIKA</h2>
-            <p class="text-xs text-slate-500 mt-1 font-semibold">MGMP Matematika SMP Kota Malang</p>
-        </div>
-
-        <!-- Detail Data Peserta -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white/70 p-4 rounded-2xl border border-white">
-            <div class="space-y-1">
-                <p><span class="text-slate-400 font-medium">Nama Siswa:</span> <b id="res-student-name" class="text-slate-800 text-sm"></b></p>
-                <p><span class="text-slate-400 font-medium">NISN:</span> <b id="res-student-nisn" class="text-slate-800"></b></p>
-            </div>
-            <div class="space-y-1 sm:text-right">
-                <p><span class="text-slate-400 font-medium">Asal Sekolah:</span> <b id="res-school-name" class="text-slate-800"></b></p>
-                <p><span class="text-slate-400 font-medium">Waktu Selesai:</span> <span id="res-timestamp" class="text-slate-600 font-mono font-medium"></span></p>
-            </div>
-        </div>
-
-        <!-- Nilai / Skor Akhir -->
-        <div class="bg-gradient-to-br from-violet-50 via-purple-50 to-pink-50 border border-purple-100 p-6 rounded-3xl text-center shadow-sm">
-            <span class="text-xs font-extrabold text-purple-700 uppercase tracking-widest block mb-1">Skor Akhir Siswa</span>
-            <div id="res-score" class="text-6xl font-black text-purple-700 my-1">0</div>
-            <p class="text-xs text-slate-500 font-semibold">Skala Penilaian: 0 - 100</p>
-        </div>
-
-        <!-- Resume Pilihan Jawaban Siswa (Tanpa Indikator Benar/Salah) -->
-        <div class="bg-white/80 rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b pb-3 border-slate-100">
-                <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-2">
-                    <i class="fas fa-list-check text-purple-600"></i>
-                    <span>Resume Jawaban yang Dipilih</span>
-                </h3>
-                <span id="res-answered-total" class="text-xs font-bold text-slate-500">30 Butir Soal</span>
+    <!-- =========================================================================
+         [SECTION: 3. SCREEN RESULT / RESUME BERSIH & CETAK PDF]
+         ========================================================================= -->
+    <div id="screen-result" class="hidden flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6">
+        <div class="glass-card rounded-[2.5rem] p-6 sm:p-8 my-6 space-y-6 print-card">
+            
+            <!-- Header Kartu Bukti Ujian -->
+            <div class="text-center pb-4 border-b border-slate-200">
+                <div class="w-14 h-14 bg-gradient-to-tr from-emerald-400 to-teal-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl font-black shadow-lg shadow-teal-500/20">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">KARTU HASIL TRY OUT TKA MATEMATIKA</h2>
+                <p class="text-xs text-slate-500 mt-1 font-semibold">MGMP Matematika SMP Kota Malang</p>
             </div>
 
-            <!-- Grid 30 Nomor Jawaban Siswa -->
-            <div id="res-answers-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
-        </div>
+            <!-- Detail Data Peserta -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white/70 p-4 rounded-2xl border border-white">
+                <div class="space-y-1">
+                    <p><span class="text-slate-400 font-medium">Nama Siswa:</span> <b id="res-student-name" class="text-slate-800 text-sm"></b></p>
+                    <p><span class="text-slate-400 font-medium">NISN:</span> <b id="res-student-nisn" class="text-slate-800"></b></p>
+                </div>
+                <div class="space-y-1 sm:text-right">
+                    <p><span class="text-slate-400 font-medium">Asal Sekolah:</span> <b id="res-school-name" class="text-slate-800"></b></p>
+                    <p><span class="text-slate-400 font-medium">Waktu Selesai:</span> <span id="res-timestamp" class="text-slate-600 font-mono font-medium"></span></p>
+                </div>
+            </div>
 
-        <!-- Footer: Catatan Pelanggaran & Tombol Cetak PDF -->
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
-            <p class="text-xs text-slate-500 font-medium">
-                Catatan Pelanggaran: <b id="disp-violation-status" class="text-slate-700 font-bold">0 Kali</b>
-            </p>
+            <!-- Nilai / Skor Akhir -->
+            <div class="bg-gradient-to-br from-violet-50 via-purple-50 to-pink-50 border border-purple-100 p-6 rounded-3xl text-center shadow-sm">
+                <span class="text-xs font-extrabold text-purple-700 uppercase tracking-widest block mb-1">Skor Akhir Siswa</span>
+                <div id="res-score" class="text-6xl font-black text-purple-700 my-1">0</div>
+                <p class="text-xs text-slate-500 font-semibold">Skala Penilaian: 0 - 100</p>
+            </div>
 
-            <div class="flex gap-2 w-full sm:w-auto no-print">
-                <button onclick="window.print()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-violet-600 to-pink-500 hover:opacity-95 text-white rounded-2xl font-bold text-xs shadow-lg shadow-purple-500/25 transition flex items-center justify-center space-x-2">
-                    <i class="fas fa-file-pdf"></i>
-                    <span>Unduh / Cetak Bukti PDF</span>
-                </button>
+            <!-- Resume Pilihan Jawaban Siswa (Tanpa Indikator Benar/Salah) -->
+            <div class="bg-white/80 rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+                    <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-2">
+                        <i class="fas fa-list-check text-purple-600"></i>
+                        <span>Resume Jawaban yang Dipilih</span>
+                    </h3>
+                    <span id="res-answered-total" class="text-xs font-bold text-slate-500">30 Butir Soal</span>
+                </div>
+
+                <!-- Grid 30 Nomor Jawaban Siswa -->
+                <div id="res-answers-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <!-- Footer: Catatan Pelanggaran & Tombol Cetak PDF -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+                <p class="text-xs text-slate-500 font-medium">
+                    Catatan Pelanggaran: <b id="disp-violation-status" class="text-slate-700 font-bold">0 Kali</b>
+                </p>
+
+                <div class="flex gap-2 w-full sm:w-auto no-print">
+                    <button onclick="window.print()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-violet-600 to-pink-500 hover:opacity-95 text-white rounded-2xl font-bold text-xs shadow-lg shadow-purple-500/25 transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Unduh / Cetak Bukti PDF</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-    <!-- ================= JAVASCRIPT ENGINE ================= -->
+    <!-- =========================================================================
+         [SECTION: MODAL PRATINJAU GAMBAR / LIGHTBOX ZOOM]
+         ========================================================================= -->
+    <div id="image-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out no-print" onclick="closeImageModal()">
+        <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
+            <button type="button" onclick="closeImageModal()" class="absolute -top-12 right-0 text-white/80 hover:text-white text-2xl font-bold bg-white/10 hover:bg-white/20 w-10 h-10 rounded-full flex items-center justify-center transition">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <img id="image-modal-content" src="" alt="Perbesar Gambar" class="rounded-2xl max-h-[85vh] w-auto max-w-full object-contain shadow-2xl border border-white/20 cursor-default" onclick="event.stopPropagation()">
+            <p class="text-xs text-white/70 mt-3 font-medium">Klik di mana saja di luar gambar untuk menutup</p>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         [JAVASCRIPT ENGINE]
+         ========================================================================= -->
     <script>
         // --- 1. KONFIGURASI SUPABASE ---
         const SUPABASE_URL = "https://nzbuaukqssdaihbpndke.supabase.co";
@@ -444,11 +552,13 @@
         let violations = 0;
         let currentStudent = null;
 
-        // Ambil data sekolah saat halaman pertama kali dimuat
+        // Inisialisasi saat halaman selesai dimuat
         document.addEventListener('DOMContentLoaded', () => {
             loadSchoolList();
+            restoreSavedStudentId();
         });
 
+        // Memuat Data Sekolah dari Database Supabase
         async function loadSchoolList() {
             try {
                 const { data, error } = await supabaseClient
@@ -463,7 +573,21 @@
             }
         }
 
-        // Filter Dropdown Sekolah
+        // Fitur "Ingat ID Saya" melalui LocalStorage
+        function restoreSavedStudentId() {
+            const savedNpsn = localStorage.getItem('to_tka_npsn');
+            const savedNisn = localStorage.getItem('to_tka_nisn');
+            const savedSchoolName = localStorage.getItem('to_tka_school_name');
+
+            if (savedNpsn && savedNisn) {
+                document.getElementById('selectedNpsn').value = savedNpsn;
+                document.getElementById('inp-nisn').value = savedNisn;
+                document.getElementById('schoolSearchInput').value = savedSchoolName || savedNpsn;
+                document.getElementById('chk-remember-me').checked = true;
+            }
+        }
+
+        // --- 3. FILTER DROPDOWN AUTOCOMPLETE SEKOLAH ---
         function filterSchoolOptions(query) {
             const dropdown = document.getElementById('schoolDropdown');
             const hiddenNpsn = document.getElementById('selectedNpsn');
@@ -501,37 +625,148 @@
             dropdown.classList.remove('hidden');
         }
 
-        // --- 3. AUTO RENDER KATEX FORMULAS ---
-        function renderMath() {
-            const examArea = document.getElementById('screen-exam');
-            const target = (examArea && !examArea.classList.contains('hidden')) ? examArea : document.body;
+        function filterRegSchoolOptions(query) {
+            const dropdown = document.getElementById('regSchoolDropdown');
+            const hiddenNpsn = document.getElementById('regSelectedNpsn');
+            dropdown.innerHTML = '';
             
-            if (window.renderMathInElement) {
-                renderMathInElement(target, {
-                    delimiters: [
-                        { left: '$$', right: '$$', display: true },
-                        { left: '\\[', right: '\\]', display: true },
-                        { left: '\\(', right: '\\)', display: false },
-                        { left: '$', right: '$', display: false }
-                    ],
-                    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-                    throwOnError: false
-                });
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                dropdown.classList.add('hidden');
+                hiddenNpsn.value = '';
+                return;
+            }
+
+            const filtered = schoolList.filter(s => 
+                s.school_name.toLowerCase().includes(q) || s.npsn.includes(q)
+            );
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = `<div class="p-3 text-slate-400 text-center">Sekolah tidak ditemukan</div>`;
+                dropdown.classList.remove('hidden');
+                return;
+            }
+
+            filtered.forEach(s => {
+                const item = document.createElement('div');
+                item.className = "p-3 hover:bg-purple-50 cursor-pointer flex justify-between items-center transition";
+                item.innerHTML = `<span>${escapeHtml(s.school_name)}</span><span class="text-[10px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">${s.npsn}</span>`;
+                item.onclick = () => {
+                    document.getElementById('regSchoolInput').value = s.school_name;
+                    hiddenNpsn.value = s.npsn;
+                    dropdown.classList.add('hidden');
+                };
+                dropdown.appendChild(item);
+            });
+
+            dropdown.classList.remove('hidden');
+        }
+
+        // Beralih Antara Box Login & Box Pendaftaran
+        function toggleFormAuth(view) {
+            const boxLogin = document.getElementById('box-login');
+            const boxRegister = document.getElementById('box-register');
+
+            if (view === 'register') {
+                boxLogin.classList.add('hidden');
+                boxRegister.classList.remove('hidden');
+            } else {
+                boxRegister.classList.add('hidden');
+                boxLogin.classList.remove('hidden');
             }
         }
 
-        // --- 4. VERIFIKASI LOGIN SISWA ---
+        // --- 4. VERIFIKASI PENDAFTARAN SISWA MANDIRI ---
+        async function handleStudentRegister() {
+            let npsn = document.getElementById('regSelectedNpsn').value.trim();
+            const schoolText = document.getElementById('regSchoolInput').value.trim();
+            const nisn = document.getElementById('reg-nisn').value.trim();
+            const studentName = document.getElementById('reg-name').value.trim();
+            
+            const errBox = document.getElementById('reg-error');
+            const succBox = document.getElementById('reg-success');
+            const btnSpinner = document.getElementById('btn-reg-spinner');
+            const btnText = document.getElementById('btn-reg-text');
+
+            errBox.classList.add('hidden');
+            succBox.classList.add('hidden');
+
+            if (!npsn && schoolText) {
+                const match = schoolList.find(s => s.npsn === schoolText || s.school_name.toLowerCase() === schoolText.toLowerCase());
+                if (match) npsn = match.npsn;
+            }
+
+            if (!npsn) {
+                errBox.innerText = 'Silakan pilih Asal Sekolah dari daftar dropdown!';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (!nisn || !studentName) {
+                errBox.innerText = 'NISN dan Nama Lengkap wajib diisi!';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            btnSpinner.classList.remove('hidden');
+            btnText.innerText = 'Menyimpan...';
+
+            try {
+                // Cek ketersediaan NISN
+                const { data: existingStudent } = await supabaseClient
+                    .from('students')
+                    .select('nisn')
+                    .eq('npsn', npsn)
+                    .eq('nisn', nisn)
+                    .maybeSingle();
+
+                if (existingStudent) {
+                    throw new Error('NISN sudah terdaftar. Silakan langsung masuk di menu utama.');
+                }
+
+                // Masukkan data siswa baru
+                const { error: insertErr } = await supabaseClient
+                    .from('students')
+                    .insert([{ npsn, nisn, student_name: studentName }]);
+
+                if (insertErr) {
+                    throw new Error(`Gagal menyimpan data: ${insertErr.message}`);
+                }
+
+                succBox.innerText = 'Pendaftaran berhasil! Memuat ulang halaman login...';
+                succBox.classList.remove('hidden');
+
+                // Simpan ID otomatis jika diinginkan
+                localStorage.setItem('to_tka_npsn', npsn);
+                localStorage.setItem('to_tka_nisn', nisn);
+                localStorage.setItem('to_tka_school_name', schoolText);
+
+                // Reload halaman otomatis kembali ke tampilan login yang segar
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+
+            } catch (err) {
+                errBox.innerText = err.message;
+                errBox.classList.remove('hidden');
+            } finally {
+                btnSpinner.classList.add('hidden');
+                btnText.innerText = 'Simpan & Daftar';
+            }
+        }
+
+        // --- 5. VERIFIKASI LOGIN SISWA ---
         async function handleStudentLogin() {
             let npsn = document.getElementById('selectedNpsn').value.trim();
             const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
             const nisn = document.getElementById('inp-nisn').value.trim();
+            const rememberMe = document.getElementById('chk-remember-me').checked;
+            
             const errBox = document.getElementById('login-error');
             const btnSpinner = document.getElementById('btn-login-spinner');
             const btnText = document.getElementById('btn-login-text');
 
             errBox.classList.add('hidden');
 
-            // Fallback jika siswa langsung mengetik NPSN di kolom input
             if (!npsn && schoolSearchText) {
                 const match = schoolList.find(s => s.npsn === schoolSearchText || s.school_name.toLowerCase() === schoolSearchText.toLowerCase());
                 if (match) npsn = match.npsn;
@@ -548,7 +783,7 @@
             btnText.innerText = 'Memverifikasi...';
 
             try {
-                // 1. Kueri tabel students
+                // 1. Kueri data siswa
                 const { data: studentData, error: studentErr } = await supabaseClient
                     .from('students')
                     .select('*')
@@ -562,7 +797,7 @@
                 }
 
                 if (!studentData) {
-                    throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat.');
+                    throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat atau silakan Daftar.');
                 }
 
                 currentStudent = studentData;
@@ -571,6 +806,17 @@
                 const schoolObj = schoolList.find(s => s.npsn === npsn);
                 currentStudent.school_name = schoolObj ? schoolObj.school_name : currentStudent.npsn;
 
+                // Simpan / Hapus ID Berdasarkan Checkbox
+                if (rememberMe) {
+                    localStorage.setItem('to_tka_npsn', npsn);
+                    localStorage.setItem('to_tka_nisn', nisn);
+                    localStorage.setItem('to_tka_school_name', currentStudent.school_name);
+                } else {
+                    localStorage.removeItem('to_tka_npsn');
+                    localStorage.removeItem('to_tka_nisn');
+                    localStorage.removeItem('to_tka_school_name');
+                }
+
                 // 2. Muat Bank Soal JSON
                 const res = await fetch('./soal.json');
                 if (!res.ok) {
@@ -578,7 +824,7 @@
                 }
                 examQuestions = await res.json();
 
-                // 3. Masuk ke Layar Pengerjaan
+                // 3. Masuk ke Layar Pengerjaan Ujian
                 document.getElementById('disp-s-name').innerText = currentStudent.student_name;
                 document.getElementById('disp-s-identity').innerText = `${currentStudent.school_name} | NISN: ${currentStudent.nisn}`;
 
@@ -600,7 +846,7 @@
             }
         }
 
-        // --- 5. KEAMANAN FULLSCREEN & DETEKSI CURANG ---
+        // --- 6. KEAMANAN FULLSCREEN & DETEKSI PELANGGARAN ---
         function requestFullscreen() {
             const doc = document.documentElement;
             if (doc.requestFullscreen) doc.requestFullscreen().catch(() => {});
@@ -650,7 +896,7 @@
             }
         });
 
-        // --- 6. TIMER UJIAN (75 MENIT) ---
+        // --- 7. PENGHITUNG WAKTU UJIAN (TIMER 75 MENIT) ---
         function startTimer() {
             timerInterval = setInterval(() => {
                 timerSeconds--;
@@ -667,7 +913,26 @@
             }, 1000);
         }
 
-        // --- 7. NAVIGASI NOMOR SOAL ---
+        // --- 8. AUTO RENDER KATEX FORMULAS ---
+        function renderMath() {
+            const examArea = document.getElementById('screen-exam');
+            const target = (examArea && !examArea.classList.contains('hidden')) ? examArea : document.body;
+            
+            if (window.renderMathInElement) {
+                renderMathInElement(target, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '\\[', right: '\\]', display: true },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // --- 9. NAVIGASI NOMOR SOAL ---
         function hasAnswer(qId) {
             const ans = answers[qId];
             if (ans === undefined || ans === null) return false;
@@ -715,13 +980,12 @@
             document.getElementById('nav-answered-counter').innerText = `${answeredCount} / ${examQuestions.length} Terjawab`;
         }
 
-        // --- 8. PEMUATAN ELEMEN SOAL ---
+        // --- 10. PEMUATAN ELEMEN BUTIR SOAL ---
         function loadQ(idx) {
             currentIdx = idx;
             const q = examQuestions[idx];
 
             document.getElementById('st-q-number').innerText = `Soal Nomor ${idx + 1} dari ${examQuestions.length}`;
-            document.getElementById('st-q-points').innerText = `${q.points || 10} Poin`;
             document.getElementById('st-q-text').innerText = q.text;
 
             const badge = document.getElementById('st-q-badge');
@@ -836,6 +1100,7 @@
             setTimeout(renderMath, 15);
         }
 
+        // Penanganan Input Jawaban
         function selPG(optIdx) {
             answers[examQuestions[currentIdx].id] = optIdx;
             renderNav();
@@ -918,140 +1183,154 @@
             document.getElementById('modal-submit').classList.add('hidden');
         }
 
-        // --- 9. PENILAIAN, RESUME, & SINKRONISASI SUPABASE ---
-// ================= SECTION: JAVASCRIPT FINISH EXAM & RESUME =================
-async function finishExam() {
-    examRunning = false;
-    clearInterval(timerInterval);
-    closeSubmitModal();
+        // --- 11. MODAL LIGHTBOX PRATINJAU GAMBAR ---
+        function openImageModal(imgSrc) {
+            if (!imgSrc) return;
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('image-modal-content');
+            modalImg.src = imgSrc;
+            modal.classList.remove('hidden');
+        }
 
-    if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-    }
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('hidden');
+            document.getElementById('image-modal-content').src = '';
+        }
 
-    document.getElementById('screen-exam').classList.add('hidden');
-    document.getElementById('screen-result').classList.remove('hidden');
+        // --- 12. PENILAIAN, RESUME JAWABAN SISWA, & SINKRONISASI KE SUPABASE ---
+        async function finishExam() {
+            examRunning = false;
+            clearInterval(timerInterval);
+            closeSubmitModal();
 
-    let totalScore = 0;
-    let maxScore = 0;
-    let questionsStatus = {};
-    let answeredCount = 0;
+            if (document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
 
-    const answersGridEl = document.getElementById('res-answers-grid');
-    answersGridEl.innerHTML = '';
+            document.getElementById('screen-exam').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
 
-    examQuestions.forEach((q, idx) => {
-        const pts = q.points || 10;
-        maxScore += pts;
-        let status = "salah";
-        let earnedPoints = 0;
-        let studentDisplayAns = "-"; // Default jika nomor tidak dijawab
+            let totalScore = 0;
+            let maxScore = 0;
+            let questionsStatus = {};
+            let answeredCount = 0;
 
-        if (q.type === 'PG') {
-            const ans = answers[q.id];
-            if (ans !== undefined) {
-                studentDisplayAns = String.fromCharCode(65 + ans);
-                answeredCount++;
-                if (ans === q.correctKey) {
-                    status = "benar";
-                    earnedPoints = pts;
+            const answersGridEl = document.getElementById('res-answers-grid');
+            answersGridEl.innerHTML = '';
+
+            examQuestions.forEach((q, idx) => {
+                const pts = q.points || 10;
+                maxScore += pts;
+                let status = "salah";
+                let earnedPoints = 0;
+                let studentDisplayAns = "-"; // Default jika nomor kosong
+
+                if (q.type === 'PG') {
+                    const ans = answers[q.id];
+                    if (ans !== undefined) {
+                        studentDisplayAns = String.fromCharCode(65 + ans);
+                        answeredCount++;
+                        if (ans === q.correctKey) {
+                            status = "benar";
+                            earnedPoints = pts;
+                        }
+                    }
+
+                } else if (q.type === 'PGK') {
+                    const ans = answers[q.id] || [];
+                    const keys = q.correctKeys || [];
+                    if (ans.length > 0) {
+                        studentDisplayAns = ans.map(i => String.fromCharCode(65 + i)).join(', ');
+                        answeredCount++;
+                    }
+
+                    // Strict PGK: Wajib semua kunci benar terpilih tanpa ada pilihan salah
+                    const isAllCorrectSelected = keys.length > 0 && 
+                                                 ans.length === keys.length && 
+                                                 ans.every(k => keys.includes(k));
+
+                    if (isAllCorrectSelected) {
+                        status = "benar";
+                        earnedPoints = pts;
+                    } else {
+                        status = "salah";
+                        earnedPoints = 0;
+                    }
+
+                } else if (q.type === 'KAT' || q.type === 'PG Kategori') {
+                    const ans = answers[q.id] || {};
+                    const rows = q.catRows || [];
+                    const answeredRows = Object.keys(ans);
+                    
+                    if (answeredRows.length > 0) {
+                        answeredCount++;
+                        studentDisplayAns = rows.map(r => ans[r.id] !== undefined ? (ans[r.id] === 0 ? 'B' : 'S') : '-').join(', ');
+                    }
+
+                    let rCount = 0;
+                    rows.forEach(r => {
+                        if (ans[r.id] === r.key) rCount++;
+                    });
+
+                    if (rCount === rows.length) {
+                        status = "benar";
+                        earnedPoints = pts;
+                    } else if (rCount > 0) {
+                        status = "sebagian";
+                        earnedPoints = Math.round((rCount / rows.length) * pts);
+                    }
                 }
-            }
 
-        } else if (q.type === 'PGK') {
-            const ans = answers[q.id] || [];
-            const keys = q.correctKeys || [];
-            if (ans.length > 0) {
-                studentDisplayAns = ans.map(i => String.fromCharCode(65 + i)).join(', ');
-                answeredCount++;
-            }
+                totalScore += earnedPoints;
+                questionsStatus[q.id] = { status, score: earnedPoints };
 
-            // Aturan PGK Mutlak: Seluruh opsi benar wajib tercentang dan tidak boleh ada opsi salah yang tercentang
-            const isAllCorrectSelected = keys.length > 0 && 
-                                         ans.length === keys.length && 
-                                         ans.every(k => keys.includes(k));
-
-            if (isAllCorrectSelected) {
-                status = "benar";
-                earnedPoints = pts;
-            } else {
-                status = "salah";
-                earnedPoints = 0; // Tidak berlaku benar sebagian
-            }
-
-        } else if (q.type === 'KAT' || q.type === 'PG Kategori') {
-            const ans = answers[q.id] || {};
-            const rows = q.catRows || [];
-            const answeredRows = Object.keys(ans);
-            
-            if (answeredRows.length > 0) {
-                answeredCount++;
-                // Menampilkan daftar status pilihan siswa, contoh: B, S, B, S
-                studentDisplayAns = rows.map(r => ans[r.id] !== undefined ? (ans[r.id] === 0 ? 'B' : 'S') : '-').join(', ');
-            }
-
-            let rCount = 0;
-            rows.forEach(r => {
-                if (ans[r.id] === r.key) rCount++;
+                // Render Kartu Resume Jawaban Siswa (Bersih & Netral)
+                const itemBox = document.createElement('div');
+                itemBox.className = "p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between";
+                itemBox.innerHTML = `
+                    <span class="font-extrabold text-xs text-slate-500">No. ${idx + 1}</span>
+                    <span class="font-extrabold text-xs text-purple-700 bg-purple-100/70 px-2.5 py-0.5 rounded-lg font-mono">${escapeHtml(studentDisplayAns)}</span>
+                `;
+                answersGridEl.appendChild(itemBox);
             });
 
-            if (rCount === rows.length) {
-                status = "benar";
-                earnedPoints = pts;
-            } else if (rCount > 0) {
-                status = "sebagian";
-                earnedPoints = Math.round((rCount / rows.length) * pts);
-            }
-        }
+            const finalScaledScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+            
+            // Tampilkan Data Resume Siswa
+            document.getElementById('res-student-name').innerText = currentStudent.student_name;
+            document.getElementById('res-student-nisn').innerText = currentStudent.nisn;
+            document.getElementById('res-school-name').innerText = currentStudent.school_name;
+            
+            const now = new Date();
+            document.getElementById('res-timestamp').innerText = now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+            
+            document.getElementById('res-score').innerText = finalScaledScore;
+            document.getElementById('res-answered-total').innerText = `${answeredCount} / ${examQuestions.length} Terjawab`;
+            document.getElementById('disp-violation-status').innerText = `${violations} Kali`;
 
-        totalScore += earnedPoints;
-        questionsStatus[q.id] = { status, score: earnedPoints };
-
-        // Render Kotak Resume Netral (Warna abu-abu/slate, tanpa indikator benar/salah)
-        const itemBox = document.createElement('div');
-        itemBox.className = "p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between";
-        itemBox.innerHTML = `
-            <span class="font-extrabold text-xs text-slate-500">No. ${idx + 1}</span>
-            <span class="font-extrabold text-xs text-purple-700 bg-purple-100/70 px-2.5 py-0.5 rounded-lg font-mono">${escapeHtml(studentDisplayAns)}</span>
-        `;
-        answersGridEl.appendChild(itemBox);
-    });
-
-    const finalScaledScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
-    
-    // Isi Informasi Siswa & Skor
-    document.getElementById('res-student-name').innerText = currentStudent.student_name;
-    document.getElementById('res-student-nisn').innerText = currentStudent.nisn;
-    document.getElementById('res-school-name').innerText = currentStudent.school_name;
-    
-    const now = new Date();
-    document.getElementById('res-timestamp').innerText = now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
-    
-    document.getElementById('res-score').innerText = finalScaledScore;
-    document.getElementById('res-answered-total').innerText = `${answeredCount} / ${examQuestions.length} Terjawab`;
-    document.getElementById('disp-violation-status').innerText = `${violations} Kali`;
-
-    // Pengiriman Nilai & Jawaban ke Supabase (Dengan jeda acak anti-spike)
-    const randomDelay = Math.floor(Math.random() * 3000);
-    setTimeout(async () => {
-        if (!currentStudent) return;
-        try {
-            await supabaseClient.from('exam_submissions').insert([
-                {
-                    npsn: currentStudent.npsn,
-                    nisn: currentStudent.nisn,
-                    student_name: currentStudent.student_name,
-                    score: finalScaledScore,
-                    questions_status: questionsStatus,
-                    raw_answers: answers,
-                    violations_count: violations
+            // Kirim Rekap Data ke Supabase (Dengan jitter acak anti-spike)
+            const randomDelay = Math.floor(Math.random() * 3000);
+            setTimeout(async () => {
+                if (!currentStudent) return;
+                try {
+                    await supabaseClient.from('exam_submissions').insert([
+                        {
+                            npsn: currentStudent.npsn,
+                            nisn: currentStudent.nisn,
+                            student_name: currentStudent.student_name,
+                            score: finalScaledScore,
+                            questions_status: questionsStatus,
+                            raw_answers: answers,
+                            violations_count: violations
+                        }
+                    ]);
+                } catch (e) {
+                    console.error("Gagal merekam data ke Supabase:", e);
                 }
-            ]);
-        } catch (e) {
-            console.error("Gagal merekam data ke Supabase:", e);
+            }, randomDelay);
         }
-    }, randomDelay);
-}
+
         function escapeHtml(text) {
             if (!text) return '';
             return String(text)
@@ -1061,35 +1340,6 @@ async function finishExam() {
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
         }
-
-    // ================= KONTROL MODAL PRATINJAU GAMBAR =================
-function openImageModal(imgSrc) {
-    if (!imgSrc) return;
-    const modal = document.getElementById('image-modal');
-    const modalImg = document.getElementById('image-modal-content');
-    modalImg.src = imgSrc;
-    modal.classList.remove('hidden');
-}
-
-function closeImageModal() {
-    const modal = document.getElementById('image-modal');
-    modal.classList.add('hidden');
-    document.getElementById('image-modal-content').src = '';
-}
     </script>
-
-<!-- ================= MODAL PRATINJAU GAMBAR (LIGHTBOX ZOOM) ================= -->
-<div id="image-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out no-print" onclick="closeImageModal()">
-    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
-        <button type="button" onclick="closeImageModal()" class="absolute -top-12 right-0 text-white/80 hover:text-white text-2xl font-bold bg-white/10 hover:bg-white/20 w-10 h-10 rounded-full flex items-center justify-center transition">
-            <i class="fas fa-xmark"></i>
-        </button>
-        <img id="image-modal-content" src="" alt="Perbesar Gambar" class="rounded-2xl max-h-[85vh] w-auto max-w-full object-contain shadow-2xl border border-white/20 cursor-default" onclick="event.stopPropagation()">
-        <p class="text-xs text-white/70 mt-3 font-medium">Klik di mana saja di luar gambar untuk menutup</p>
-    </div>
-</div>
-
-    
-    
 </body>
 </html>
