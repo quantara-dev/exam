@@ -3,26 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Try Out TKA Matematika</title>
+    <title>Try Out TKA Matematika - MGMP SMP Kota Malang</title>
+    
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            700: '#1d4ed8',
-                            800: '#1e3a8a',
-                            900: '#172554'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
-    <!-- KaTeX CSS & JS -->
+    <!-- KaTeX CSS & JS (Synchronous Load agar formula matematika render seketika) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
@@ -36,9 +26,48 @@
             -webkit-user-select: none;
         }
         body {
-            background-color: #f1f5f9;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* Ambient Glow Background Glassmorphism */
+        .bg-glow-1 {
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 70vw;
+            height: 70vw;
+            background: linear-gradient(135deg, #a5b4fc, #e879f9);
+            filter: blur(120px);
+            opacity: 0.45;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-glow-2 {
+            position: fixed;
+            bottom: -20%;
+            right: -20%;
+            width: 70vw;
+            height: 70vw;
+            background: linear-gradient(135deg, #f472b6, #818cf8);
+            filter: blur(120px);
+            opacity: 0.45;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.07);
+        }
+
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -51,7 +80,6 @@
             margin: 0.5em 0 !important;
         }
 
-        /* Styling khusus Cetak / Download PDF */
         @media print {
             body {
                 background: white !important;
@@ -68,29 +96,33 @@
             .print-card {
                 box-shadow: none !important;
                 border: 1px solid #cbd5e1 !important;
-                padding: 24px !important;
+                padding: 20px !important;
             }
         }
     </style>
 </head>
-<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+<body class="flex flex-col min-h-screen text-slate-800 antialiased" oncontextmenu="return false;">
 
-    <!-- ================= MODAL PERINGATAN FULLSCREEN & ANTI-CURANG ================= -->
-    <div id="fs-warning" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl text-white">
-            <div class="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl font-black shadow-inner">
-                ⚠️
+    <!-- Latar Belakang Gradasi Halus -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- ================= MODAL PERINGATAN FULLSCREEN & KELUAR WINDOW ================= -->
+    <div id="fs-warning" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 no-print">
+        <div class="glass-card bg-slate-900/90 border border-slate-700/80 rounded-[2.5rem] max-w-md w-full p-8 text-center shadow-2xl text-white">
+            <div class="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-3xl flex items-center justify-center mx-auto mb-4 text-3xl font-black border border-amber-500/30">
+                <i class="fas fa-triangle-exclamation"></i>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-amber-400 mb-2">Peringatan Integritas!</h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                Dilarang keluar dari mode fullscreen atau berpindah jendela selama ujian berlangsung.
+            <h2 class="text-xl font-extrabold text-amber-400 mb-2">Peringatan Integritas!</h2>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Anda terdeteksi keluar dari mode layar penuh atau berpindah jendela browser. Aktivitas ini terekam sebagai pelanggaran tata tertib ujian.
             </p>
-            <div class="inline-block bg-rose-500/10 border border-rose-500/30 text-rose-400 px-3 py-1.5 rounded-xl text-xs font-semibold mb-6">
-                Pelanggaran direkam: <span id="violation-count" class="font-bold">0</span> kali
+            <div class="inline-block bg-rose-500/20 border border-rose-500/30 text-rose-300 px-4 py-1.5 rounded-full text-xs font-bold mb-6">
+                Pelanggaran Tercatat: <span id="violation-count">0</span> kali
             </div>
             <div>
-                <button type="button" onclick="resumeExamFromWarning()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-xl text-sm shadow-lg transition">
-                    Kembali ke Laman Ujian
+                <button type="button" onclick="resumeExamFromWarning()" class="w-full py-3.5 bg-gradient-to-r from-violet-600 to-pink-500 hover:opacity-95 text-white font-bold rounded-2xl text-xs tracking-wide shadow-lg shadow-purple-500/25 transition">
+                    Kembali ke Layar Penuh
                 </button>
             </div>
         </div>
@@ -98,176 +130,226 @@
 
     <!-- ================= MODAL KONFIRMASI PENGUMPULAN ================= -->
     <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 class="text-lg font-bold text-slate-900 text-center">Kirimkan Jawaban</h3>
-            <p class="text-xs text-slate-600 text-center">Pastikan semua jawaban telah Anda periksa kembali sebelum dikirimkan ke sistem.</p>
+        <div class="glass-card rounded-[2.5rem] max-w-md w-full p-7 shadow-2xl space-y-4">
+            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto text-xl">
+                <i class="fas fa-cloud-arrow-up"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 text-center">Konfirmasi Kirim Jawaban</h3>
+            <p class="text-xs text-slate-500 text-center">Pastikan semua butir soal telah diperiksa kembali sebelum dikirimkan ke server.</p>
             
             <div class="grid grid-cols-3 gap-2 py-2 text-center text-xs">
-                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                    <span class="block text-[11px] text-emerald-700 font-medium">Dijawab</span>
-                    <span id="sum-modal-answered" class="text-lg font-black text-emerald-800">0</span>
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <span class="block text-[11px] text-emerald-700 font-semibold">Dijawab</span>
+                    <span id="sum-modal-answered" class="text-xl font-extrabold text-emerald-800">0</span>
                 </div>
-                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-                    <span class="block text-[11px] text-amber-700 font-medium">Ragu-ragu</span>
-                    <span id="sum-modal-ragu" class="text-lg font-black text-amber-800">0</span>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                    <span class="block text-[11px] text-amber-700 font-semibold">Ragu-ragu</span>
+                    <span id="sum-modal-ragu" class="text-xl font-extrabold text-amber-800">0</span>
                 </div>
-                <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
-                    <span class="block text-[11px] text-slate-600 font-medium">Kosong</span>
-                    <span id="sum-modal-empty" class="text-lg font-black text-slate-700">0</span>
+                <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200">
+                    <span class="block text-[11px] text-slate-600 font-semibold">Kosong</span>
+                    <span id="sum-modal-empty" class="text-xl font-extrabold text-slate-700">0</span>
                 </div>
             </div>
 
-            <div id="ragu-alert-text" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
-                ⚠️ Anda masih memiliki soal bertanda <b>Ragu-ragu</b>. Jawaban tersebut tetap akan dinilai jika telah dipilih.
+            <div id="ragu-alert-text" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-800 font-medium">
+                ⚠️ Anda masih memiliki jawaban bertanda <b>Ragu-ragu</b>. Jawaban tersebut tetap akan dinilai jika telah dipilih.
             </div>
 
             <div class="flex space-x-2 pt-2">
-                <button onclick="closeSubmitModal()" class="w-1/2 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition">Periksa Kembali</button>
-                <button id="btn-confirm-finish" onclick="finishExam()" class="w-1/2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center justify-center">
-                    <span>Ya, Kirim Jawaban</span>
+                <button onclick="closeSubmitModal()" class="w-1/2 py-3 rounded-2xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-100 transition">Periksa Lagi</button>
+                <button id="btn-confirm-finish" onclick="finishExam()" class="w-1/2 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs shadow-md transition">
+                    Ya, Kirim Sekarang
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ================= 1. LOGIN SCREEN ================= -->
+    <!-- ================= 1. LOGIN SCREEN (MODERN GLASSMORPHISM) ================= -->
     <div id="screen-login" class="flex-1 flex items-center justify-center p-4">
-        <div class="bg-white max-w-md w-full p-8 rounded-3xl shadow-xl border border-slate-200/90">
-            <div class="text-center mb-6">
-                <div class="w-14 h-14 bg-navy-800 text-white rounded-2xl flex items-center justify-center mx-auto mb-3 font-black text-xl shadow-md">
-                    CBT
-                </div>
-                <h1 class="text-xl font-bold text-slate-900 tracking-tight">Try Out TKA</h1>
-                <p class="text-xs text-slate-500 mt-1">Try Out TKA Matematika SMP</p>
-            </div>
+        <div class="w-full max-w-md glass-card rounded-[2.5rem] p-8 relative overflow-hidden my-auto">
             
+            <!-- Aksen Kilau Internal Card -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-pink-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Logo & Penyelenggara -->
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-tr from-violet-600 via-purple-600 to-pink-500 rounded-2xl mx-auto flex items-center justify-center text-white shadow-xl shadow-pink-500/20 mb-3 transform hover:rotate-6 transition-transform">
+                    <i class="fas fa-graduation-cap text-2xl"></i>
+                </div>
+                <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">Try Out TKA <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">Matematika</span></h1>
+                <p class="text-slate-500 text-xs mt-1 font-semibold">MGMP Matematika SMP Kota Malang</p>
+            </div>
+
+            <!-- Form Autentikasi Siswa -->
             <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">NPSN Sekolah</label>
-                    <input type="text" id="inp-npsn" placeholder="Masukkan NPSN Sekolah..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">NISN / ID Siswa</label>
-                    <input type="text" id="inp-nisn" placeholder="Masukkan NISN / ID Siswa..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
-                </div>
                 
-                <div class="p-3.5 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-amber-900 space-y-1">
-                    <p class="font-bold flex items-center gap-1.5">
-                        <span>📌 Petunjuk Ujian:</span>
+                <!-- Autocomplete Pemilihan Sekolah Berdasarkan NPSN & Nama -->
+                <div class="relative">
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Asal Sekolah</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-school text-purple-400"></i>
+                        </div>
+                        <input type="text" id="schoolSearchInput" placeholder="Ketik nama sekolah atau NPSN..." autocomplete="off" oninput="filterSchoolOptions(this.value)"
+                            class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
+                        <input type="hidden" id="selectedNpsn" value="">
+                    </div>
+                    <!-- Dropdown List Hasil Pencarian Sekolah -->
+                    <div id="schoolDropdown" class="absolute left-0 right-0 mt-1 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto z-50 hidden divide-y divide-slate-100 text-xs font-medium"></div>
+                </div>
+
+                <!-- Input NISN Siswa -->
+                <div>
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">NISN / ID Peserta</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-fingerprint text-purple-400"></i>
+                        </div>
+                        <input type="text" id="inp-nisn" placeholder="Masukkan 10 digit NISN Anda..."
+                            class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Petunjuk Singkat -->
+                <div class="p-3.5 bg-purple-50/70 rounded-2xl border border-purple-100 text-xs text-purple-950 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5 text-purple-800">
+                        <i class="fas fa-circle-info"></i> Petunjuk Singkat:
                     </p>
-                    <ul class="list-disc pl-4 space-y-0.5 text-[11px] text-amber-800">
-                        <li>Ujian diwajibkan dalam <b>Mode Fullscreen</b>.</li>
-                        <li>Durasi pengerjaan: <b>75 Menit</b>.</li>
-                        <li>Gunakan penanda <b>Ragu-ragu (Warna Kuning)</b> untuk soal yang perlu ditinjau.</li>
-                        <li>Dilarang me-refresh browser atau berpindah tab aplikasi.</li>
+                    <ul class="list-disc pl-4 space-y-0.5 text-[11px] text-purple-900/80">
+                        <li>Durasi pengerjaan: <b>75 Menit</b> (30 butir soal).</li>
+                        <li>Ujian diwajibkan dalam <b>Mode Layar Penuh (Fullscreen)</b>.</li>
+                        <li>Dilarang berpindah aplikasi selama ujian berlangsung.</li>
                     </ul>
                 </div>
 
-                <div id="login-error" class="hidden text-xs text-rose-600 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-200 text-center"></div>
+                <!-- Pesan Kesalahan Login -->
+                <div id="login-error" class="hidden text-xs text-rose-600 font-bold bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center"></div>
 
-                <button id="btn-login" onclick="handleStudentLogin()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center space-x-2">
-                    <span id="btn-login-text">Masuk & Mulai Ujian</span>
+                <!-- Tombol Submit Login -->
+                <button id="btn-login" onclick="handleStudentLogin()" class="w-full py-3.5 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-500 hover:opacity-95 text-white font-bold rounded-2xl text-xs tracking-wide shadow-lg shadow-purple-500/25 transition active:scale-[0.98] flex items-center justify-center space-x-2">
+                    <span id="btn-login-text">Verifikasi & Mulai Ujian</span>
                     <span id="btn-login-spinner" class="hidden animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
                 </button>
+            </div>
+
+            <!-- Footer Keamanan -->
+            <div class="mt-6 pt-4 border-t border-white/60 flex items-center gap-3">
+                <div class="bg-white/80 p-2 rounded-xl text-purple-500 text-xs shadow-sm">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <p class="text-[10px] font-medium text-slate-500 leading-relaxed">
+                    Sistem Integritas Ujian Aktif. Layar browser terkunci secara otomatis.
+                </p>
             </div>
         </div>
     </div>
 
     <!-- ================= 2. EXAM SCREEN ================= -->
     <div id="screen-exam" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col space-y-4">
+        
         <!-- Header Siswa & Timer -->
-        <div class="bg-navy-800 text-white rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-md">
-            <div>
-                <h2 id="disp-s-name" class="font-bold text-sm sm:text-base tracking-wide">Nama Siswa</h2>
-                <p id="disp-s-identity" class="text-xs text-blue-200">NPSN: - | NISN: -</p>
+        <div class="glass-card rounded-[2rem] p-4 sm:p-5 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-gradient-to-tr from-violet-600 to-pink-500 rounded-2xl flex items-center justify-center text-white shadow-md">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div>
+                    <h2 id="disp-s-name" class="font-extrabold text-sm sm:text-base text-slate-800">Nama Siswa</h2>
+                    <p id="disp-s-identity" class="text-xs text-purple-600 font-semibold">Sekolah | NISN</p>
+                </div>
             </div>
+            
             <div class="flex items-center space-x-2">
-                <span class="text-xs text-blue-200 hidden sm:inline font-medium">Sisa Waktu:</span>
-                <div class="bg-rose-600 px-3.5 py-1.5 rounded-xl font-mono font-bold text-sm sm:text-base tracking-wider shadow-inner" id="disp-timer">
+                <span class="text-xs text-slate-400 hidden sm:inline font-bold uppercase tracking-wider">Sisa Waktu:</span>
+                <div class="bg-rose-50 border border-rose-200 text-rose-600 px-4 py-2 rounded-2xl font-mono font-extrabold text-sm sm:text-base shadow-inner" id="disp-timer">
                     75:00
                 </div>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-start">
-            <!-- Question Box (8 Kolom) -->
-            <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/90 flex flex-col justify-between min-h-[500px]">
+            <!-- Box Butir Soal (8 Kolom) -->
+            <div class="lg:col-span-8 glass-card rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-between min-h-[520px]">
                 <div>
-                    <!-- Header Nomor & Tipe -->
-                    <div class="flex items-center justify-between border-b pb-3 mb-4 border-slate-100">
-                        <span id="st-q-number" class="font-bold text-navy-800 text-sm sm:text-base">Soal Nomor 1</span>
+                    <!-- Header Nomor & Badge Tipe -->
+                    <div class="flex items-center justify-between border-b pb-3 mb-5 border-slate-100">
+                        <span id="st-q-number" class="font-extrabold text-slate-800 text-sm sm:text-base">Soal Nomor 1</span>
                         <div class="flex items-center space-x-2">
-                            <span id="st-q-badge" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-100 text-blue-800 uppercase tracking-wide">PG</span>
-                            <span id="st-q-points" class="text-xs text-slate-400 font-semibold">10 Poin</span>
+                            <span id="st-q-badge" class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700 uppercase tracking-wide">PG</span>
+                            <span id="st-q-points" class="text-xs text-slate-400 font-bold">10 Poin</span>
                         </div>
                     </div>
 
-                    <!-- Lampiran Gambar Soal -->
-                    <div id="st-q-image-box" class="hidden mb-4 border border-slate-200 rounded-xl p-2 bg-slate-50 max-w-md mx-auto">
-                        <img id="st-q-image" src="" alt="Gambar Soal" class="rounded-lg max-h-64 w-auto object-contain mx-auto">
+                    <!-- Gambar Lampiran Soal -->
+                    <div id="st-q-image-box" class="hidden mb-4 border border-slate-200/80 rounded-2xl p-2 bg-white max-w-md mx-auto shadow-sm">
+                        <img id="st-q-image" src="" alt="Gambar Soal" class="rounded-xl max-h-64 w-auto object-contain mx-auto">
                     </div>
 
-                    <!-- Teks Soal -->
-                    <div id="st-q-text" class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6 font-normal"></div>
+                    <!-- Teks Soal (Render KaTeX) -->
+                    <div id="st-q-text" class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6 font-medium"></div>
 
-                    <!-- Wadah Opsi Jawaban -->
+                    <!-- Opsi Jawaban -->
                     <div id="st-q-options" class="space-y-3"></div>
                 </div>
 
-                <!-- Footer Navigasi Soal -->
+                <!-- Footer Navigasi -->
                 <div class="pt-5 border-t border-slate-100 mt-6">
                     <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center w-full">
-                        <button id="btn-st-prev" onclick="navQuestion(-1)" class="w-full h-11 px-2 sm:px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 transition flex items-center justify-center space-x-1 shadow-sm">
-                            <span class="text-sm">←</span>
+                        <button id="btn-st-prev" onclick="navQuestion(-1)" class="w-full h-12 px-3 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm">
+                            <i class="fas fa-arrow-left text-xs"></i>
                             <span>Sebelumnya</span>
                         </button>
                         
-                        <button id="btn-st-ragu" onclick="toggleRaguCurrent()" class="w-full h-11 px-2 sm:px-4 rounded-xl border border-amber-400 text-amber-700 bg-amber-50 hover:bg-amber-100 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm">
-                            <span class="text-xs sm:text-sm">🔖</span>
+                        <button id="btn-st-ragu" onclick="toggleRaguCurrent()" class="w-full h-12 px-3 rounded-2xl border border-amber-300 text-amber-700 bg-amber-50 hover:bg-amber-100 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm">
+                            <i class="fas fa-bookmark text-xs"></i>
                             <span id="ragu-label">Ragu-ragu</span>
                         </button>
 
-                        <button id="btn-st-next" onclick="navQuestion(1)" class="w-full h-11 px-2 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center space-x-1">
+                        <button id="btn-st-next" onclick="navQuestion(1)" class="w-full h-12 px-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center space-x-1.5">
                             <span id="next-label-text">Selanjutnya</span>
-                            <span class="text-sm">→</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Sidebar Nav Grid (4 Kolom) -->
-            <div class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/90 space-y-4">
-                <div class="flex items-center justify-between border-b pb-2.5 border-slate-100">
-                    <h3 class="font-bold text-slate-800 text-sm">Navigasi Soal</h3>
-                    <span id="nav-answered-counter" class="text-xs font-semibold text-slate-500">0 / 0 Terjawab</span>
+            <div class="lg:col-span-4 glass-card rounded-[2.5rem] p-6 space-y-4">
+                <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+                    <h3 class="font-extrabold text-slate-800 text-sm">Nomor Soal</h3>
+                    <span id="nav-answered-counter" class="text-xs font-bold text-purple-600">0 / 0 Terjawab</span>
                 </div>
 
-                <div id="st-nav-grid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-0.5 py-1"></div>
+                <!-- Grid Kotak Nomor -->
+                <div id="st-nav-grid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1 py-1"></div>
 
+                <!-- Legenda Status -->
                 <div class="pt-3 border-t border-slate-100 space-y-2">
-                    <p class="font-semibold text-slate-400 text-[10px] uppercase tracking-wider">Status Nomor:</p>
-                    <div class="grid grid-cols-2 gap-y-1.5 gap-x-2 text-slate-600 text-[11px]">
-                        <div class="flex items-center space-x-1.5">
-                            <span class="w-3.5 h-3.5 rounded-md bg-emerald-600 inline-block shrink-0"></span>
-                            <span>Sudah Dijawab</span>
+                    <p class="font-extrabold text-slate-400 text-[10px] uppercase tracking-wider">Status Nomor:</p>
+                    <div class="grid grid-cols-2 gap-y-2 gap-x-2 text-slate-600 text-[11px] font-medium">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 rounded-lg bg-emerald-500 inline-block shrink-0"></span>
+                            <span>Terjawab</span>
                         </div>
-                        <div class="flex items-center space-x-1.5">
-                            <span class="w-3.5 h-3.5 rounded-md bg-amber-500 inline-block shrink-0"></span>
-                            <span class="font-semibold text-amber-700">Ragu-ragu</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 rounded-lg bg-amber-400 inline-block shrink-0"></span>
+                            <span>Ragu-ragu</span>
                         </div>
-                        <div class="flex items-center space-x-1.5">
-                            <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block shrink-0"></span>
-                            <span>Belum Dijawab</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 rounded-lg bg-white border border-slate-300 inline-block shrink-0"></span>
+                            <span>Kosong</span>
                         </div>
-                        <div class="flex items-center space-x-1.5">
-                            <span class="w-3.5 h-3.5 rounded-md bg-white border-2 border-blue-600 inline-block shrink-0"></span>
-                            <span class="font-semibold text-blue-700">Sedang Aktif</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 rounded-lg bg-purple-50 border-2 border-purple-600 inline-block shrink-0"></span>
+                            <span class="font-bold text-purple-600">Aktif</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="pt-1">
-                    <button onclick="openSubmitModal()" class="w-full py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow transition">
+                <div class="pt-2">
+                    <button onclick="openSubmitModal()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white rounded-2xl font-bold text-xs shadow-md transition">
                         Selesai & Kirim Jawaban
                     </button>
                 </div>
@@ -275,86 +357,83 @@
         </div>
     </div>
 
-    <!-- ================= 3. RESULT SCREEN (RESUME & DOWNLOAD PDF) ================= -->
+    <!-- ================= 3. RESULT SCREEN (RESUME & UNDUH PDF) ================= -->
     <div id="screen-result" class="hidden flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 my-6 space-y-6 print-card">
+        <div class="glass-card rounded-[2.5rem] p-6 sm:p-8 my-6 space-y-6 print-card">
             
             <!-- Header Kartu Bukti Ujian -->
             <div class="text-center pb-4 border-b border-slate-200">
-                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl font-black shadow-inner">
-                    ✓
+                <div class="w-14 h-14 bg-gradient-to-tr from-emerald-400 to-teal-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl font-black shadow-lg shadow-teal-500/20">
+                    <i class="fas fa-check"></i>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">KARTU HASIL TRY OUT TKA MATEMATIKA</h2>
-                <p class="text-xs text-slate-500 mt-1">Bukti Partisipasi dan Resume Pengerjaan Ujian Mandiri Siswa</p>
+                <p class="text-xs text-slate-500 mt-1 font-semibold">MGMP Matematika SMP Kota Malang</p>
             </div>
 
-            <!-- Rincian Identitas Siswa -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <!-- Detail Data Peserta -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white/60 p-4 rounded-2xl border border-white">
                 <div class="space-y-1">
-                    <p><span class="text-slate-500 font-medium">Nama Siswa:</span> <b id="res-student-name" class="text-slate-800 text-sm"></b></p>
-                    <p><span class="text-slate-500 font-medium">NISN / ID:</span> <b id="res-student-nisn" class="text-slate-800"></b></p>
+                    <p><span class="text-slate-400 font-medium">Nama Siswa:</span> <b id="res-student-name" class="text-slate-800 text-sm"></b></p>
+                    <p><span class="text-slate-400 font-medium">NISN:</span> <b id="res-student-nisn" class="text-slate-800"></b></p>
                 </div>
                 <div class="space-y-1 sm:text-right">
-                    <p><span class="text-slate-500 font-medium">Asal Sekolah:</span> <b id="res-school-name" class="text-slate-800"></b></p>
-                    <p><span class="text-slate-500 font-medium">Waktu Selesai:</span> <span id="res-timestamp" class="text-slate-600 font-mono font-medium"></span></p>
+                    <p><span class="text-slate-400 font-medium">Asal Sekolah:</span> <b id="res-school-name" class="text-slate-800"></b></p>
+                    <p><span class="text-slate-400 font-medium">Waktu Selesai:</span> <span id="res-timestamp" class="text-slate-600 font-mono font-medium"></span></p>
                 </div>
             </div>
 
-            <!-- Kotak Skor Akhir & Statistik Ringkas -->
+            <!-- Ringkasan Nilai & Statistik -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                <!-- Skor Utama -->
-                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-5 rounded-2xl text-center">
-                    <span class="text-[11px] font-bold text-blue-700 uppercase tracking-widest block mb-1">Skor Akhir</span>
-                    <div id="res-score" class="text-5xl font-black text-blue-700 my-1">0</div>
-                    <span class="text-[11px] text-slate-500">Skala 0 - 100</span>
+                <div class="bg-gradient-to-br from-violet-50 to-pink-50 border border-purple-100 p-5 rounded-2xl text-center">
+                    <span class="text-[10px] font-extrabold text-purple-600 uppercase tracking-widest block mb-1">Skor Akhir</span>
+                    <div id="res-score" class="text-5xl font-black text-purple-700 my-1">0</div>
+                    <span class="text-[11px] text-slate-400 font-medium">Skala 0 - 100</span>
                 </div>
 
-                <!-- Rekap Statistik Jawaban -->
                 <div class="sm:col-span-2 grid grid-cols-3 gap-2 text-center text-xs">
                     <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
-                        <span class="block text-[11px] text-emerald-700 font-medium mb-1">Benar Penuh</span>
+                        <span class="block text-[11px] text-emerald-700 font-semibold mb-1">Benar Penuh</span>
                         <span id="stat-benar" class="text-2xl font-black text-emerald-800">0</span>
                         <span class="block text-[10px] text-emerald-600 mt-0.5">Soal</span>
                     </div>
                     <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                        <span class="block text-[11px] text-amber-700 font-medium mb-1">Benar Sebagian</span>
+                        <span class="block text-[11px] text-amber-700 font-semibold mb-1">Sebagian</span>
                         <span id="stat-sebagian" class="text-2xl font-black text-amber-800">0</span>
                         <span class="block text-[10px] text-amber-600 mt-0.5">Soal</span>
                     </div>
                     <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
-                        <span class="block text-[11px] text-rose-700 font-medium mb-1">Salah / Kosong</span>
+                        <span class="block text-[11px] text-rose-700 font-semibold mb-1">Salah / Kosong</span>
                         <span id="stat-salah" class="text-2xl font-black text-rose-800">0</span>
                         <span class="block text-[10px] text-rose-600 mt-0.5">Soal</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Rekap Matriks Status Butir Soal (Pewarnaan Hijau, Kuning, Merah) -->
-            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 text-left space-y-3">
+            <!-- Matriks Status Tiap Nomor Soal -->
+            <div class="p-5 bg-white/70 rounded-2xl border border-white space-y-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-bold text-slate-800 text-xs sm:text-sm">Matriks Hasil Tiap Butir Soal:</h3>
-                    <div class="flex items-center space-x-3 text-[11px] font-medium text-slate-600">
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Sebagian</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah / Kosong</span>
+                    <h3 class="font-extrabold text-slate-800 text-xs sm:text-sm">Matriks Hasil Tiap Butir Soal:</h3>
+                    <div class="flex items-center space-x-3 text-[11px] font-semibold text-slate-600">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-emerald-500 inline-block"></span> Benar</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-amber-400 inline-block"></span> Sebagian</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-rose-500 inline-block"></span> Salah</span>
                     </div>
                 </div>
                 
                 <div id="res-status-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
-                
-                <p id="res-summary" class="text-xs font-medium text-slate-500 pt-1 border-t border-slate-200 text-right"></p>
+                <p id="res-summary" class="text-xs font-semibold text-slate-500 pt-1 border-t border-slate-100 text-right"></p>
             </div>
 
-            <!-- Catatan Integritas & Tombol Aksi -->
+            <!-- Footer Bukti & Tombol Cetak PDF -->
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
                 <p class="text-xs text-slate-500">
-                    Status Kejujuran: <b id="disp-violation-status" class="text-slate-700">0 Pelanggaran</b>
+                    Catatan Pelanggaran: <b id="disp-violation-status" class="text-slate-700">0 Kali</b>
                 </p>
 
-                <!-- Tombol Download / Cetak PDF (Disembunyikan saat dicetak) -->
                 <div class="flex gap-2 w-full sm:w-auto no-print">
-                    <button onclick="downloadAsPDF()" class="w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white rounded-xl font-bold text-xs shadow-md transition flex items-center justify-center space-x-2">
-                        <span>📄 Unduh / Cetak Bukti PDF</span>
+                    <button onclick="window.print()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-violet-600 to-pink-500 hover:opacity-95 text-white rounded-2xl font-bold text-xs shadow-lg shadow-purple-500/25 transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Unduh / Cetak Bukti PDF</span>
                     </button>
                 </div>
             </div>
@@ -369,15 +448,73 @@
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // --- 2. GLOBAL STATE ---
+        let schoolList = [];      // Cache daftar sekolah untuk autocomplete
         let examQuestions = [];
         let currentIdx = 0;
-        let answers = {};        // { [qId]: value }
-        let doubtful = {};       // { [qId]: boolean }
+        let answers = {};
+        let doubtful = {};
         let timerSeconds = 75 * 60; // 75 Menit
         let timerInterval = null;
         let examRunning = false;
         let violations = 0;
-        let currentStudent = null; 
+        let currentStudent = null;
+
+        // Ambil data sekolah saat halaman pertama kali dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSchoolList();
+        });
+
+        async function loadSchoolList() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('schools')
+                    .select('npsn, school_name')
+                    .order('school_name', { ascending: true });
+                if (data) {
+                    schoolList = data;
+                }
+            } catch (err) {
+                console.warn("Gagal memuat list sekolah:", err);
+            }
+        }
+
+        // Filter Dropdown Sekolah
+        function filterSchoolOptions(query) {
+            const dropdown = document.getElementById('schoolDropdown');
+            const hiddenNpsn = document.getElementById('selectedNpsn');
+            dropdown.innerHTML = '';
+            
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                dropdown.classList.add('hidden');
+                hiddenNpsn.value = '';
+                return;
+            }
+
+            const filtered = schoolList.filter(s => 
+                s.school_name.toLowerCase().includes(q) || s.npsn.includes(q)
+            );
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = `<div class="p-3 text-slate-400 text-center">Sekolah tidak ditemukan</div>`;
+                dropdown.classList.remove('hidden');
+                return;
+            }
+
+            filtered.forEach(s => {
+                const item = document.createElement('div');
+                item.className = "p-3 hover:bg-purple-50 cursor-pointer flex justify-between items-center transition";
+                item.innerHTML = `<span>${escapeHtml(s.school_name)}</span><span class="text-[10px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">${s.npsn}</span>`;
+                item.onclick = () => {
+                    document.getElementById('schoolSearchInput').value = s.school_name;
+                    hiddenNpsn.value = s.npsn;
+                    dropdown.classList.add('hidden');
+                };
+                dropdown.appendChild(item);
+            });
+
+            dropdown.classList.remove('hidden');
+        }
 
         // --- 3. AUTO RENDER KATEX FORMULAS ---
         function renderMath() {
@@ -395,22 +532,29 @@
                     ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
                     throwOnError: false
                 });
-            } else {
-                setTimeout(renderMath, 100);
             }
         }
 
-        // --- 4. LOGIN & VERIFIKASI SISWA DI SUPABASE ---
+        // --- 4. VERIFIKASI LOGIN SISWA ---
         async function handleStudentLogin() {
-            const npsn = document.getElementById('inp-npsn').value.trim();
+            let npsn = document.getElementById('selectedNpsn').value.trim();
+            const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
             const nisn = document.getElementById('inp-nisn').value.trim();
             const errBox = document.getElementById('login-error');
             const btnSpinner = document.getElementById('btn-login-spinner');
             const btnText = document.getElementById('btn-login-text');
 
             errBox.classList.add('hidden');
+
+            // Fallback jika siswa langsung mengetik NPSN di kolom input
+            if (!npsn && schoolSearchText) {
+                const match = schoolList.find(s => s.npsn === schoolSearchText || s.school_name.toLowerCase() === schoolSearchText.toLowerCase());
+                if (match) npsn = match.npsn;
+                else npsn = schoolSearchText;
+            }
+
             if (!npsn || !nisn) {
-                errBox.innerText = 'Silakan masukkan NPSN Sekolah dan NISN Siswa!';
+                errBox.innerText = 'Pilih Asal Sekolah dan masukkan NISN Anda!';
                 errBox.classList.remove('hidden');
                 return;
             }
@@ -419,6 +563,7 @@
             btnText.innerText = 'Memverifikasi...';
 
             try {
+                // 1. Kueri tabel students
                 const { data: studentData, error: studentErr } = await supabaseClient
                     .from('students')
                     .select('*')
@@ -427,41 +572,30 @@
                     .maybeSingle();
 
                 if (studentErr) {
-                    console.error("Supabase Error Details:", studentErr);
-                    throw new Error(`Kesalahan basis data: ${studentErr.message}`);
+                    console.error("Supabase Error:", studentErr);
+                    throw new Error(`Koneksi database bermasalah: ${studentErr.message}`);
                 }
 
                 if (!studentData) {
-                    throw new Error('Data siswa tidak ditemukan. Periksa kembali NPSN dan NISN Anda.');
+                    throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat.');
                 }
 
                 currentStudent = studentData;
 
-                let schoolName = currentStudent.npsn;
-                try {
-                    const { data: schoolData } = await supabaseClient
-                        .from('schools')
-                        .select('school_name')
-                        .eq('npsn', npsn)
-                        .maybeSingle();
-                    if (schoolData && schoolData.school_name) {
-                        schoolName = schoolData.school_name;
-                    }
-                } catch (e) {
-                    console.warn("Nama sekolah tidak dapat dimuat, menggunakan NPSN.");
-                }
-                currentStudent.school_name = schoolName;
+                // Ambil Nama Sekolah
+                const schoolObj = schoolList.find(s => s.npsn === npsn);
+                currentStudent.school_name = schoolObj ? schoolObj.school_name : currentStudent.npsn;
 
-                // Muat file bank soal JSON
+                // 2. Muat Bank Soal JSON
                 const res = await fetch('./soal.json');
                 if (!res.ok) {
-                    throw new Error('Gagal memuat file soal ujian (soal.json).');
+                    throw new Error('Gagal memuat berkas bank soal (soal.json).');
                 }
                 examQuestions = await res.json();
 
-                // Masuk ke Halaman Pengerjaan
+                // 3. Masuk ke Layar Pengerjaan
                 document.getElementById('disp-s-name').innerText = currentStudent.student_name;
-                document.getElementById('disp-s-identity').innerText = `${schoolName} | NISN: ${currentStudent.nisn}`;
+                document.getElementById('disp-s-identity').innerText = `${currentStudent.school_name} | NISN: ${currentStudent.nisn}`;
 
                 requestFullscreen();
                 document.getElementById('screen-login').classList.add('hidden');
@@ -477,11 +611,11 @@
                 errBox.classList.remove('hidden');
             } finally {
                 btnSpinner.classList.add('hidden');
-                btnText.innerText = 'Masuk & Mulai Ujian';
+                btnText.innerText = 'Verifikasi & Mulai Ujian';
             }
         }
 
-        // --- 5. PENGENDALIAN FULLSCREEN & ANTI-CURANG ---
+        // --- 5. KEAMANAN FULLSCREEN & DETEKSI CURANG ---
         function requestFullscreen() {
             const doc = document.documentElement;
             if (doc.requestFullscreen) doc.requestFullscreen().catch(() => {});
@@ -531,7 +665,7 @@
             }
         });
 
-        // --- 6. TIMER UJIAN ---
+        // --- 6. TIMER UJIAN (75 MENIT) ---
         function startTimer() {
             timerInterval = setInterval(() => {
                 timerSeconds--;
@@ -570,24 +704,24 @@
 
                 if (isAnswered) answeredCount++;
 
-                let statusClasses = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+                let statusClasses = "bg-white text-slate-700 border-slate-200 hover:bg-slate-50";
 
                 if (isRagu) {
-                    statusClasses = "bg-amber-500 text-white font-bold border-amber-600";
+                    statusClasses = "bg-amber-400 text-white font-extrabold border-amber-500 shadow-sm";
                 } else if (isAnswered) {
-                    statusClasses = "bg-emerald-600 text-white font-bold border-emerald-700";
+                    statusClasses = "bg-emerald-500 text-white font-extrabold border-emerald-600 shadow-sm";
                 }
 
                 let activeRing = "";
                 if (isCurrent) {
                     if (!isRagu && !isAnswered) {
-                        statusClasses = "bg-blue-50 text-blue-800 border-2 border-blue-600 font-bold";
+                        statusClasses = "bg-purple-50 text-purple-700 border-2 border-purple-600 font-extrabold";
                     } else {
-                        activeRing = "ring-2 ring-blue-600 ring-offset-2";
+                        activeRing = "ring-2 ring-purple-600 ring-offset-2";
                     }
                 }
 
-                btn.className = `h-10 w-full rounded-lg text-xs font-bold border flex items-center justify-center transition duration-150 ${statusClasses} ${activeRing}`;
+                btn.className = `h-10 w-full rounded-xl text-xs font-bold border flex items-center justify-center transition duration-150 ${statusClasses} ${activeRing}`;
                 btn.innerText = i + 1;
                 btn.onclick = () => loadQ(i);
                 grid.appendChild(btn);
@@ -596,7 +730,7 @@
             document.getElementById('nav-answered-counter').innerText = `${answeredCount} / ${examQuestions.length} Terjawab`;
         }
 
-        // --- 8. PEMUATAN DETAIL SOAL ---
+        // --- 8. PEMUATAN ELEMEN SOAL ---
         function loadQ(idx) {
             currentIdx = idx;
             const q = examQuestions[idx];
@@ -607,14 +741,14 @@
 
             const badge = document.getElementById('st-q-badge');
             if (q.type === 'PG') {
-                badge.innerText = 'PG';
-                badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-100 text-blue-800 uppercase tracking-wide';
+                badge.innerText = 'Pilihan Ganda';
+                badge.className = 'px-3 py-1 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-700 uppercase tracking-wide';
             } else if (q.type === 'PGK') {
                 badge.innerText = 'PG Kompleks';
-                badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 uppercase tracking-wide';
+                badge.className = 'px-3 py-1 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700 uppercase tracking-wide';
             } else if (q.type === 'KAT' || q.type === 'PG Kategori') {
-                badge.innerText = 'PG Kategori';
-                badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wide';
+                badge.innerText = 'Benar / Salah';
+                badge.className = 'px-3 py-1 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 uppercase tracking-wide';
             }
 
             const imgBox = document.getElementById('st-q-image-box');
@@ -637,15 +771,15 @@
                     const isSel = answers[q.id] === oIdx;
 
                     const label = document.createElement('label');
-                    label.className = `flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 rounded-xl border cursor-pointer transition ${isSel ? 'border-blue-600 bg-blue-50/70 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50'}`;
+                    label.className = `flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-2xl border cursor-pointer transition ${isSel ? 'border-purple-600 bg-purple-50/80 font-bold shadow-sm' : 'border-slate-200 bg-white/70 hover:bg-white'}`;
                     
                     label.innerHTML = `
                         <div class="flex items-center space-x-3 w-full">
-                            <input type="radio" name="st_ans_pg" value="${oIdx}" ${isSel ? 'checked' : ''} onchange="selPG(${oIdx})" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
-                            <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs text-slate-700">${letter}</span>
+                            <input type="radio" name="st_ans_pg" value="${oIdx}" ${isSel ? 'checked' : ''} onchange="selPG(${oIdx})" class="w-4 h-4 text-purple-600 focus:ring-purple-500">
+                            <span class="w-7 h-7 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">${letter}</span>
                             <span class="text-sm text-slate-800 leading-snug">${escapeHtml(opt.text)}</span>
                         </div>
-                        ${opt.image ? `<img src="${opt.image}" class="h-16 w-auto rounded-lg border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0">` : ''}
+                        ${opt.image ? `<img src="${opt.image}" class="h-16 w-auto rounded-xl border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0">` : ''}
                     `;
                     optBox.appendChild(label);
                 });
@@ -657,15 +791,15 @@
                     const isSel = cur.includes(oIdx);
 
                     const label = document.createElement('label');
-                    label.className = `flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 rounded-xl border cursor-pointer transition ${isSel ? 'border-purple-600 bg-purple-50/70 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50'}`;
+                    label.className = `flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-2xl border cursor-pointer transition ${isSel ? 'border-purple-600 bg-purple-50/80 font-bold shadow-sm' : 'border-slate-200 bg-white/70 hover:bg-white'}`;
                     
                     label.innerHTML = `
                         <div class="flex items-center space-x-3 w-full">
                             <input type="checkbox" ${isSel ? 'checked' : ''} onchange="togglePGK(${oIdx})" class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500">
-                            <span class="w-7 h-7 rounded bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-xs">${letter}</span>
+                            <span class="w-7 h-7 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">${letter}</span>
                             <span class="text-sm text-slate-800 leading-snug">${escapeHtml(opt.text)}</span>
                         </div>
-                        ${opt.image ? `<img src="${opt.image}" class="h-16 w-auto rounded-lg border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0">` : ''}
+                        ${opt.image ? `<img src="${opt.image}" class="h-16 w-auto rounded-xl border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0">` : ''}
                     `;
                     optBox.appendChild(label);
                 });
@@ -676,26 +810,26 @@
                 const lbl2 = (q.catLabels && q.catLabels[1]) || 'Salah';
 
                 const tableWrap = document.createElement('div');
-                tableWrap.className = "overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-sm";
+                tableWrap.className = "overflow-x-auto border border-slate-200 rounded-2xl bg-white/80 shadow-sm";
                 tableWrap.innerHTML = `
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold border-b">
+                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-extrabold border-b">
                             <tr>
-                                <th class="p-3 w-10 text-center">No</th>
-                                <th class="p-3">Pernyataan</th>
-                                <th class="p-3 w-28 text-center text-emerald-700">${escapeHtml(lbl1)}</th>
-                                <th class="p-3 w-28 text-center text-rose-700">${escapeHtml(lbl2)}</th>
+                                <th class="p-3.5 w-10 text-center">No</th>
+                                <th class="p-3.5">Pernyataan</th>
+                                <th class="p-3.5 w-28 text-center text-emerald-700">${escapeHtml(lbl1)}</th>
+                                <th class="p-3.5 w-28 text-center text-rose-700">${escapeHtml(lbl2)}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             ${(q.catRows || []).map((r, rIdx) => `
-                                <tr class="hover:bg-slate-50">
-                                    <td class="p-3 text-center text-xs font-bold text-slate-400">${rIdx + 1}</td>
-                                    <td class="p-3 text-xs sm:text-sm text-slate-800">${escapeHtml(r.text)}</td>
-                                    <td class="p-3 text-center">
+                                <tr class="hover:bg-purple-50/40 transition">
+                                    <td class="p-3.5 text-center text-xs font-bold text-slate-400">${rIdx + 1}</td>
+                                    <td class="p-3.5 text-xs sm:text-sm text-slate-800 font-medium">${escapeHtml(r.text)}</td>
+                                    <td class="p-3.5 text-center">
                                         <input type="radio" name="cat_${r.id}" value="0" ${cur[r.id] === 0 ? 'checked' : ''} onchange="selKAT('${r.id}', 0)" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
                                     </td>
-                                    <td class="p-3 text-center">
+                                    <td class="p-3.5 text-center">
                                         <input type="radio" name="cat_${r.id}" value="1" ${cur[r.id] === 1 ? 'checked' : ''} onchange="selKAT('${r.id}', 1)" class="w-4 h-4 text-rose-600 focus:ring-rose-500">
                                     </td>
                                 </tr>
@@ -714,7 +848,7 @@
             }
 
             renderNav();
-            setTimeout(renderMath, 10);
+            setTimeout(renderMath, 15);
         }
 
         function selPG(optIdx) {
@@ -758,10 +892,10 @@
             const label = document.getElementById('ragu-label');
 
             if (isRagu) {
-                btn.className = "w-full h-11 px-2 sm:px-4 rounded-xl border border-amber-500 text-white bg-amber-500 hover:bg-amber-600 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow";
+                btn.className = "w-full h-12 px-3 rounded-2xl border border-amber-400 text-white bg-amber-400 hover:bg-amber-500 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm";
                 label.innerText = "Batal Ragu";
             } else {
-                btn.className = "w-full h-11 px-2 sm:px-4 rounded-xl border border-amber-400 text-amber-700 bg-amber-50 hover:bg-amber-100 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm";
+                btn.className = "w-full h-12 px-3 rounded-2xl border border-amber-300 text-amber-700 bg-amber-50 hover:bg-amber-100 font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-1.5 shadow-sm";
                 label.innerText = "Ragu-ragu";
             }
         }
@@ -799,7 +933,7 @@
             document.getElementById('modal-submit').classList.add('hidden');
         }
 
-        // --- 10. PENILAIAN, RESUME, & KIRIM KE SUPABASE ---
+        // --- 9. PENILAIAN, RESUME, & SINKRONISASI SUPABASE ---
         async function finishExam() {
             examRunning = false;
             clearInterval(timerInterval);
@@ -876,26 +1010,26 @@
 
                 questionsStatus[q.id] = { status, score: earnedPoints };
 
-                // Status Matriks Nomor (Hijau, Kuning, Merah)
+                // Kartu Status Nomor Matriks (Hijau, Kuning, Merah)
                 const gridItem = document.createElement('div');
                 let colorClass = "bg-rose-500 border-rose-600 text-white";
                 if (status === "benar") colorClass = "bg-emerald-500 border-emerald-600 text-white";
-                else if (status === "sebagian") colorClass = "bg-amber-500 border-amber-600 text-white";
+                else if (status === "sebagian") colorClass = "bg-amber-400 border-amber-500 text-white";
 
-                gridItem.className = `h-10 rounded-lg font-bold text-xs flex flex-col items-center justify-center border shadow-sm ${colorClass}`;
+                gridItem.className = `h-10 rounded-xl font-extrabold text-xs flex flex-col items-center justify-center border shadow-sm ${colorClass}`;
                 gridItem.innerHTML = `<span>${idx + 1}</span><span class="text-[9px] font-normal leading-none">${earnedPoints}p</span>`;
                 gridEl.appendChild(gridItem);
             });
 
             const finalScaledScore = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
             
-            // Isi Data Resume
+            // Render Resume Siswa
             document.getElementById('res-student-name').innerText = currentStudent.student_name;
             document.getElementById('res-student-nisn').innerText = currentStudent.nisn;
-            document.getElementById('res-school-name').innerText = currentStudent.school_name || currentStudent.npsn;
+            document.getElementById('res-school-name').innerText = currentStudent.school_name;
             
             const now = new Date();
-            document.getElementById('res-timestamp').innerText = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('res-timestamp').innerText = now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
             
             document.getElementById('res-score').innerText = finalScaledScore;
             document.getElementById('stat-benar').innerText = countBenar;
@@ -903,10 +1037,10 @@
             document.getElementById('stat-salah').innerText = countSalah;
             
             document.getElementById('res-summary').innerText = 
-                `Total Poin: ${totalScore} dari ${maxScore} (${examQuestions.length} Soal)`;
-            document.getElementById('disp-violation-status').innerText = `${violations} Kali Pelanggaran`;
+                `Total Perolehan: ${totalScore} dari ${maxScore} Poin (${examQuestions.length} Butir Soal)`;
+            document.getElementById('disp-violation-status').innerText = `${violations} Kali`;
 
-            // Simpan ke Supabase
+            // Kirim ke Supabase dengan Jitter (Anti-Spike 12.000 Siswa)
             const randomDelay = Math.floor(Math.random() * 3000);
             setTimeout(async () => {
                 if (!currentStudent) return;
@@ -923,14 +1057,9 @@
                         }
                     ]);
                 } catch (e) {
-                    console.error("Gagal merekam pengiriman ke Supabase:", e);
+                    console.error("Gagal merekam data ke Supabase:", e);
                 }
             }, randomDelay);
-        }
-
-        // --- 11. UNDUH / CETAK PDF ---
-        function downloadAsPDF() {
-            window.print();
         }
 
         function escapeHtml(text) {
