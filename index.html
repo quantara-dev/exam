@@ -764,7 +764,7 @@
                             <span class="w-7 h-7 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">${letter}</span>
                             <span class="text-sm text-slate-800 leading-snug">${escapeHtml(opt.text)}</span>
                         </div>
-                        ${opt.image ? `<img src="${opt.image}" class="h-16 w-auto rounded-xl border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0">` : ''}
+                        ${opt.image ? `<img src="${opt.image}" onclick="event.stopPropagation(); openImageModal(this.src)" title="Klik untuk memperbesar" class="h-16 w-auto rounded-xl border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0 cursor-zoom-in hover:opacity-90">` : ''}
                     `;
                     optBox.appendChild(label);
                 });
@@ -784,7 +784,7 @@
                             <span class="w-7 h-7 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">${letter}</span>
                             <span class="text-sm text-slate-800 leading-snug">${escapeHtml(opt.text)}</span>
                         </div>
-                        ${opt.image ? `<img src="${opt.image}" class="h-16 w-auto rounded-xl border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0">` : ''}
+                        ${opt.image ? `<img src="${opt.image}" onclick="event.stopPropagation(); openImageModal(this.src)" title="Klik untuk memperbesar" class="h-16 w-auto rounded-xl border object-contain mt-2 sm:mt-0 pl-10 sm:pl-0 cursor-zoom-in hover:opacity-90">` : ''}
                     `;
                     optBox.appendChild(label);
                 });
@@ -1061,6 +1061,21 @@ async function finishExam() {
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
         }
+
+    // ================= KONTROL MODAL PRATINJAU GAMBAR =================
+function openImageModal(imgSrc) {
+    if (!imgSrc) return;
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('image-modal-content');
+    modalImg.src = imgSrc;
+    modal.classList.remove('hidden');
+}
+
+function closeImageModal() {
+    const modal = document.getElementById('image-modal');
+    modal.classList.add('hidden');
+    document.getElementById('image-modal-content').src = '';
+}
     </script>
 
 <!-- ================= MODAL PRATINJAU GAMBAR (LIGHTBOX ZOOM) ================= -->
@@ -1073,6 +1088,8 @@ async function finishExam() {
         <p class="text-xs text-white/70 mt-3 font-medium">Klik di mana saja di luar gambar untuk menutup</p>
     </div>
 </div>
+
+    
     
 </body>
 </html>
