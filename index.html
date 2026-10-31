@@ -960,18 +960,17 @@ async function finishExam() {
                 answeredCount++;
             }
 
-            const trueMatches = ans.filter(k => keys.includes(k)).length;
-            const wrongMatches = ans.filter(k => !keys.includes(k)).length;
+            // Aturan PGK Mutlak: Seluruh opsi benar wajib tercentang dan tidak boleh ada opsi salah yang tercentang
+            const isAllCorrectSelected = keys.length > 0 && 
+                                         ans.length === keys.length && 
+                                         ans.every(k => keys.includes(k));
 
-            if (trueMatches === keys.length && wrongMatches === 0) {
+            if (isAllCorrectSelected) {
                 status = "benar";
                 earnedPoints = pts;
-            } else if (trueMatches > 0 && wrongMatches === 0) {
-                status = "sebagian";
-                earnedPoints = Math.round((trueMatches / keys.length) * pts);
-            } else if (trueMatches > wrongMatches) {
-                status = "sebagian";
-                earnedPoints = Math.max(1, Math.round(((trueMatches - wrongMatches) / keys.length) * pts));
+            } else {
+                status = "salah";
+                earnedPoints = 0; // Tidak berlaku benar sebagian
             }
 
         } else if (q.type === 'KAT' || q.type === 'PG Kategori') {
