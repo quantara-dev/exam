@@ -222,7 +222,7 @@
   "subElement": "Fungsi",
   "type": "PG",
   "points": 10,
-  "text": "Andi dan Budi menggunakan layanan taksi daring untuk menghadiri kegiatan Olimpiade Matematika[cite: 2]. Perusahaan taksi tersebut menerapkan skema tarif linear yang terdiri atas biaya awal (tarif buka pintu) ditambah biaya per kilometer perjalanan[cite: 2].\n\nMenjelang keberangkatan, panitia memberikan kode voucher potongan (subsidi) sebesar Rp10.000,00 untuk masing-masing peserta[cite: 2]. Dengan voucher tersebut, Andi membayar sebesar Rp38.000,00 untuk perjalanan sejauh 4 km, sedangkan Budi membayar sebesar Rp56.000,00 untuk perjalanan sejauh 7 km[cite: 2].\n\nJika \\(x\\) menyatakan jarak tempuh perjalanan dalam kilometer dan \\(f(x)\\) menyatakan rumus fungsi total biaya akhir yang dibayarkan siswa setelah dipotong subsidi, rumus fungsi \\(f(x)\\) yang tepat adalah…[cite: 2]",
+  "text": "Andi dan Budi menggunakan layanan taksi daring untuk menghadiri kegiatan Olimpiade Matematika. Perusahaan taksi tersebut menerapkan skema tarif linear yang terdiri atas biaya awal (tarif buka pintu) ditambah biaya per kilometer perjalanan.\n\nMenjelang keberangkatan, panitia memberikan kode voucher potongan (subsidi) sebesar Rp10.000,00 untuk masing-masing peserta. Dengan voucher tersebut, Andi membayar sebesar Rp38.000,00 untuk perjalanan sejauh 4 km, sedangkan Budi membayar sebesar Rp56.000,00 untuk perjalanan sejauh 7 km.\n\nJika \\(x\\) menyatakan jarak tempuh perjalanan dalam kilometer dan \\(f(x)\\) menyatakan rumus fungsi total biaya akhir yang dibayarkan siswa setelah dipotong subsidi, rumus fungsi \\(f(x)\\) yang tepat adalah…",
   "image": "images/soal-13.png",
   "options": [
     { "id": "opt-a", "text": "\\(f(x) = 6.000x + 4.000\\)", "image": "" },
@@ -231,7 +231,7 @@
     { "id": "opt-d", "text": "\\(f(x) = 9.000x + 12.000\\)", "image": "" }
   ],
   "correctKey": 1,
-  "discussion": "Misalkan fungsi tarif dasar sebelum subsidi adalah T(x) = mx + c. Karena nominal yang dibayarkan sudah dipotong voucher Rp10.000,00, maka tarif dasar aslinya adalah T(4) = 38.000 + 10.000 = 48.000 (4m + c = 48.000) dan T(7) = 56.000 + 10.000 = 66.000 (7m + c = 66.000)[cite: 2]. Dengan eliminasi: 3m = 18.000 sehingga diperoleh tarif per km m = 6.000[cite: 2]. Biaya buka pintu c = 48.000 - 4(6.000) = 24.000[cite: 2]. Maka rumus fungsi biaya akhir setelah dipotong voucher subsidi adalah f(x) = (6.000x + 24.000) - 10.000 = 6.000x + 14.000 (Jawaban B)[cite: 2]."
+  "discussion": "Misalkan fungsi tarif dasar sebelum subsidi adalah T(x) = mx + c. Karena nominal yang dibayarkan sudah dipotong voucher Rp10.000,00, maka tarif dasar aslinya adalah T(4) = 38.000 + 10.000 = 48.000 (4m + c = 48.000) dan T(7) = 56.000 + 10.000 = 66.000 (7m + c = 66.000). Dengan eliminasi: 3m = 18.000 sehingga diperoleh tarif per km m = 6.000. Biaya buka pintu c = 48.000 - 4(6.000) = 24.000. Maka rumus fungsi biaya akhir setelah dipotong voucher subsidi adalah f(x) = (6.000x + 24.000) - 10.000 = 6.000x + 14.000 (Jawaban B)."
 },
   {
     "id": "soal-14",
@@ -475,7 +475,7 @@
     "type": "PG",
     "points": 10,
     "text": "Dalam kegiatan ulangan matematika, nilai matematika 20 siswa kelas IX memiliki rata-rata 78. Setelah dilakukan pemeriksaan ulang, guru menemukan satu nilai siswa salah dicatat: nilai yang tercatat adalah 62, padahal nilai yang benar adalah 82.\n\nBerapakah rata-rata nilai matematika 20 siswa setelah data diperbaiki?",
-    "image": "images/soal-27.jpg",
+    "image": "",
     "options": [
       { "id": "opt-a", "text": "78,5", "image": "" },
       { "id": "opt-b", "text": "79", "image": "" },
@@ -511,7 +511,7 @@
     "type": "PG",
     "points": 10,
     "text": "Dalam program Adiwiyata, siswa mengumpulkan botol plastik untuk didaur ulang. Dari 100 botol yang diperiksa, terdapat 35 botol yang masih layak digunakan kembali.\n\nBerdasarkan proporsi tersebut, jika terkumpul 240 botol plastik pada minggu berikutnya, perkiraan jumlah botol yang masih layak digunakan akan memiliki proporsi yang sama. Berapa perkiraan jumlah botol yang masih layak digunakan kembali?",
-    "image": "images/soal-29.png",
+    "image": "",
     "options": [
       { "id": "opt-a", "text": "72 botol", "image": "" },
       { "id": "opt-b", "text": "84 botol", "image": "" },
@@ -528,7 +528,7 @@
   "subElement": "Peluang",
   "type": "KAT",
   "points": 10,
-  "text": "Analisis Keberhasilan Tendangan Penalti:\n\nDalam sepak bola, tendangan penalti merupakan salah satu situasi yang dapat menentukan hasil pertandingan[cite: 2]. Keberhasilan tendangan dipengaruhi oleh berbagai faktor, seperti ketepatan arah tendangan, kecepatan bola, kemampuan penjaga gawang, dan tekanan psikologis pemain[cite: 2].\n\nTim analisis sebuah akademi sepak bola melakukan penelitian terhadap keberhasilan tendangan penalti untuk mengevaluasi efektivitas latihan[cite: 2]. Dari sejumlah tendangan penalti yang dilakukan dalam kondisi latihan terstandar, dipilih secara acak sampel sebanyak 100 tendangan dari beberapa pemain[cite: 2]. Hasil pengamatan disajikan pada gambar tabel berikut[cite: 2].\n\nTim kemudian menggunakan data sampel tersebut untuk memperkirakan peluang keberhasilan tendangan penalti dan menentukan strategi latihan berikutnya[cite: 2].\n\nBerdasarkan data hasil pengamatan sampel tersebut, tentukan Benar atau Salah pada setiap pernyataan berikut:[cite: 2]",
+  "text": "Analisis Keberhasilan Tendangan Penalti:\n\nDalam sepak bola, tendangan penalti merupakan salah satu situasi yang dapat menentukan hasil pertandingan. Keberhasilan tendangan dipengaruhi oleh berbagai faktor, seperti ketepatan arah tendangan, kecepatan bola, kemampuan penjaga gawang, dan tekanan psikologis pemain.\n\nTim analisis sebuah akademi sepak bola melakukan penelitian terhadap keberhasilan tendangan penalti untuk mengevaluasi efektivitas latihan. Dari sejumlah tendangan penalti yang dilakukan dalam kondisi latihan terstandar, dipilih secara acak sampel sebanyak 100 tendangan dari beberapa pemain. Hasil pengamatan disajikan pada gambar tabel berikut.\n\nTim kemudian menggunakan data sampel tersebut untuk memperkirakan peluang keberhasilan tendangan penalti dan menentukan strategi latihan berikutnya.\n\nBerdasarkan data hasil pengamatan sampel tersebut, tentukan Benar atau Salah pada setiap pernyataan berikut:",
   "image": "images/soal-30.png",
   "catLabels": ["Benar", "Salah"],
   "catRows": [
@@ -553,6 +553,6 @@
       "key": 0
     }
   ],
-  "discussion": "1. Benar: P(Gol) = 74/100 = 74%[cite: 2].\n2. Salah: 200 × 0,74 = 148 gol adalah nilai harapan (ekspektasi/perkiraan), bukan kepastian tepat 148 gol[cite: 2].\n3. Benar: Gol kanan + kiri = 32 + 24 = 56 dari total 40 + 30 = 70 tendangan (P = 56/70)[cite: 2].\n4. Benar: Peluang gagal ke tengah adalah 12/30 = 40%, sedangkan gagal ke kanan adalah 8/40 = 20% dan ke kiri 6/30 = 20%[cite: 2]."
+  "discussion": "1. Benar: P(Gol) = 74/100 = 74%.\n2. Salah: 200 × 0,74 = 148 gol adalah nilai harapan (ekspektasi/perkiraan), bukan kepastian tepat 148 gol.\n3. Benar: Gol kanan + kiri = 32 + 24 = 56 dari total 40 + 30 = 70 tendangan (P = 56/70).\n4. Benar: Peluang gagal ke tengah adalah 12/30 = 40%, sedangkan gagal ke kanan adalah 8/40 = 20% dan ke kiri 6/30 = 20%."
 }
 ]
