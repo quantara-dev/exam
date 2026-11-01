@@ -369,10 +369,10 @@ async function validateTokenAndStartExam() {
 
     try {
         if (examQuestions.length === 0) {
-            // ---> DIPERBAIKI: Membaca file JSON secara dinamis sesuai variabel yang disimpan saat login
-            const jsonPath = (currentStudent && currentStudent.question_file) ? currentStudent.question_file : './soal.json';
-            const res = await fetch(jsonPath);
+            // PERBAIKAN DI SINI: Gunakan question_file milik siswa yang didapat dari database
+            const jsonPath = (currentStudent && currentStudent.question_file) ? currentStudent.question_file.trim() : './soal.json';
             
+            const res = await fetch(jsonPath);
             if (!res.ok) throw new Error(`Gagal memuat berkas soal ujian (${jsonPath}).`);
             examQuestions = await res.json();
         }
