@@ -767,86 +767,132 @@
         }
 
         // --- 5. TAHAP 1: VERIFIKASI LOGIN SISWA (MASUK KE SCREEN KONFIRMASI) ---
-        async function handleStudentLogin() {
-            let npsn = document.getElementById('selectedNpsn').value.trim();
-            const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
-            const nisn = document.getElementById('inp-nisn').value.trim();
-            const rememberMe = document.getElementById('chk-remember-me').checked;
-            
-            const errBox = document.getElementById('login-error');
-            const btnSpinner = document.getElementById('btn-login-spinner');
-            const btnText = document.getElementById('btn-login-text');
+        // Fungsi pembantu untuk membedah teks jam: "Sesi 1 (07.00 - 08.00 WIB)"
+function isCurrentTimeInSlot(examTimeStr) {
+    if (!examTimeStr) return false;
+    
+    // Cari pola dua waktu dengan format JJ.MM atau JJ:MM
+    const match = examTimeStr.match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/);
+    if (!match) return true; // Jika format teks bebas tanpa jam, anggap aktif seharian
 
-            errBox.classList.add('hidden');
+    const startMinutes = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+    const endMinutes = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
 
-            if (!npsn && schoolSearchText) {
-                const match = schoolList.find(s => s.npsn === schoolSearchText || s.school_name.toLowerCase() === schoolSearchText.toLowerCase());
-                if (match) npsn = match.npsn;
-                else npsn = schoolSearchText;
-            }
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-            if (!npsn || !nisn) {
-                errBox.innerText = 'Pilih Asal Sekolah dan masukkan NISN Anda!';
-                errBox.classList.remove('hidden');
-                return;
-            }
+    // Berikan toleransi (misal boleh login 15 menit sebelum mulai s.d. jam selesai)
+    return currentMinutes >= (startMinutes - 15) && currentMinutes <= endMinutes;
+}
 
-            btnSpinner.classList.remove('hidden');
-            btnText.innerText = 'Memverifikasi...';
+// Fungsi login dan verifikasi jadwal
+async function handleStudentLogin() {
+    let npsn = document.getElementById('selectedNpsn').value.trim();
+    const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
+    const nisn = document.getElementById('inp-nisn').value.trim();
+    const rememberMe = document.getElementById('chk-remember-me').checked;
+    
+    const errBox = document.getElementById('login-error');
+    const btnSpinner = document.getElementById('btn-login-spinner');
+    const btnText = document.getElementById('btn-login-text');
 
-            try {
-                // 1. Kueri data siswa
-                const { data: studentData, error: studentErr } = await supabaseClient
-                    .from('students')
-                    .select('*')
-                    .eq('npsn', npsn)
-                    .eq('nisn', nisn)
-                    .maybeSingle();
+    errBox.classList.add('hidden');
 
-                if (studentErr) {
-                    throw new Error(`Koneksi database bermasalah: ${studentErr.message}`);
-                }
+    if (!npsn && schoolSearchText) {
+        const match = schoolList.find(s => s.npsn === schoolSearchText || s.school_name.toLowerCase() === schoolSearchText.toLowerCase());
+        if (match) npsn = match.npsn;
+        else npsn = schoolSearchText;
+    }
 
-                if (!studentData) {
-                    throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat atau silakan Daftar.');
-                }
+    if (!npsn || !nisn) {
+        errBox.innerText = 'Pilih Asal Sekolah dan masukkan NISN Anda!';
+        errBox.classList.remove('hidden');
+        return;
+    }
 
-                currentStudent = studentData;
+    btnSpinner.classList.remove('hidden');
+    btnText.innerText = 'Memverifikasi...';
 
-                const schoolObj = schoolList.find(s => s.npsn === npsn);
-                currentStudent.school_name = schoolObj ? schoolObj.school_name : currentStudent.npsn;
-                // Simpan token yang berlaku untuk sekolah ini (default "TKASMP" jika kolom belum diisi)
-                currentStudent.exam_token = (schoolObj && schoolObj.exam_token) ? schoolObj.exam_token.trim().toUpperCase() : "TKASMP";
-                currentStudent.exam_schedule = (schoolObj && schoolObj.exam_schedule) ? schoolObj.exam_schedule : "Hari Ini (75 Menit)";
+    try {
+        // 1. Verifikasi Siswa di tabel students
+        const { data: studentData, error: studentErr } = await supabaseClient
+            .from('students')
+            .select('*')
+            .eq('npsn', npsn)
+            .eq('nisn', nisn)
+            .maybeSingle();
 
-                if (rememberMe) {
-                    localStorage.setItem('to_tka_npsn', npsn);
-                    localStorage.setItem('to_tka_nisn', nisn);
-                    localStorage.setItem('to_tka_school_name', currentStudent.school_name);
-                } else {
-                    localStorage.removeItem('to_tka_npsn');
-                    localStorage.removeItem('to_tka_nisn');
-                    localStorage.removeItem('to_tka_school_name');
-                }
-
-                // 2. Tampilkan Layar Konfirmasi & Waiting Room (Bukan langsung ke soal)
-                document.getElementById('conf-student-name').innerText = currentStudent.student_name;
-                document.getElementById('conf-student-nisn').innerText = currentStudent.nisn;
-                document.getElementById('conf-school-name').innerText = currentStudent.school_name;
-                document.getElementById('conf-exam-schedule').innerText = currentStudent.exam_schedule;
-
-                document.getElementById('screen-login').classList.add('hidden');
-                document.getElementById('screen-confirm').classList.remove('hidden');
-
-            } catch (err) {
-                errBox.innerText = err.message;
-                errBox.classList.remove('hidden');
-            } finally {
-                btnSpinner.classList.add('hidden');
-                btnText.innerText = 'Verifikasi Identitas';
-            }
+        if (studentErr) throw new Error(`Koneksi database bermasalah: ${studentErr.message}`);
+        if (!studentData) {
+            throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat.');
         }
 
+        // 2. Format tanggal lokal hari ini (YYYY-MM-DD)
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const todayDateStr = `${year}-${month}-${day}`;
+
+        // 3. Ambil jadwal sekolah dari tabel school_schedules untuk hari ini
+        const { data: schedules, error: schedErr } = await supabaseClient
+            .from('school_schedules')
+            .select('*')
+            .eq('npsn', npsn)
+            .eq('exam_date', todayDateStr);
+
+        if (schedErr) throw new Error(`Gagal membaca jadwal: ${schedErr.message}`);
+
+        if (!schedules || schedules.length === 0) {
+            throw new Error(`Tidak ada jadwal ujian untuk sekolah Anda pada hari ini (${todayDateStr}).`);
+        }
+
+        // 4. Cari sesi yang jamnya sedang aktif saat ini
+        const activeSlot = schedules.find(s => isCurrentTimeInSlot(s.exam_time));
+
+        if (!activeSlot) {
+            // Jika ada jadwal hari ini tapi jamnya belum mulai / sudah lewat
+            const daftarSesi = schedules.map(s => s.exam_time).join(', ');
+            throw new Error(`Belum masuk jam sesi ujian atau sesi telah selesai. Jadwal sesi hari ini: ${daftarSesi}`);
+        }
+
+        // 5. Ambil data master sekolah & exam_token
+        const schoolObj = schoolList.find(s => s.npsn === npsn);
+        currentStudent = {
+            ...studentData,
+            school_name: schoolObj ? schoolObj.school_name : npsn,
+            exam_token: (schoolObj && schoolObj.exam_token) ? schoolObj.exam_token.trim().toUpperCase() : 'TKASMP',
+            active_schedule_text: `${activeSlot.exam_date} | ${activeSlot.exam_time}`
+        };
+
+        // Simpan ke storage jika dicentang
+        if (rememberMe) {
+            localStorage.setItem('to_tka_npsn', npsn);
+            localStorage.setItem('to_tka_nisn', nisn);
+            localStorage.setItem('to_tka_school_name', currentStudent.school_name);
+        } else {
+            localStorage.removeItem('to_tka_npsn');
+            localStorage.removeItem('to_tka_nisn');
+            localStorage.removeItem('to_tka_school_name');
+        }
+
+        // 6. Tampilkan Identitas & Jadwal Aktif di Modal / Layar Konfirmasi
+        document.getElementById('conf-student-name').innerText = currentStudent.student_name;
+        document.getElementById('conf-student-nisn').innerText = currentStudent.nisn;
+        document.getElementById('conf-school-name').innerText = currentStudent.school_name;
+        document.getElementById('conf-exam-schedule').innerText = currentStudent.active_schedule_text;
+
+        document.getElementById('screen-login').classList.add('hidden');
+        document.getElementById('screen-confirm').classList.remove('hidden');
+
+    } catch (err) {
+        errBox.innerText = err.message;
+        errBox.classList.remove('hidden');
+    } finally {
+        btnSpinner.classList.add('hidden');
+        btnText.innerText = 'Verifikasi Identitas';
+    }
+}
         // Batal / Kembali ke Layar Login Utama
         function cancelToLogin() {
             currentStudent = null;
