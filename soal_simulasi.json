@@ -173,7 +173,7 @@
     "subElement": "Persamaan dan Pertidaksamaan Linier",
     "type": "PGK",
     "points": 3,
-    "text": "Suatu persamaan linier satu variabel memiliki nilai \\(x = 5\\). Berilah tanda centang pada persamaan-persamaan berikut yang memenuhi syarat!\n* \\(35 + 5x = 3x + 45\\)\n* \\(24x + 34 = 14x + 16\\)\n* \\(3(x - 8) = 2x - 19\\)\n* \\(5(2x + 11) = 5x + 80\\)",
+    "text": "Suatu persamaan linier satu variabel memiliki nilai \\(x = 5\\). Berilah tanda centang pada persamaan-persamaan berikut yang memenuhi syarat!",
     "image": "",
     "options": [
       { "id": "opt-1", "text": "\\(35 + 5x = 3x + 45\\)", "image": "" },
@@ -278,7 +278,7 @@
     "subElement": "Barisan dan Deret",
     "type": "PGK",
     "points": 3,
-    "text": "Berdasarkan gambar pola di atas, pilihlah semua pernyataan berikut yang bernilai benar!\n* Banyak segitiga merah pada pola ke-8 adalah \\(36\\)\n* Banyak segitiga kuning pada pola ke-8 adalah \\(36\\)\n* Jumlah segitiga merah dan kuning pada pola ke-10 adalah \\(100\\)\n* Selisih segitiga merah dan kuning pada pola ke-10 adalah \\(10\\)",
+    "text": "Berdasarkan gambar pola di atas, pilihlah semua pernyataan berikut yang bernilai benar!\n* Banyak segitiga merah pada pola ke-8 adalah ... .",
     "image": "images/simulasi/soal-14.png",
     "options": [
       { "id": "opt-1", "text": "Banyak segitiga merah pada pola ke-8 adalah \\(36\\)", "image": "" },
@@ -302,11 +302,11 @@
     "text": "Pak Didun adalah seorang pedagang nasi goreng yang baru memulai usahanya. Pak Didun menjual nasi goreng dengan harga Rp12.000,00 per porsi. Pada hari pertama berjualan, Pak Didun dapat menjual nasi goreng sebanyak \\(40\\) porsi dan mendapatkan keuntungan bersih sebesar Rp60.000,00. Kualitas rasa dan layanan yang baik, membuat penjualan nasi goreng Pak Didun meningkat secara tetap yaitu \\(4\\) porsi setiap harinya. Jika Pak Didun berjualan selama \\(30\\) hari berturut-turut, maka total pendapatan bersih yang diperoleh dalam jangka waktu tersebut adalah…",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "\\text{Rp}3.960.000,00", "image": "" },
-      { "id": "opt-b", "text": "\\text{Rp}4.200.000,00", "image": "" },
-      { "id": "opt-c", "text": "\\text{Rp}4.410.000,00", "image": "" },
-      { "id": "opt-d", "text": "\\text{Rp}4.620.000,00", "image": "" }
-    ],
+      { "id": "opt-a", "text": "Rp3.960.000,00", "image": "" },
+      { "id": "opt-b", "text": "Rp4.200.000,00", "image": "" },
+      { "id": "opt-c", "text": "Rp4.410.000,00", "image": "" },
+      { "id": "opt-d", "text": "Rp4.620.000,00", "image": "" }
+    ]
     "correctKey": 2,
     "correctKeys": [2],
     "catLabels": [],
