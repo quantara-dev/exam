@@ -268,9 +268,23 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-user text-purple-400"></i>
                         </div>
-                        <input type="text" id="reg-name" placeholder="Nama lengkap sesuai rapor..."
+                        <input type="text" id="reg-name" placeholder="Isikan Nama lengkap"
                             class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
                     </div>
+                </div>
+                <!-- Input Token Registrasi Sekolah -->
+                <div>
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">
+                        Token Sekolah <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-purple-400">
+                            <i class="fas fa-key text-xs"></i>
+                        </div>
+                        <input type="text" id="reg-token" maxlength="10" placeholder="Masukkan token dari sekolah..." autocomplete="off"
+                            class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-extrabold uppercase tracking-widest focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm font-mono">
+                    </div>
+                    <p class="text-[10px] text-slate-400 ml-1 mt-1">*Minta token registrasi ke guru / proktor sekolah Anda.</p>
                 </div>
 
                 <div id="reg-error" class="hidden text-xs text-rose-600 font-bold bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center"></div>
@@ -665,7 +679,12 @@
         function toggleFormAuth(view) {
             const boxLogin = document.getElementById('box-login');
             const boxRegister = document.getElementById('box-register');
-
+            
+            // Reset error dan input saat berpindah menu
+            document.getElementById('reg-error').classList.add('hidden');
+            document.getElementById('login-error').classList.add('hidden');
+            if (document.getElementById('reg-token')) document.getElementById('reg-token').value = '';
+            
             if (view === 'register') {
                 boxLogin.classList.add('hidden');
                 boxRegister.classList.remove('hidden');
@@ -674,81 +693,100 @@
                 boxLogin.classList.remove('hidden');
             }
         }
-
+        
         // --- 4. PENDAFTARAN SISWA MANDIRI ---
         async function handleStudentRegister() {
-            let npsn = document.getElementById('regSelectedNpsn').value.trim();
-            const schoolText = document.getElementById('regSchoolInput').value.trim();
-            const nisn = document.getElementById('reg-nisn').value.trim();
-            const studentName = document.getElementById('reg-name').value.trim();
-            
-            const errBox = document.getElementById('reg-error');
-            const succBox = document.getElementById('reg-success');
-            const btnSpinner = document.getElementById('btn-reg-spinner');
-            const btnText = document.getElementById('btn-reg-text');
+    let npsn = document.getElementById('regSelectedNpsn').value.trim();
+    const schoolText = document.getElementById('regSchoolInput').value.trim();
+    const nisn = document.getElementById('reg-nisn').value.trim();
+    const studentName = document.getElementById('reg-name').value.trim();
+    const regToken = document.getElementById('reg-token').value.trim().toUpperCase();
+    
+    const errBox = document.getElementById('reg-error');
+    const succBox = document.getElementById('reg-success');
+    const btnSpinner = document.getElementById('btn-reg-spinner');
+    const btnText = document.getElementById('btn-reg-text');
 
-            errBox.classList.add('hidden');
-            succBox.classList.add('hidden');
+    errBox.classList.add('hidden');
+    succBox.classList.add('hidden');
 
-            if (!npsn && schoolText) {
-                const match = schoolList.find(s => String(s.npsn) === schoolText || String(s.school_name).toLowerCase() === schoolText.toLowerCase());
-                if (match) npsn = match.npsn;
-            }
+    // Pencocokan otomatis jika sekolah diketik manual tanpa klik dropdown
+    if (!npsn && schoolText) {
+        const match = schoolList.find(s => String(s.npsn) === schoolText || String(s.school_name).toLowerCase() === schoolText.toLowerCase());
+        if (match) npsn = match.npsn;
+    }
 
-            if (!npsn) {
-                errBox.innerText = 'Silakan pilih Asal Sekolah dari daftar dropdown!';
-                errBox.classList.remove('hidden');
-                return;
-            }
-            if (!nisn || !studentName) {
-                errBox.innerText = 'NISN dan Nama Lengkap wajib diisi!';
-                errBox.classList.remove('hidden');
-                return;
-            }
+    if (!npsn) {
+        errBox.innerText = 'Silakan pilih Asal Sekolah dari daftar dropdown!';
+        errBox.classList.remove('hidden');
+        return;
+    }
+    if (!nisn || !studentName) {
+        errBox.innerText = 'NISN dan Nama Lengkap wajib diisi!';
+        errBox.classList.remove('hidden');
+        return;
+    }
+    if (!regToken) {
+        errBox.innerText = 'Token Sekolah wajib diisi untuk verifikasi pendaftaran!';
+        errBox.classList.remove('hidden');
+        return;
+    }
 
-            btnSpinner.classList.remove('hidden');
-            btnText.innerText = 'Menyimpan...';
+    // --- VALIDASI KEAMANAN TOKEN SEKOLAH ---
+    const targetSchool = schoolList.find(s => String(s.npsn) === String(npsn));
+    const validToken = (targetSchool && targetSchool.exam_token) ? targetSchool.exam_token.trim().toUpperCase() : 'TKASMP';
 
-            try {
-                const { data: existingStudent } = await supabaseClient
-                    .from('students')
-                    .select('nisn')
-                    .eq('npsn', npsn)
-                    .eq('nisn', nisn)
-                    .maybeSingle();
+    if (regToken !== validToken) {
+        errBox.innerText = 'Token Sekolah salah! Pastikan Anda memasukkan token resmi dari sekolah yang dipilih.';
+        errBox.classList.remove('hidden');
+        return;
+    }
 
-                if (existingStudent) {
-                    throw new Error('NISN sudah terdaftar. Silakan langsung masuk di menu utama.');
-                }
+    btnSpinner.classList.remove('hidden');
+    btnText.innerText = 'Menyimpan...';
 
-                const { error: insertErr } = await supabaseClient
-                    .from('students')
-                    .insert([{ npsn, nisn, student_name: studentName }]);
+    try {
+        // Cek apakah NISN sudah terdaftar di sekolah yang sama
+        const { data: existingStudent } = await supabaseClient
+            .from('students')
+            .select('nisn')
+            .eq('npsn', npsn)
+            .eq('nisn', nisn)
+            .maybeSingle();
 
-                if (insertErr) {
-                    throw new Error(`Gagal menyimpan data: ${insertErr.message}`);
-                }
-
-                succBox.innerText = 'Pendaftaran berhasil! Memuat ulang halaman login...';
-                succBox.classList.remove('hidden');
-
-                localStorage.setItem('to_tka_npsn', npsn);
-                localStorage.setItem('to_tka_nisn', nisn);
-                localStorage.setItem('to_tka_school_name', schoolText);
-
-                setTimeout(() => {
-                    window.location.reload();
-                }, 1000);
-
-            } catch (err) {
-                errBox.innerText = err.message;
-                errBox.classList.remove('hidden');
-            } finally {
-                btnSpinner.classList.add('hidden');
-                btnText.innerText = 'Simpan & Daftar';
-            }
+        if (existingStudent) {
+            throw new Error('NISN sudah terdaftar. Silakan langsung masuk di menu utama.');
         }
 
+        // Simpan data siswa baru
+        const { error: insertErr } = await supabaseClient
+            .from('students')
+            .insert([{ npsn, nisn, student_name: studentName }]);
+
+        if (insertErr) {
+            throw new Error(`Gagal menyimpan data: ${insertErr.message}`);
+        }
+
+        succBox.innerText = 'Pendaftaran berhasil diverifikasi! Mengalihkan ke login...';
+        succBox.classList.remove('hidden');
+
+        // Simpan sesi lokal
+        localStorage.setItem('to_tka_npsn', npsn);
+        localStorage.setItem('to_tka_nisn', nisn);
+        localStorage.setItem('to_tka_school_name', targetSchool ? targetSchool.school_name : schoolText);
+
+        setTimeout(() => {
+            window.location.reload();
+        }, 1200);
+
+    } catch (err) {
+        errBox.innerText = err.message;
+        errBox.classList.remove('hidden');
+    } finally {
+        btnSpinner.classList.add('hidden');
+        btnText.innerText = 'Simpan & Daftar';
+    }
+}
         // --- 5. TAHAP 1: VERIFIKASI LOGIN SISWA (MASUK KE SCREEN KONFIRMASI) ---
         function isCurrentTimeInSlot(examTimeStr) {
             if (!examTimeStr) return true;
