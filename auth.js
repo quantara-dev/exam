@@ -304,7 +304,10 @@ async function handleStudentLogin() {
             ...studentData,
             school_name: schoolObj ? schoolObj.school_name : npsn,
             exam_token: (schoolObj && schoolObj.exam_token) ? schoolObj.exam_token.trim().toUpperCase() : 'TKASMP',
-            active_schedule_text: `${activeSlot.exam_date} | ${activeSlot.exam_time}`
+            active_schedule_text: `${activeSlot.exam_date} | ${activeSlot.exam_time}`,
+            
+            // ---> DIPERBAIKI: Mengambil nama file soal secara dinamis dari database (simulasi / utama)
+            question_file: (activeSlot.question_file) ? activeSlot.question_file.trim() : './soal.json'
         };
 
         if (rememberMe) {
@@ -366,8 +369,11 @@ async function validateTokenAndStartExam() {
 
     try {
         if (examQuestions.length === 0) {
-            const res = await fetch('./soal.json');
-            if (!res.ok) throw new Error('Gagal memuat berkas soal ujian.');
+            // ---> DIPERBAIKI: Membaca file JSON secara dinamis sesuai variabel yang disimpan saat login
+            const jsonPath = (currentStudent && currentStudent.question_file) ? currentStudent.question_file : './soal.json';
+            const res = await fetch(jsonPath);
+            
+            if (!res.ok) throw new Error(`Gagal memuat berkas soal ujian (${jsonPath}).`);
             examQuestions = await res.json();
         }
 
@@ -386,6 +392,6 @@ async function validateTokenAndStartExam() {
 
     } catch (err) {
         tokenErr.innerText = err.message;
-        tokenErr.classList.remove('hidden');
+        tokenErr.classList.add('hidden');
     }
 }
