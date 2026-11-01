@@ -4,21 +4,38 @@
     "number": 1,
     "element": "Bilangan",
     "subElement": "Bilangan Real",
-    "type": "PG",
-    "points": 2,
-    "text": "Hasil dari operasi bentuk akar berikut yang paling tepat adalah…\n\\[2\\sqrt{12} + \\sqrt{27}\\]",
+    "type": "PGK",
+    "text": "Diketahui bilangan real p dan q dengan p < q. . Perhatikan pernyataan-pernyataan berikut kemudian berilah tanda centang (v) pada pernyataan-pernyataan yang benar.",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "\\(5\\sqrt{3}\\)", "image": "" },
-      { "id": "opt-b", "text": "\\(7\\sqrt{3}\\)", "image": "" },
-      { "id": "opt-c", "text": "\\(7\\sqrt{6}\\)", "image": "" },
-      { "id": "opt-d", "text": "\\(9\\sqrt{3}\\)", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "p+1 < q+1",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "−p > −q",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "q − p > 0",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "p−q < 0",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "\\(2\\sqrt{12} + \\sqrt{27} = 2(2\\sqrt{3}) + 3\\sqrt{3} = 4\\sqrt{3} + 3\\sqrt{3} = 7\\sqrt{3}\\) (Jawaban B)."
+    "correctKeys": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "discussion": "Pembahasan\nDiketahui p < q \nKita bahas setiap pilihan:\nPernyataan p+1 < q+1 , \nJika kedua ruas pertidaksamaan ditambah dengan bilangan yang sama (yaitu 1), maka tanda pertidaksamaan tidak berubah.          p+1 < q+1 , pernyataan ini benar.\nPernyataan −p >−q , \nJika kedua ruas pertidaksamaan dikalikan dengan bilangan negatif (−1), maka tanda pertidaksamaan berbalik arah.                          −p > −q  , pernyataan ini benar.\nPernyataan q − p > 0, \nJika q lebih besar dari p, maka selisih q−p merupakan bilangan positif. q − p > 0, pernyataan ini benar.\nPernyataan p−q < 0 \nJika p < q , maka selisih p−q adalah bilangan negatif, sehingga p−q < 0 Pernyataan ini benar."
   },
   {
     "id": "soal-2",
@@ -26,62 +43,100 @@
     "element": "Bilangan",
     "subElement": "Bilangan Real",
     "type": "PG",
-    "points": 3,
-    "text": "Perhatikan gambar brosur promo toko elektronik berikut!\n\nPak Miskan mengunjungi salah satu toko elektronik yang ada di Kota Malang untuk membeli sebuah mesin cuci. Beliau mengamati brosur yang diberikan oleh karyawan toko elektronik tersebut. Setelah mengamati brosur dengan seksama, selanjutnya Pak Miskan membeli mesin cuci merk Sharp dengan kapasitas 9,5 kg.\n\nBerdasarkan brosur tersebut, estimasi nominal yang dibayarkan oleh Pak Miskan ke puluhan ribu terdekat setelah ditambah PPN sebesar 12% dan dikurangi cashback (jika ada) adalah…",
-    "image": "images/soal-2.jpg",
+    "text": "Cuaca Ekstrem dan Perubahan Suhu Harian\nDalam beberapa waktu terakhir, Indonesia mengalami cuaca ekstrem yang ditandai dengan perubahan suhu yang tidak menentu antara pagi, siang, dan malam hari. Cuaca ekstrem ini dipengaruhi oleh beberapa faktor, seperti perubahan iklim, pergeseran musim, dan pola angin yang tidak menentu. Kondisi ini menyebabkan suhu udara mudah berubah dalam waktu singkat.\nPerubahan suhu ini dapat dirasakan di berbagai daerah, termasuk di Kota Malang. Suhu udara pada pagi hari tercatat sebesar 18°C. Memasuki siang hari, suhu udara meningkat sebesar 7°C akibat paparan sinar matahari yang cukup terik. Namun, pada sore hari suhu udara kembali menurun sebesar 5°C karena mulai turun hujan dan angin bertiup lebih kencang. Pada malam hari, suhu udara turun lagi sebesar 4°C dibandingkan suhu pada sore hari. Perubahan suhu tersebut terjadi secara bertahap sepanjang hari.\nBerdasarkan info pada teks di atas, suhu udara pada malam hari adalah …\n A. 16°C\n B. 18°C\n C. 20°C\n D. 25°C",
+    "image": "",
     "options": [
-      { "id": "opt-a", "text": "Rp3.820.000", "image": "" },
-      { "id": "opt-b", "text": "Rp3.920.000", "image": "" },
-      { "id": "opt-c", "text": "Rp4.380.000", "image": "" },
-      { "id": "opt-d", "text": "Rp5.380.000", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "16°C",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "18°C",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "20°C",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "25°C",
+        "image": ""
+      }
     ],
     "correctKey": 0,
-    "correctKeys": [0],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Harga Sharp 9,5 kg setelah diskon = Rp3.499.000 ≈ Rp3.500.000. Belanja di atas 3 juta mendapat cashback Rp100.000. Estimasi total = (1,12 × Rp3.500.000) - Rp100.000 = Rp3.920.000 - Rp100.000 = Rp3.820.000 (Jawaban A)."
+    "discussion": "Diketahui dari teks bacaan:\nSuhu pagi hari = 18°C\n\nSiang hari suhu naik 7°C\nSuhu siang = 18 + 7 = 25°C\n\nSore hari suhu turun 5°C\nSuhu sore = 25 − 5 = 20°C\n\nMalam hari suhu turun lagi 4°C\nSuhu malam = 20 − 4 = 16°C"
   },
   {
     "id": "soal-3",
     "number": 3,
     "element": "Bilangan",
     "subElement": "Bilangan Real",
-    "type": "KAT",
-    "points": 8,
-    "text": "Jika diberikan \\(a = -\\frac{3}{4}\\), \\(b = 2{,}5\\), dan \\(c = \\frac{1}{2}\\).\nBerdasarkan sifat operasi bilangan, tentukan Benar atau Salah pada setiap pernyataan berikut:",
+    "type": "PGK",
+    "text": "Toko “ Segara” menjual buah apel jenis Apel Malang dengan berat rata-rata 0, 98 kg setiap kantong. Jika toko tersebut menjual 52 kantong Apel Malang, maka  pernyataan-pernyataan berikut yang benar adalah… .\nJika semua terjual habis, maka perkiraan berat Apel Malang yang terjual adalah 51 kg\nTotal berat Apel Malang yang terjual diperkirakan lebih dari 50 kg\nPembulatan 0,98 menjadi 1 menyebabkan estimasi berat Apel Malang yang terjual menjadi lebih kecil dari hasil sebenarnya\nJika 0,98 kg dibulatkan menjadi 1 kg dan 52 kantong dibulatkan menjadi 50, maka estimasi berat Apel Malang yang terjual semuanya adalah 50 kg",
     "image": "",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Hasil dari \\(a - (b - c) = -\\frac{11}{4}\\)", "key": 0 },
-      { "id": "row-2", "text": "Hasil dari \\((a - b) - c = a - (b - c)\\)", "key": 1 },
-      { "id": "row-3", "text": "Hasil dari \\(a \\times b \\div c = a \\div b \\times c\\)", "key": 1 },
-      { "id": "row-4", "text": "Selisih dari \\(a\\) dan \\(b\\) adalah \\(\\frac{13}{4}\\)", "key": 0 }
+    "options": [
+      {
+        "id": "opt-1",
+        "text": "Jika semua terjual habis, maka perkiraan berat Apel Malang yang terjual adalah 51 kg",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "Total berat Apel Malang yang terjual diperkirakan lebih dari 50 kg",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "Pembulatan 0,98 menjadi 1 menyebabkan estimasi berat Apel Malang yang terjual menjadi lebih kecil dari hasil sebenarnya",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "Jika 0,98 kg dibulatkan menjadi 1 kg dan 52 kantong dibulatkan menjadi 50, maka estimasi berat Apel Malang yang terjual semuanya adalah 50 kg",
+        "image": ""
+      }
     ],
-    "discussion": "1. \\(-\\frac{3}{4} - (2{,}5 - 0{,}5) = -\\frac{3}{4} - 2 = -\\frac{11}{4}\\) (Benar)\n2. Pengurangan tidak bersifat asosiatif (Salah)\n3. Operasi kali dan bagi setara dari kiri (Salah)\n4. Selisih: \\(|b - a| = 2{,}5 - (-0{,}75) = 3{,}25 = \\frac{13}{4}\\) (Benar)."
+    "correctKeys": [
+      0,
+      1,
+      3
+    ],
+    "discussion": "Pilihan 1 Benar → hasil dari perhitungan sebenarnya\nPilihan 2 Benar → meskipun 0, 98 kg < 1 kg, tetapi banyak Apel Malang yang terjual lebih dari 50 kantong\nPilihan 3 Salah → meskipun 0, 98 kg < 1 kg, tetapi banyak Apel Malang yang terjual lebih dari 50 kantong sehingga hasilnya tetap \n                              lebih dari 50 kantong\nPilihan 4 Benar → hasil dari perhitungan sederhana karena adanya pembulatan ganda\nPilihan 5 Salah → meskipun 0, 98 kg < 1 kg, tetapi banyak Apel Malang yang terjual lebih dari 50 kantong sehingga hasilnya tetap \n                              lebih dari 50 kantong"
   },
   {
     "id": "soal-4",
     "number": 4,
     "element": "Bilangan",
     "subElement": "Bilangan Real",
-    "type": "PGK",
-    "points": 3,
-    "text": "Bu Nova membeli 4 kotak martabak manis (terang bulan) dengan ukuran yang sama persis untuk camilan sore hari. Setiap kotak memiliki rasa yang berbeda. Empat anak Bu Nova memakan martabak tersebut dengan porsi sebagai berikut:\n• Naya menghabiskan 0,75 bagian dari Martabak Cokelat.\n• Reza menghabiskan 80% bagian dari Martabak Keju.\n• Yasmin menghabiskan \\(\\frac{3}{5}\\) bagian dari Martabak Kacang.\n• Raja sangat lapar dan menghabiskan \\(1\\frac{1}{4}\\) bagian (ia menghabiskan sisa piring sendiri ditambah bonus potongan dari piring lain).\n\nPernyataan yang benar berkaitan dengan wacana di atas adalah… (Pilihlah semua jawaban yang benar)",
+    "type": "KAT",
+    "text": "Pada saat bencana banjir di Aceh bulan November 2025 yang lalu, sebuah komunitas peduli bencana mengumpulkan 420 paket makanan untuk korban bencana alam tersebut. Paket-paket tersebut akan dibagikan ke beberapa posko dengan jumlah paket yang sama di setiap posko dan tanpa sisa.\nUntuk menentukan jumlah paket yang diterima setiap posko, perhatikan pernyataan-pernyataan berikut kemudian berilah tanda centang (v)pada pernyataan-pernyataan yang benar",
     "image": "",
-    "options": [
-      { "id": "opt-1", "text": "Naya menghabiskan martabak lebih banyak dibandingkan Yasmin.", "image": "" },
-      { "id": "opt-2", "text": "Raja makan martabak dalam jumlah paling banyak.", "image": "" },
-      { "id": "opt-3", "text": "Banyak martabak yang dimakan Naya lebih sedikit dari Reza tetapi lebih banyak dari martabak yang dimakan Yasmin.", "image": "" },
-      { "id": "opt-4", "text": "Urutan nama yang menghabiskan banyak martabak dari yang paling banyak adalah Yasmin, Naya, Reza, Raja.", "image": "" }
+    "catLabels": [
+      "Benar",
+      "Salah"
     ],
-    "correctKey": 0,
-    "correctKeys": [0, 1, 2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Desimal: Yasmin = 0,60; Naya = 0,75; Reza = 0,80; Raja = 1,25.\nPernyataan 1, 2, dan 3 benar. Pernyataan 4 salah karena urutan dari terbanyak seharusnya Raja, Reza, Naya, Yasmin."
+    "catRows": [
+      {
+        "id": "row-1",
+        "text": "Jumlah paket di setiap posko merupakan bilangan prima agar pembagian tidak tersisa",
+        "key": 1
+      },
+      {
+        "id": "row-2",
+        "text": "Jika setiap posko menerima 28 paket, maka pembagian dapat dilakukan tanpa sisa",
+        "key": 0
+      },
+      {
+        "id": "row-3",
+        "text": "Jika setiap posko menerima paket dengan jumlah yang merupakan hasil kali dua bilangan prima berbeda, maka salah satu kemungkinan jumlah paket per posko adalah 14",
+        "key": 0
+      }
+    ],
+    "discussion": "Pernyataan 1 Salah → jumlah paket perposko tidak harus bilangan prima, yang penting faktor dari 420\nPernyataan 2 Benar → karena 28=2^2×7, merupakan faktor dari 420\nPernyataan 3 Benar → karena 14 = 2 x 7, merupakan hasil kali dua bilangan prima berbeda dan merupakan faktor dari 420"
   },
   {
     "id": "soal-5",
@@ -89,188 +144,310 @@
     "element": "Bilangan",
     "subElement": "Bilangan Real",
     "type": "PG",
-    "points": 3,
-    "text": "Bentuk sederhana dan ekuivalen dari\n\\[\\frac{(2^3 \\cdot 3^{-2})^2}{(2^{-1} \\cdot 3^2)^{-3}}\\]\nadalah…",
+    "text": "Pembuatan Roti \nBahan yang diperlukan untuk membuat 1 adonan Roti\nTepung terigu 250 gr\nGula pasir 40 gr\nSusu bubuk 10 gr\nMentega 30 gr\nGaram 2 gr\nRagi 4 gr\nInfo ketersediaan stok gula 160 gram.\nJika pemilik toko roti memutuskan mengurangi gula pasir 20% dari takaran awal, maka selisih banyaknya adonan roti yang dapat dibuat sebelum dan sesudah dikurangi takaran gulanya adalah ….\n1\n2\n3\n4",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "\\(2^3 \\cdot 3^2\\)", "image": "" },
-      { "id": "opt-b", "text": "\\(2^9 \\cdot 3^{-10}\\)", "image": "" },
-      { "id": "opt-c", "text": "\\(2^9 \\cdot 3^2\\)", "image": "" },
-      { "id": "opt-d", "text": "\\(2^3 \\cdot 3^{-10}\\)", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "1",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "2",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "3",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "4",
+        "image": ""
+      }
     ],
     "correctKey": 0,
-    "correctKeys": [0],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Pembilang = \\(2^6 \\cdot 3^{-4}\\). Penyebut = \\(2^3 \\cdot 3^{-6}\\).\nHasil = \\(2^{6-3} \\cdot 3^{-4 - (-6)} = 2^3 \\cdot 3^2\\) (Jawaban A)."
+    "discussion": "Banyak adonan yang dibuat sebelum dikurangi takaran gulanya adalah 160 : 40 = 4 adonan\nBanyaknya pengurangan takaran gula = 20/100 x 40 = 8, sehingga tiap adonan membutuhkan 32 gr\nBanyak adonan yang dapat dibuat setelah ada pengurangan gula adalah 160 : 32 = 5 adonan"
   },
   {
     "id": "soal-6",
     "number": 6,
-    "element": "Aljabar",
-    "subElement": "Bentuk Aljabar",
+    "element": "Bilangan",
+    "subElement": "Bilangan Real",
     "type": "KAT",
-    "points": 4,
-    "text": "Diketahui bentuk aljabar berikut:\n\\[4x^2 - 3xy + 2y^2 - 5x + 7\\]\nBerdasarkan bentuk aljabar tersebut, tentukan Benar atau Salah pada setiap pernyataan berikut:",
+    "text": "Sebuah mesin dapat memproduksi 120 botol dalam 3 menit. Berikut adalah  pernyataan-pernyataan  mengenai laju produksi. \nTentukan Benar atau Salah pernyataan berikut dengan memberi tanda centang (v)",
     "image": "",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Bentuk aljabar tersebut memiliki 3 variabel berbeda, yaitu x, y, dan xy.", "key": 1 },
-      { "id": "row-2", "text": "Koefisien dari suku -3xy adalah -3.", "key": 0 },
-      { "id": "row-3", "text": "Bentuk aljabar tersebut terdiri atas 5 suku dan memiliki konstanta 7.", "key": 0 },
-      { "id": "row-4", "text": "Koefisien x adalah 5.", "key": 1 }
+    "catLabels": [
+      "Benar",
+      "Salah"
     ],
-    "discussion": "1. Salah (variabel hanya x dan y).\n2. Benar (koefisien -3xy adalah -3).\n3. Benar (terdiri 5 suku dan konstanta 7).\n4. Salah (koefisien x adalah -5, bukan 5)."
+    "catRows": [
+      {
+        "id": "row-1",
+        "text": "Laju produksinya adalah 30 botol per menit",
+        "key": 1
+      },
+      {
+        "id": "row-2",
+        "text": "Dalam satu jam, mesin dapat memproduksi 2.400 botol",
+        "key": 0
+      },
+      {
+        "id": "row-3",
+        "text": "Untuk memproduksi 1 botol, dibutuhkan waktu 1,5 detik",
+        "key": 0
+      },
+      {
+        "id": "row-4",
+        "text": "Jika kecepatan mesin ditingkatkan dua kali lipat, mesin dapat memproduksi 240 botol dalam 3 menit",
+        "key": 0
+      }
+    ],
+    "discussion": "Laju per menit = 120 botol / 3 menit = 40 botol/menit. \nLaju per jam = 40 botol/menit × 60 menit/jam = 2.400 botol/jam.\nWaktu per botol = 3 menit / 120 botol = 180 detik / 120 botol = 1,5 detik/botol. \nJika kecepatan 2x lipat, produksi juga 2x lipat -> 120 x 2 = 240 botol."
   },
   {
     "id": "soal-7",
     "number": 7,
-    "element": "Aljabar",
-    "subElement": "Fungsi",
-    "type": "PGK",
-    "points": 2,
-    "text": "Jika diketahui himpunan \\(A = \\{1, 2, 3\\}\\) dan \\(B = \\{p, q, r\\}\\), maka pasangan berurutan di bawah ini yang merupakan suatu fungsi dari A ke B adalah… (Pilihan jawaban benar lebih dari satu)",
+    "element": "Bilangan",
+    "subElement": "Bilangan Real",
+    "type": "PG",
+    "text": "Pada hari Minggu pagi, Mirna pergi ke pasar untuk membeli cabai merah dengan uang Rp20.000,00. Jika harga ½ kg cabai merah hari itu adalah Rp12.500,00, maka berat maksimum cabai yang bisa Mirna beli adalah … .\n600 gram\n700 gram\n800 gram\n900 gram",
     "image": "",
     "options": [
-      { "id": "opt-1", "text": "\\(R = \\{(1, p), (2, q), (3, r), (3, p)\\}\\)", "image": "" },
-      { "id": "opt-2", "text": "\\(R = \\{(1, p), (2, q), (3, r)\\}\\)", "image": "" },
-      { "id": "opt-3", "text": "\\(R = \\{(1, q), (2, q), (3, r)\\}\\)", "image": "" },
-      { "id": "opt-4", "text": "\\(R = \\{(1, q), (2, r)\\}\\)", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "600 gram",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "700 gram",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "800 gram",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "900 gram",
+        "image": ""
+      }
     ],
-    "correctKey": 0,
-    "correctKeys": [1, 2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Fungsi mensyaratkan setiap anggota domain (1, 2, 3) memiliki tepat satu kawan di kodomain. Opsi B dan C memenuhi syarat tersebut."
+    "correctKey": 2,
+    "discussion": "Harga dan berat cabai berbanding senilai.\nDiketahui:\nRp12.500,00 → ½ kg = 500 gram\n\nRp20.000,00 → x gram\nHarga 1 gram = 12.500 / 500 = 25\nBerat cabai yang didapatkan 20.000 / 25 = 800 gram"
   },
   {
     "id": "soal-8",
     "number": 8,
-    "element": "Aljabar",
-    "subElement": "Fungsi",
-    "type": "KAT",
-    "points": 4,
-    "text": "Program Kantin Sehat:\nSalah satu program Gerakan Sekolah Sehat adalah mengajak murid membiasakan pola makan sehat dengan membawa bekal bergizi dan memilih makanan sehat di kantin. Seorang murid membeli paket makanan sehat di kantin. Total biaya pembelian dinyatakan dengan persamaan fungsi linear:\n\\[y = 4.000x + 2.000\\]\nKeterangan:\n• \\(x\\) = jumlah paket makanan sehat yang dibeli\n• \\(y\\) = total biaya pembelian dalam rupiah\n• Rp2.000,00 merupakan biaya tetap kemasan\n\nBerdasarkan persamaan dan grafik, tentukan Benar atau Salah pada setiap pernyataan berikut:",
-    "image": "images/soal-8.png",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Harga setiap paket makanan sehat adalah Rp4.000,00.", "key": 0 },
-      { "id": "row-2", "text": "Biaya tetap yang harus dibayar meskipun tidak membeli paket makanan adalah Rp2.000,00.", "key": 1 },
-      { "id": "row-3", "text": "Jika membeli 5 paket makanan sehat, total biaya yang harus dibayar adalah Rp22.000,00.", "key": 0 },
-      { "id": "row-4", "text": "Grafik menunjukkan bahwa total biaya berkurang ketika jumlah paket makanan yang dibeli bertambah.", "key": 1 }
+    "element": "Bilangan",
+    "subElement": "Bilangan Real",
+    "type": "PG",
+    "text": "Jarak antara kota A dan kota B ditempuh sebuah mobil dengan kecepatan rata-rata 60 km/jam selama 3 jam 30 menit. Jika jarak yang sama ditempuh dengan kecepatan rata-rata 90 km/jam, maka waktu yang diperlukan adalah ….\n\nA. 2 jam\nB. 2 jam 15 menit\nC. 2 jam 30 menit\nD. 2 jam 45 menit",
+    "image": "",
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "2 jam",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "2 jam 15 menit",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "2 jam 30 menit",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "2 jam 45 menit",
+        "image": ""
+      }
     ],
-    "discussion": "1. Benar (gradien/tarif per paket = Rp4.000).\n2. Salah (jika x = 0 paket, siswa tidak membeli kemasan).\n3. Benar: y = 4.000(5) + 2.000 = 22.000.\n4. Salah (grafik monoton naik/bertambah)."
+    "correctKey": 1,
+    "discussion": "Jarak = v x t = 60 x 3,5 = 210 km\n\nWaktu tempuh jika kecepatan 90 km/jam\n210 / 90 = 2 ⅓ jam = 2 jam 15 menit"
   },
   {
     "id": "soal-9",
     "number": 9,
     "element": "Aljabar",
-    "subElement": "Fungsi",
-    "type": "PG",
-    "points": 3,
-    "text": "Seorang kurir mengantarkan paket dari Gudang pusat yang terletak di titik acuan \\(O(0, 0)\\). Biaya pengantaran paket mengikuti fungsi jarak \\(f(x) = 3.500x + 10.000\\) di mana \\(x\\) adalah jarak horizontal dari Gudang dalam satuan kilometer. Jika kurir tersebut mengantarkan paket ke Toko Rifa yang terletak pada koordinat \\(R(6, 10)\\) di bidang Cartesius, maka biaya pengantaran paket yang harus dibayar oleh Toko Rifa adalah…",
+    "subElement": "Persamaan dan Pertidaksamaan Linier",
+    "type": "PGK",
+    "text": "Suatu persamaan linier satu variabel memiliki nilai x = 5. . Berilah tanda centang pada  persamaan -persamaan berikut yang memenuhi syarat !\n35 + 5x = 3x + 45\n24x + 34 = 14x + 16\n3 (x - 8) = 2x - 19\n5 (2x + 11) = 5x + 80",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "Rp13.500,00", "image": "" },
-      { "id": "opt-b", "text": "Rp21.000,00", "image": "" },
-      { "id": "opt-c", "text": "Rp31.000,00", "image": "" },
-      { "id": "opt-d", "text": "Rp45.000,00", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "35 + 5x = 3x + 45",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "24x + 34 = 14x + 16",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "3 (x - 8) = 2x - 19",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "5 (2x + 11) = 5x + 80",
+        "image": ""
+      }
     ],
-    "correctKey": 2,
-    "correctKeys": [2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Variabel x adalah jarak horizontal (absis). Dari R(6, 10), x = 6.\n\\(f(6) = 3.500(6) + 10.000 = 21.000 + 10.000 = 31.000\\) (Jawaban C)."
+    "correctKeys": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "discussion": "35 + 5x = 3x + 45\n5x - 3x = 45 - 35\n2x = 10\nx = 10/2 = 5\n\n24x + 34 = 14x + 16\n24x - 14x = 16 - 32\n10x = -32\nx = -32/10 = -3,2\n\n3 (x - 8) = 2x - 19\n3x - 24 = 2x - 19\n3x - 2x = -19 + 24\nx = 5\n\n5 (2x + 11) = 5x + 80 \n10x + 55 = 5x + 80\n10x - 5x = 80 - 55\n5x = 25\nx = 25/5 = 5"
   },
   {
     "id": "soal-10",
     "number": 10,
     "element": "Aljabar",
-    "subElement": "Persamaan/Pertidaksamaan Linear",
+    "subElement": "Persamaan dan Pertidaksamaan Linier",
     "type": "PG",
-    "points": 3,
-    "text": "Cafe Rosefield memiliki 5 cabang yang tersebar di kota Ngawi. Setiap harinya, seluruh cafe tersebut dapat menjual minuman paling sedikit 1000 porsi. Jika keuntungan setiap porsi minuman adalah Rp5.000,00, keuntungan minimal yang diperoleh satu cabang dari cafe Rosefield dalam 1 bulan (30 hari) adalah… rupiah.",
+    "text": "Pak Fredy memiliki sebuah mobil box pengangkut barang dengan daya angkut tidak lebih dari 500 kg. Berat Pak Fredy adalah 60 kg dan dia akan mengangkut kotak barang yang mana setiap kotak beratnya 20 kg. Jumlah  kotak paling banyak yang dapat diangkut oleh pak Fredy dalam sekali pengangkutan adalah … .\n19 kotak\n22 kotak\n24 kotak\n26 kotak",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "10.000.000", "image": "" },
-      { "id": "opt-b", "text": "15.000.000", "image": "" },
-      { "id": "opt-c", "text": "30.000.000", "image": "" },
-      { "id": "opt-d", "text": "40.000.000", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "19 kotak",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "22 kotak",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "24 kotak",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "26 kotak",
+        "image": ""
+      }
     ],
-    "correctKey": 2,
-    "correctKeys": [2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "5 cabang ≥ 1000 porsi => 1 cabang ≥ 200 porsi/hari.\nKeuntungan harian 1 cabang = 200 × Rp5.000 = Rp1.000.000.\nDalam 30 hari = 30 × Rp1.000.000 = Rp30.000.000 (Jawaban C)."
+    "correctKey": 1,
+    "discussion": "Misalkan y adalah jumlah kotak barang\nBentuk pertidaksamaannya adalah \nBerat Pak Fredy + (Berat per kotak x Jumlah kotak)  500\n60 + 20y  500\n20y  500 - 60\n20y  440\ny  440/20\ny  22\n Maka jumlah kotak paling banyak yang dapat diangkut adalah 22 kotak"
   },
   {
     "id": "soal-11",
     "number": 11,
     "element": "Aljabar",
-    "subElement": "Persamaan/Pertidaksamaan Linear",
+    "subElement": "Persamaan dan Pertidaksamaan Linier",
     "type": "PG",
-    "points": 3,
-    "text": "UMKM “Warung Merah Menyala” memproduksi dua menu andalan: Paket A (Nasi Ayam Bakar Madu) dan Paket B (Nasi Empal Suwir Pedas).\n• Bapak Kepala Desa memesan 30 Paket A dan 50 Paket B dengan total tagihan Rp2.950.000,00.\n• Ibu Samilah memesan 40 Paket A dan 20 Paket B dengan total tagihan Rp2.300.000,00.\n\nJika TPQ Al-Madinah memesan 25 Paket A dan 25 Paket B, total biaya yang harus dibayarkan adalah…",
-    "image": "",
+    "text": "Perhatikan nota belanja berikut.\n\nJika pada hari yang sama Atha memiliki uang Rp.165.000,00 dan ingin membeli buku tulis dan pensil dengan kuantitas terbanyak. Maka barang yang dapat dibeli oleh Atha adalah …\n7 buku tulis dan 4 pensil\n6 buku tulis dan 4 pensil\n4 buku tulis dan 6 pensil\n3 buku tulis dan 6 pensil",
+    "image": "images/soal-11.jpg",
     "options": [
-      { "id": "opt-a", "text": "Rp1.550.000", "image": "" },
-      { "id": "opt-b", "text": "Rp1.875.000", "image": "" },
-      { "id": "opt-c", "text": "Rp2.000.000", "image": "" },
-      { "id": "opt-d", "text": "Rp2.125.000", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "7 buku tulis dan 4 pensil",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "6 buku tulis dan 4 pensil",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "4 buku tulis dan 6 pensil",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "3 buku tulis dan 6 pensil",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "SPLDV:\n30x + 50y = 2.950.000 => 3x + 5y = 295.000\n40x + 20y = 2.300.000 => 2x + y = 115.000\nDiperoleh x = Rp40.000 dan y = Rp35.000.\nTotal 25x + 25y = 25(40.000 + 35.000) = 25 × 75.000 = Rp1.875.000 (Jawaban B)."
+    "correctKey": 2,
+    "discussion": "Dimisalkan \nx = harga buku tulis, y = harga pensil\n\n2x + 3y = 80.000 × 1\nx + y = 35.000 × 2\n2x + 3y = 80.000\n2x + 2y = 75.000\ny = 5.000\n\nx + 5.000 = 35.000\nx = 30.000\n\nMaka\n7 buku tulis dan 4 pensil\n(7 × 25000) + (4 × 10.000) = 175.000 + 40.000 = Rp.215.000,00\n6 buku tulis dan 4 pensil\n(6 × 25.000) + (4 × 10.000) = 150.000 + 40.000 = Rp.190.000,00\n4 buku tulis dan 6 pensil\n(4 × 25.000) + (6 × 10.000) = 100.000 +60.000 = Rp.160.000,00 (memenuhi dengan kuantitas terbanyak)\n3 buku tulis dan 6 pensil\n(3 × 25.000) + (6 × 10.000) = 75.000 + 60.000 = Rp.135.000,00 (memenuhi tetapi ada yang lebih banyak kuantitasnya)"
   },
   {
     "id": "soal-12",
     "number": 12,
     "element": "Aljabar",
     "subElement": "Bentuk Aljabar",
-    "type": "PG",
-    "points": 2,
-    "text": "Penyelenggara acara menjual tiket Reguler seharga \\(x\\) rupiah dan tiket VIP seharga \\((x + 50.000)\\) rupiah.\n• Hari pertama terjual \\(y\\) tiket Reguler dan \\(2y\\) tiket VIP.\n• Hari kedua terjual \\(2y\\) tiket Reguler dan \\(y\\) tiket VIP.\n\nBentuk aljabar paling sederhana dari total pendapatan dua hari adalah…",
+    "type": "PGK",
+    "text": "Perhatikan beberapa bentuk aljabar berikut :\n   1. a + b + b\n   2. a – 2b + b\n   3. a + 2b\n   4. a – b\nBerilah tanda  centang pada bentuk-bentuk  aljabar yang ekuivalen dengan bentuk aljabar \n3a – 2(a + b) + b ...\n\n1\n2\n3\n4",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "6y(x + 50.000) rupiah", "image": "" },
-      { "id": "opt-b", "text": "3y(2x + 1.000.000) rupiah", "image": "" },
-      { "id": "opt-c", "text": "3y(2x + 50.000) rupiah", "image": "" },
-      { "id": "opt-d", "text": "3y(x + 50.000) rupiah", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "a + b + b",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "a − 2b + b",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "a + 2b",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "a − b",
+        "image": ""
+      }
     ],
-    "correctKey": 2,
-    "correctKeys": [2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Hari 1: xy + 2y(x + 50.000) = 3xy + 100.000y.\nHari 2: 2xy + y(x + 50.000) = 3xy + 50.000y.\nTotal = 6xy + 150.000y = 3y(2x + 50.000) (Jawaban C)."
+    "correctKeys": [
+      1,
+      3
+    ],
+    "discussion": "3a – 2(a + b) + b = 3a – 2a – 2b + b = a – 2b + b = a – b"
   },
   {
     "id": "soal-13",
     "number": 13,
     "element": "Aljabar",
     "subElement": "Fungsi",
-    "type": "PG",
-    "points": 3,
-    "text": "Andi dan Budi menggunakan layanan taksi daring untuk menghadiri kegiatan Olimpiade Matematika. Perusahaan taksi tersebut menerapkan skema tarif linear yang terdiri atas biaya awal (tarif buka pintu) ditambah biaya per kilometer perjalanan.\n\nMenjelang keberangkatan, panitia memberikan kode voucher potongan (subsidi) sebesar Rp10.000,00 untuk masing-masing peserta. Dengan voucher tersebut, Andi membayar sebesar Rp38.000,00 untuk perjalanan sejauh 4 km, sedangkan Budi membayar sebesar Rp56.000,00 untuk perjalanan sejauh 7 km.\n\nJika \\(x\\) menyatakan jarak tempuh perjalanan dalam kilometer dan \\(f(x)\\) menyatakan rumus fungsi total biaya akhir yang dibayarkan siswa setelah dipotong subsidi, rumus fungsi \\(f(x)\\) yang tepat adalah…",
-    "image": "images/soal-13.png",
+    "type": "PGK",
+    "text": "Di sebuah arena bermain di taman terdapat empat orang anak bernama Andi, Bima, Cinta,\ndan Dona. Andi dan Bima berbadan tinggi, sedangkan anak yang lain tidak. Cinta berambut\nkeriting, sedangkan anak yang lain tidak. Bima, Cinta, dan Dona berkulit kuning, anak yang\nlain tidak. Berdasarkan keterangan tersebut, maka berilah tanda centang yang mewakili  anak yang berkulit kuning tetapi tidak berambut keriting .\nAndi\nBima\nDona\nCinta",
+    "image": "",
     "options": [
-      { "id": "opt-a", "text": "\\(f(x) = 6.000x + 4.000\\)", "image": "" },
-      { "id": "opt-b", "text": "\\(f(x) = 6.000x + 14.000\\)", "image": "" },
-      { "id": "opt-c", "text": "\\(f(x) = 9.000x + 2.000\\)", "image": "" },
-      { "id": "opt-d", "text": "\\(f(x) = 9.000x + 12.000\\)", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "Andi",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "Bima",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "Dona",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "Cinta",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Misalkan fungsi tarif dasar sebelum subsidi adalah T(x) = mx + c. Karena nominal yang dibayarkan sudah dipotong voucher Rp10.000,00, maka tarif dasar aslinya adalah T(4) = 38.000 + 10.000 = 48.000 (4m + c = 48.000) dan T(7) = 56.000 + 10.000 = 66.000 (7m + c = 66.000). Dengan eliminasi: 3m = 18.000 sehingga diperoleh tarif per km m = 6.000. Biaya buka pintu c = 48.000 - 4(6.000) = 24.000. Maka rumus fungsi biaya akhir setelah dipotong voucher subsidi adalah f(x) = (6.000x + 24.000) - 10.000 = 6.000x + 14.000 (Jawaban B)."
+    "correctKeys": [
+      1,
+      2
+    ],
+    "discussion": "Untuk memudahkan masalah tersebut dapat dibuat diagram panah dari masalah tersebut."
   },
   {
     "id": "soal-14",
@@ -278,20 +455,36 @@
     "element": "Aljabar",
     "subElement": "Barisan dan Deret",
     "type": "PGK",
-    "points": 2,
-    "text": "Diketahui suatu barisan bilangan: \\(-16, -14, -12, \\dots\\) memiliki suku sebanyak \\(n\\).\nManakah bentuk umum dari suku ke-n (\\(U_n\\)) yang benar? (Pilihlah semua jawaban yang benar)",
-    "image": "",
+    "text": "Berdasarkan gambar pola di atas, pilihlah semua pernyataan berikut yang bernilai benar!\n□ Banyak segitiga merah pada pola ke-8 adalah 36\n□ Banyak segitiga kuning pada pola ke-8 adalah 36\n□ Jumlah segitiga merah dan kuning pada pola ke-10 adalah 100\n□ Selisih segitiga merah dan kuning pada pola ke-10 adalah 10",
+    "image": "images/soal-14.jpg",
     "options": [
-      { "id": "opt-1", "text": "\\(U_n = -18 + 2n\\)", "image": "" },
-      { "id": "opt-2", "text": "\\(U_n = -16 + 2n\\)", "image": "" },
-      { "id": "opt-3", "text": "\\(U_n = 2(n - 9)\\)", "image": "" },
-      { "id": "opt-4", "text": "\\(U_n = 2n - 20\\)", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "Banyak segitiga merah pada pola ke-8 adalah 36",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "Banyak segitiga kuning pada pola ke-8 adalah 36",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "Jumlah segitiga merah dan kuning pada pola ke-10 adalah 100",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "Selisih segitiga merah dan kuning pada pola ke-10 adalah 10",
+        "image": ""
+      }
     ],
-    "correctKey": 0,
-    "correctKeys": [0, 2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Suku pertama a = -16, beda b = 2.\n\\(U_n = a + (n - 1)b = -16 + (n - 1)2 = -18 + 2n\\).\nDapat difaktorkan menjadi \\(2(n - 9)\\). Opsi 1 dan 3 benar."
+    "correctKeys": [
+      0,
+      2,
+      3
+    ],
+    "discussion": "Analisis Pola\nDari Pola 1 sampai Pola 4\nJumlah seluruh segitiga pada suku ke-n membentuk barisan kuadrat:\n\nSegitiga merah membentuk barisan:\n\nSegitiga kuning membentuk barisan:\n\nAnalisis Pernyataan\nPernyataan 1: Banyak segitiga merah pada pola ke-8 adalah 36.\n\n✅ Benar\nPernyataan 2: Banyak segitiga kuning pada pola ke-8 adalah 36.\n\n❌ Salah\nPernyataan 3: Jumlah segitiga merah dan kuning pada pola ke-10 adalah 100\n\n✅ Benar\nPernyataan 4: Selisih segitiga merah dan kuning pada pola ke-10 adalah 10\n\n✅ Benar\n\nPenjelasan Opsi Pengecoh\nMurid sering menganggap jumlah segitiga kuning sama dengan segitiga merah\nSalah menentukan pola barisan\nPernyataan ini menguji ketelitian membaca pola visual, bukan sekadar menghitung."
   },
   {
     "id": "soal-15",
@@ -299,146 +492,236 @@
     "element": "Aljabar",
     "subElement": "Barisan dan Deret",
     "type": "PG",
-    "points": 3,
-    "text": "Amiril sedang bermain kelereng. Dia menyusun bola kelereng pada lantai seperti pada gambar\n• Pola 1 = 4 kelereng\n• Pola 2 = 8 kelereng\n• Pola 3 = 12 kelereng\n\nJika Amiril menyusun kelereng hingga pola ke-10, maka jumlah seluruh kelereng yang dibutuhkan Amiril adalah…",
-    "image": "images/soal-15.png",
+    "text": "Pak Didun adalah seorang pedagang nasi goreng yang baru memulai usahanya. Pak Didun menjual nasi goreng dengan harga Rp12.000,00 per porsi. Pada hari pertama berjualan, Pak Didun dapat menjual nasi goreng sebanyak 40 porsi dan mendapatkan keuntungan bersih sebesar Rp60.000,00. Kualitas rasa dan layanan yang baik, membuat penjualan nasi goreng Pak Didun meningkat secara tetap yaitu 4 porsi setiap harinya. Jika Pak Didun berjualan selama 30 hari berturut-turut, maka total pendapatan bersih yang diperoleh dalam jangka waktu tersebut adalah… .\nA. Rp3.960.000,00\nB. Rp4.200.000,00\nC. Rp4.410.000,00\nD. Rp4.620.000,00",
+    "image": "",
     "options": [
-      { "id": "opt-a", "text": "40", "image": "" },
-      { "id": "opt-b", "text": "49", "image": "" },
-      { "id": "opt-c", "text": "220", "image": "" },
-      { "id": "opt-d", "text": "440", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "Rp3.960.000,00",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "Rp4.200.000,00",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "Rp4.410.000,00",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "Rp4.620.000,00",
+        "image": ""
+      }
     ],
     "correctKey": 2,
-    "correctKeys": [2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Deret aritmetika: a = 4, b = 4, n = 10.\n\\(S_{10} = \\frac{10}{2} (2(4) + 9(4)) = 5(8 + 36) = 5(44) = 220\\) (Jawaban C)."
+    "discussion": "Keuntungan per porsi\nHari pertama: 40 porsi menghasilkan Rp60.000,00\n→ Keuntungan per porsi = 60.000 ÷ 40 = Rp1.500,00\nJumlah porsi terjual selama 30 hari\nPenjualan harian membentuk barisan aritmetika:\nSuku pertama \nBeda \nBanyak hari \nJumlah porsi:\n\n porsi\nTotal pendapatan bersih\n2.940 × 1.500 = Rp4.410.000,00\n\nPenjelasan Opsi Pengecoh\nA → Murid hanya mengalikan keuntungan hari pertama × 30 hari.\nB → Murid menghitung total porsi dengan kenaikan, tetapi salah menentukan suku terakhir.\nD → Murid benar menghitung jumlah porsi, namun salah menentukan keuntungan per porsi."
   },
   {
     "id": "soal-16",
     "number": 16,
     "element": "Geometri dan Pengukuran",
     "subElement": "Objek Geometri",
-    "type": "PG",
-    "points": 3,
-    "text": "Pada sketsa perlintasan kereta api sebidang berikut, rel kereta api dan jalan raya berpotongan membentuk sudut \\((2x + 15)^\\circ\\) dan \\((3x - 10)^\\circ\\).\n\nBesar sudut antara rel arah stasiun dan jalan raya arah permukiman, yaitu sudut \\((3x - 10)^\\circ\\), adalah…",
-    "image": "images/soal-16.png",
-    "options": [
-      { "id": "opt-a", "text": "41°", "image": "" },
-      { "id": "opt-b", "text": "65°", "image": "" },
-      { "id": "opt-c", "text": "85°", "image": "" },
-      { "id": "opt-d", "text": "95°", "image": "" }
+    "type": "KAT",
+    "text": "Perhatikan gambar berikut!\n \nJika PX = SR, SR ∥ PQ, serta ∆PQR sama sisi, maka berdasarkan informasi tersebut maka berilah tanda centang sesuai dengan kolom Benar atau Salah dari  pernyataan-pernyataan berikut.",
+    "image": "images/soal-16.jpg",
+    "catLabels": [
+      "Benar",
+      "Salah"
     ],
-    "correctKey": 3,
-    "correctKeys": [3],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Kedua sudut saling berpelurus: (2x + 15) + (3x - 10) = 180 => 5x + 5 = 180 => 5x = 175 => x = 35.\nBesar sudut: 3(35) - 10 = 105 - 10 = 95° (Jawaban D)."
+    "catRows": [
+      {
+        "id": "row-1",
+        "text": "∆PQX kongruen dengan ∆RPS.",
+        "key": 0
+      },
+      {
+        "id": "row-2",
+        "text": "∠QPX = ∠PRS.",
+        "key": 0
+      },
+      {
+        "id": "row-3",
+        "text": "Besar ∠SRQ = 150°.",
+        "key": 1
+      },
+      {
+        "id": "row-4",
+        "text": "Jika besar ∠PSR = 67°, maka besar sudut ∠XQR = 12°",
+        "key": 1
+      }
+    ],
+    "discussion": "Pernyataan 1\nBenar, PX = SR           (diketahui)\n            ∠QPX = ∠PRS (berseberangan dalam)\n            PQ = RP           (∆PQR sama sisi)\n            berdasarkan asas sisi – sudut – sisi maka ∆PQX kongruen dengan ∆RPS\n\nPernyataan 2\nBenar, karena ∠QPX dan ∠PRS saling berseberangan dalam\n\nPernyataan 3\nSalah, besar ∠QRP = 60° karena ∆PQR sama sisi\nSedangkan ∠PRS = ∠QPX = 60° karena berseberangan dalam\nSehingga, ∠SRQ = ∠QRP + ∠PRS\n                            = 60° + 60°  \n                            = 120°  \n\nPernyataan 4\nSalah, ∠PXQ = ∠PSR = 67° (karena ∆PQX kongruen dengan ∆RPS) \n∠PQX = 180° - ∠PXQ - ∠QPX\n           = 180° - 67° - 60°\n           = 53°\nSehingga, ∠XQR = 60° - ∠PQX\n                            = 60° - 53°\n                            = 7°"
   },
   {
     "id": "soal-17",
     "number": 17,
     "element": "Geometri dan Pengukuran",
     "subElement": "Objek Geometri",
-    "type": "PGK",
-    "points": 4,
-    "text": "Diketahui jaring-jaring prisma dengan alas berbentuk segitiga siku-siku seperti pada gambar.\nPilihlah pernyataan yang tepat sesuai dengan gambar tersebut! (Jawaban benar lebih dari satu)",
-    "image": "images/soal-17.png",
+    "type": "PG",
+    "text": "Perhatikan gambar berikut!\n \nTitik E dan F adalah titik tengah AC dan BD. Panjang EF adalah … .\nA. 3 cm\nB. 4 cm\nC. 6 cm\nD. 8 cm",
+    "image": "images/soal-17.jpg",
     "options": [
-      { "id": "opt-1", "text": "Nilai x = 5", "image": "" },
-      { "id": "opt-2", "text": "Nilai y = 2,5", "image": "" },
-      { "id": "opt-3", "text": "Tinggi prisma = 12 cm", "image": "" },
-      { "id": "opt-4", "text": "Keliling alas = 30 cm", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "3 cm",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "4 cm",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "6 cm",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "8 cm",
+        "image": ""
+      }
     ],
     "correctKey": 0,
-    "correctKeys": [0, 3],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Pythagoras segitiga alas: \\((x+8)^2 = 12^2 + x^2 \\Rightarrow 16x + 64 = 144 \\Rightarrow 16x = 80 \\Rightarrow x = 5\\).\nSisi alas: 5, 12, 13. Keliling alas = 5 + 12 + 13 = 30 cm.\nTinggi prisma = x - 1 = 4 cm. Nilai 2y + 1 = 4 => y = 1,5. Pernyataan 1 dan 4 benar."
+    "discussion": ""
   },
   {
     "id": "soal-18",
     "number": 18,
     "element": "Geometri dan Pengukuran",
     "subElement": "Objek Geometri",
-    "type": "PGK",
-    "points": 3,
-    "text": "Dalam rangka kegiatan Adiwiyata, murid membuat hiasan berbentuk segitiga dari bambu. Bambu penguat DE dipasang sejajar dengan alas BC. Diketahui sudut kemiringan ikatan bambu \\(\\angle ADE = 55^\\circ\\) dan sudut alas \\(\\angle ACB = 60^\\circ\\).\n\nTentukan semua pernyataan yang benar berdasarkan informasi tersebut! (Pilihlah semua jawaban yang benar)",
-    "image": "images/soal-18.png",
+    "type": "PG",
+    "text": "Rubik berukuran 3x3 memiliki enam sisi dengan warna berbeda nampak seperti gambar berikut:\n\nRubik tersebut disusun oleh beberapa kubus satuan dengan ukuran yang sama. Sisi kubus satuan yang nampak di sisi luar memiliki warna selain hitam sedangkan sisi bagian dalam berwarna hitam. Banyak sisi kubus yang berwarna hitam adalah … .\nA. 81 sisi\nB. 90 sisi\nC. 106 sisi\nD. 108 sisi",
+    "image": "images/soal-18.jpg",
     "options": [
-      { "id": "opt-1", "text": "Besar sudut \\(\\angle ABC\\) adalah 55°", "image": "" },
-      { "id": "opt-2", "text": "Besar sudut \\(\\angle BAC\\) adalah 65°", "image": "" },
-      { "id": "opt-3", "text": "Besar sudut \\(\\angle AED\\) adalah 60°", "image": "" },
-      { "id": "opt-4", "text": "Jumlah sudut dalam pada segitiga ADE adalah 180°", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "81 sisi",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "90 sisi",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "106 sisi",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "108 sisi",
+        "image": ""
+      }
     ],
-    "correctKey": 0,
-    "correctKeys": [0, 1, 3],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "DE // BC sehingga \\(\\angle ABC = \\angle ADE = 55^\\circ\\) (sehadap) dan \\(\\angle AED = \\angle ACB = 60^\\circ\\) (sehadap).\n\\(\\angle BAC = 180^\\circ - 55^\\circ - 60^\\circ = 65^\\circ\\).\nJumlah sudut segitiga ADE selalu 180°. Keempat pernyataan bernilai benar."
+    "correctKey": 3,
+    "discussion": "Rubik 3x3 tersebut berisi 27 kubus satuan maka terdapat 27 x 6 = 162 sisi\nSisi kubus yang berwarna = 9 x 6 = 54 sisi\nMaka sisi kubus yang berwarna hitam = 162 - 54 = 108 sisi"
   },
   {
     "id": "soal-19",
     "number": 19,
     "element": "Geometri dan Pengukuran",
-    "subElement": "Objek Geometri",
+    "subElement": "Transformasi Geometri",
     "type": "PG",
-    "points": 3,
-    "text": "Sebuah rancangan rumah memiliki atap bagian depan berbentuk segitiga sama kaki dengan lebar depan rumah 4 meter dan tinggi atap 2 meter seperti yang terlihat pada gambar. Kayu penyangga genting pada kedua sisi miring atap dilebihkan masing-masing sebesar 25 cm (0,25 m).\n\nJika kayu jati yang tersedia sepanjang 7 meter, kemungkinan sisa kayu setelah digunakan sebagai penyangga bagian depan atap adalah…",
-    "image": "images/soal-19.jpg",
+    "text": "Setiap musim hujan, wilayah Desa Sumbermanjing sering mengalami banjir akibat luapan sungai. Banjir menyebabkan beberapa rumah warga terendam dan memaksa warga mengungsi ke tempat yang lebih aman. Pemerintah daerah bersama tim relawan berupaya menyusun peta evakuasi yang akurat dan mudah dipahami agar proses penyelamatan dapat dilakukan dengan cepat dan terkoordinasi.\nUntuk keperluan tersebut, desa digambarkan dalam peta berbasis koordinat Cartesius. Setiap lokasi penting, seperti rumah warga, posko evakuasi (2,3), sekolah darurat(-1,5), gudang logistik (0,0), posko pengungsian(-4,10), dan jalur evakuasi, dinyatakan dalam bentuk titik-titik koordinat. Namun, karena kondisi lapangan sering berubah (misalnya jalan terputus, air semakin tinggi, atau lokasi pengungsian dipindahkan), peta harus disesuaikan kembali.\nTim perancang peta memutuskan menggunakan konsep transformasi geometri untuk memodelkan perubahan posisi lokasi-lokasi penting tersebut. Perpindahan lokasi dinyatakan sebagai translasi, perubahan sudut pandang peta dinyatakan sebagai rotasi, penyesuaian sistem koordinat dinyatakan sebagai refleksi, dan perubahan skala peta dinyatakan sebagai dilatasi.\nPada penggambaran peta, ternyata terjadi kesalahan pada skala sehingga peta tersebut digambar ulang dengan skala 2 dengan pusat (0,0). Koordinat posko pengungsian terbaru yang harus dituliskan adalah….\n(10,-4)\n(4,-10)\n(-8,20)\n(20,-8)",
+    "image": "",
     "options": [
-      { "id": "opt-a", "text": "Lebih dari 1,5 meter", "image": "" },
-      { "id": "opt-b", "text": "Antara 1 sampai 1,5 meter", "image": "" },
-      { "id": "opt-c", "text": "Antara 50 cm sampai 1 meter", "image": "" },
-      { "id": "opt-d", "text": "Tidak sampai 50 cm", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "(10,-4)",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "(4,-10)",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "(-8,20)",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "(20,-8)",
+        "image": ""
+      }
     ],
     "correctKey": 2,
-    "correctKeys": [2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Sisi miring atap: \\(c = \\sqrt{2^2 + 2^2} = \\sqrt{8} \\approx 2{,}828 \\text{ m}\\).\nTotal panjang 2 sisi miring + lebihan = 2(2,828) + 2(0,25) = 5,656 + 0,50 = 6,156 m (atau pendekatan 6,36 m).\nSisa kayu dari 7 m adalah sekitar 0,64 m – 0,84 m (antara 50 cm sampai 1 meter) (Jawaban C)."
+    "discussion": "Koordinat awal posko keselamatan adalah (-4,10).\n Peta digambar ulang dengan skala 2 dan pusat (0,0).\nSetiap koordinat dikalikan 2.\n (-4,10) menjadi (-8,20)."
   },
   {
     "id": "soal-20",
     "number": 20,
     "element": "Geometri dan Pengukuran",
     "subElement": "Transformasi Geometri",
-    "type": "KAT",
-    "points": 4,
-    "text": "Sebuah segitiga ABC memiliki koordinat titik \\(A(2, 3)\\), \\(B(5, 3)\\), dan \\(C(3, y)\\). Segitiga tersebut digeser sehingga diperoleh segitiga \\(A'B'C'\\) dengan koordinat \\(A'(-2, 5)\\).\n\nTentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    "image": "",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Koordinat titik B' adalah (1, 5).", "key": 0 },
-      { "id": "row-2", "text": "Jika C'(-1, 8), maka nilai y pada titik C adalah 6.", "key": 0 },
-      { "id": "row-3", "text": "Luas segitiga A'B'C' lebih besar daripada luas segitiga ABC.", "key": 1 },
-      { "id": "row-4", "text": "Bentuk dan ukuran segitiga berubah setelah translasi.", "key": 1 }
+    "type": "PGK",
+    "text": "Tornado merupakan salah satu bencana yang umum terjadi di Amerika Serikat, oleh karena itu, para ilmuwan membuat pemodelan untuk melakukan mitigasi bencana dengan cara menebak arah tornado sehingga evakuasi bisa dilakukan lebih awal. Suatu Tornado A mula-mula berada di Dallas dengan koordinat D(4,7) lalu bergerak sejauh T1(2a,3b), dan bergerak lagi sejauh T2(4b,-a). Tornado tersebut berhenti di Little Rock dengan koordinat L(10,9). \nIlmuwan tersebut memperkirakan, tornado tersebut akan bergerak lagi dengan pola T3(a,b). .Berilah tanda centang pada penyataan -pernyataan berikut yang benar\n\nSetelah dari Little Rock, tornado tersebut akan diprediksi beregerak sejauh T3(1,1)\nJika arah utara dimodelkan oleh sumbu y positif, maka tornado bergerak menuju arah timur laut dari kota Dallas.\nDari Little Rock, tornado tersebut akan bergerak lagi menuju koordinat (11,10)\nKarena pergerakan awan yang tiba-tiba berubah, tornado tersebut diprediksi bergerak dari Little Rock sejauh T4(-3a,-4b). Kota Springfield dengan koordinat S(7,5) merupakan kota yang akan terdampak tornado.",
+    "image": "images/soal-20.jpg",
+    "options": [
+      {
+        "id": "opt-1",
+        "text": "Setelah dari Little Rock, tornado tersebut akan diprediksi beregerak sejauh T3(1,1)",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "Jika arah utara dimodelkan oleh sumbu y positif, maka tornado bergerak menuju arah timur laut dari kota Dallas.",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "Dari Little Rock, tornado tersebut akan bergerak lagi menuju koordinat (11,10)",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "Karena pergerakan awan yang tiba-tiba berubah, tornado tersebut diprediksi bergerak dari Little Rock sejauh T4(-3a,-4b). Kota Springfield dengan koordinat S(7,5) merupakan kota yang akan terdampak tornado.",
+        "image": ""
+      }
     ],
-    "discussion": "Vektor translasi T = (-2 - 2, 5 - 3) = (-4, 2).\n1. B' = (5 - 4, 3 + 2) = (1, 5) (Benar)\n2. C' = (3 - 4, y + 2) = (-1, 8) => y + 2 = 8 => y = 6 (Benar)\n3. Translasi tidak mengubah luas bangun (Salah)\n4. Translasi adalah transformasi isometri yang mempertahankan bentuk dan ukuran (Salah)."
+    "correctKeys": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "discussion": "4 + 2a + 4b = 10\n 2a + 4b = 6\n a + 2b = 3\n\n 7 + 3b - a = 9\n -a + 3b = 2\n a = 3b - 2\nSubstitusi\n (3b - 2) + 2b = 3\n 5b = 5\n b = 1; a = 1\nSehingga\n T3 = (a,b) = (1,1)\nInterpretasi arah\n Sumbu y positif menyatakan arah utara dan sumbu x positif arah timur.\n Vektor T3(1,1) menunjukkan pergerakan ke timur dan ke utara secara bersamaan, sehingga arah gerak tornado adalah timur laut dari Dallas.\nPergerakan dari Little Rock\n L(10,9) + T3(1,1) = (11,10)\nPrediksi perubahan arah\n T4 = (-3a, -4b)\n Dengan a = 1 dan b = 1 diperoleh\n T4 = (-3, -4)\nDampak ke Kota Springfield\n L(10,9) + T4(-3,-4) = (7,5) \nKoordinat tersebut sesuai dengan S(7,5), sehingga Kota Springfield merupakan kota yang akan terdampak tornado."
   },
   {
     "id": "soal-21",
     "number": 21,
     "element": "Geometri dan Pengukuran",
     "subElement": "Pengukuran",
-    "type": "PGK",
-    "points": 3,
-    "text": "Dua antena sektoral memiliki daerah jangkauan berbentuk juring:\n• Antena A (2,6 GHz): sudut pusat 60° dan jari-jari 14 km.\n• Antena B (700 MHz): sudut pusat 40° dan jari-jari 21 km.\n\nDengan \\(\\pi = \\frac{22}{7}\\), pilihlah semua pernyataan yang benar mengenai kedua antena tersebut! (Pilihlah semua jawaban yang benar)",
-    "image": "images/soal-21.png",
-    "options": [
-      { "id": "opt-1", "text": "Luas jangkauan antena A lebih kecil daripada luas jangkauan antena B.", "image": "" },
-      { "id": "opt-2", "text": "Panjang busur batas terluar jangkauan antena A sama dengan antena B.", "image": "" },
-      { "id": "opt-3", "text": "Jangkauan antena A lebih luas dan busurnya lebih panjang karena sudut pusatnya lebih besar.", "image": "" },
-      { "id": "opt-4", "text": "Jika sudut pusat antena B diperbesar menjadi 60° dengan jari-jari tetap, luas jangkauannya menjadi 1,5 kali semula.", "image": "" }
+    "type": "KAT",
+    "text": "Revitalisasi Taman Literasi Sekolah (Program Lingkungan 2024)\nPada tahun 2024, sebuah SMP negeri mengikuti program revitalisasi ruang literasi terbuka. Taman literasi dirancang berbentuk persegi panjang dengan ukuran 18 m × 14 m.\nPada salah satu sisi lebarnya dibangun taman baca berbentuk setengah lingkaran Seluruh bagian luar taman akan dipasangi pagar besi ramah lingkungan.Perhatikan pernyataan-pernyataan berikut. Berilah tanda centang pada kolom Benar atau Salah",
+    "image": "images/soal-21.jpg",
+    "catLabels": [
+      "Benar",
+      "Salah"
     ],
-    "correctKey": 0,
-    "correctKeys": [0, 1, 3],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Luas A = (60/360) × (22/7) × 14 × 14 ≈ 102,67 km².\nLuas B = (40/360) × (22/7) × 21 × 21 = 154 km².\nBusur A = (60/360) × 2 × (22/7) × 14 ≈ 14,67 km.\nBusur B = (40/360) × 2 × (22/7) × 21 ≈ 14,67 km.\nPernyataan 1, 2, dan 4 benar."
+    "catRows": [
+      {
+        "id": "row-1",
+        "text": "Panjang pagar keliling bagian luar taman adalah 94 meter.",
+        "key": 1
+      },
+      {
+        "id": "row-2",
+        "text": "Jika pagar tambahan dipasang pada sisi lebar taman, total panjang pagar menjadi 108 meter.",
+        "key": 0
+      },
+      {
+        "id": "row-3",
+        "text": "Keliling persegi panjang taman adalah 64 meter.",
+        "key": 0
+      }
+    ],
+    "discussion": "Pernyataan pertama (Salah)\nKeliling persegi panjang = 2x18+14= 50 meter\nKeliling setengah lingkaran = 2.π.r\n= 2. 22/7 . 7\n= 44  meter\n\nTotal panjang pagar kelilingnya 94 meter.\n\nPernyataan kedua (Benar)\nKeliling = 94 +14= 108 m\nPernyataan ketiga (Benar)\nKeliling persegi panjang = 2 x (p+l)\n= 2 x ( 18 + 14)\n= 2 x (32) \n= 64 meter"
   },
   {
     "id": "soal-22",
@@ -446,20 +729,32 @@
     "element": "Geometri dan Pengukuran",
     "subElement": "Pengukuran",
     "type": "PG",
-    "points": 4,
-    "text": "Pak Adam memiliki sebidang kebun berbentuk persegi panjang dengan luas 432 m² dan panjang 24 m seperti ditunjukkan pada gambar. Di dalam kebun tersebut terdapat kandang ayam berbentuk persegi panjang dengan salah satu sisinya berukuran 12 m.\n\nJika kebun dan kandang ayam berbentuk persegi panjang yang sebangun, keliling dan luas kandang ayam berturut turut adalah ... .",
-    "image": "images/soal-22.jpg",
+    "text": "Pak Agung merupakan pemilik toko Indah Makmur yang bergerak dibidang bahan bangunan. Beliau sedang membuat papan reklame terbaru untuk tokonya sebagai bagian branding tokonya. Papan reklame tersebut berbentuk setengah lingkaran sebanyak 2 bidang yang digabung menjadi satu. Sehingga papan reklame tersebut memiliki ukuran diameter 280 cm. Jika papan reklame akan dicat dengan satu warna sebagai warna dasarnya, yang mana kaleng cat memiliki jangkauan 1 m² per kalengnya. .Total  kaleng cat yang dapat dibeli Pak Agung untuk mengecat papan reklame tersebut  adalah … .\n\n5 kaleng\n6 kaleng\n7 kaleng\n8 kaleng",
+    "image": "",
     "options": [
-      { "id": "opt-a", "text": "42 m dan 108 m²", "image": "" },
-      { "id": "opt-b", "text": "56 m dan 192 m²", "image": "" },
-      { "id": "opt-c", "text": "84 m dan 216 m²", "image": "" },
-      { "id": "opt-d", "text": "84 m dan 288 m²", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "5 kaleng",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "6 kaleng",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "7 kaleng",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "8 kaleng",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Lebar kebun = 432 / 24 = 18 m. Kebun berukuran 24 m × 18 m.\nKesebangunan kandang (lebar 12 m bersesuaian dengan 18 m):\nPanjang kandang = (12 / 18) × 24 = 16 m.\nLuas kandang ayam = 12 × 16 = 192 m² (Jawaban B)."
+    "correctKey": 2,
+    "discussion": "Diketahui:\nDiameter = 280 cm\nDitanyakan berapa kaleng cat yang dibeli? (menentukan luas lingkaran terlebih dahulu)\nPenyelesaian:\nLuas lingkaran:\n\nSehingga kaleng cat yang dibutuhkan ialah 7 kaleng (karena per kaleng mencakup 1 m²)"
   },
   {
     "id": "soal-23",
@@ -467,20 +762,32 @@
     "element": "Geometri dan Pengukuran",
     "subElement": "Pengukuran",
     "type": "PG",
-    "points": 3,
-    "text": "Untuk mendistribusikan Makan Bergizi Gratis (MBG) ke sekolah-sekolah, pihak penyedia membeli mobil box dengan dimensi box: panjang 2.600 mm, lebar 1.775 mm, dan tinggi 1.960 mm.\nDiketahui dimensi wadah/ompreng MBG adalah 260 mm × 355 mm × 40 mm.\n\nBox mobil akan diisi semaksimal mungkin dengan ompreng. Jika 1 sekolah terdapat 800 murid, banyak sekolah yang dapat dikunjungi mobil box MBG dalam sekali antar adalah…",
-    "image": "images/soal-23.png",
+    "text": "Sebuah sekolah sedang menyiapkan kolam renang baru untuk kegiatan pembelajaran olahraga air. Kolam renang tersebut dirancang dengan dasar yang miring, sehingga bagian dangkal berada di depan dan semakin dalam ke arah belakang agar aman digunakan oleh siswa dengan kemampuan berenang yang berbeda-beda.\nBentuk dan ukuran kolam renang tersebut ditunjukkan pada gambar di samping. Kolam akan diisi air hingga penuh sebelum digunakan.\nJika diketahui bahwa 1 liter air setara dengan 1 dm³ atau 1.000 cm³, maka volume air yang dibutuhkan untuk mengisi kolam renang tersebut adalah …\n \nA. 840.000 liter\nB. 910.000 liter\nC. 1.440.000 liter\nD. 1.820.000 liter",
+    "image": "",
     "options": [
-      { "id": "opt-a", "text": "1 sekolah", "image": "" },
-      { "id": "opt-b", "text": "2 sekolah", "image": "" },
-      { "id": "opt-c", "text": "3 sekolah", "image": "" },
-      { "id": "opt-d", "text": "4 sekolah", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "840.000 liter",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "910.000 liter",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "1.440.000 liter",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "1.820.000 liter",
+        "image": ""
+      }
     ],
-    "correctKey": 2,
-    "correctKeys": [2],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Kapasitas muat ompreng: (2.600/260) × (1.775/355) × (1.960/40) = 10 × 5 × 49 = 2.450 ompreng.\nBanyak sekolah = 2.450 / 800 ≈ 3,06 => 3 sekolah penuh (Jawaban C)."
+    "correctKey": 1,
+    "discussion": "L = 1/2 × (jumlah sisi sejajar) × tinggi\nHasil perhitungan luas penampang adalah 45,5 m².\nV = 45,5 × 20 = 910 m³.\n910 m³ = 910.000 liter."
   },
   {
     "id": "soal-24",
@@ -488,41 +795,66 @@
     "element": "Geometri dan Pengukuran",
     "subElement": "Pengukuran",
     "type": "KAT",
-    "points": 4,
-    "text": "Pak Budi menjual es cokelat menggunakan tangki berbentuk tabung. Tangki awal memiliki jari-jari 35 cm dan tinggi 80 cm. Setiap 1 liter es cokelat menghasilkan keuntungan bersih Rp5.000,00.\nPak Budi ingin memperbesar tangkinya dengan dua pilihan:\n• Pilihan A: Tinggi tangki menjadi 160 cm, jari-jari tetap 35 cm.\n• Pilihan B: Jari-jari tangki menjadi 70 cm, tinggi tetap 80 cm.\n(Gunakan \\(\\pi = \\frac{22}{7}\\))\n\nTentukan Benar atau Salah pada setiap pernyataan berikut:",
-    "image": "",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Jika Pak Budi memilih Pilihan A, volume es cokelat yang dapat dijual menjadi dua kali lipat.", "key": 0 },
-      { "id": "row-2", "text": "Jika Pak Budi memilih Pilihan B, volume es cokelat yang dapat dijual menjadi dua kali lipat.", "key": 1 },
-      { "id": "row-3", "text": "Jika memilih Pilihan A, keuntungan Pak Budi adalah Rp3.000.000,00.", "key": 1 },
-      { "id": "row-4", "text": "Pilihan B menghasilkan keuntungan dua kali lipat dibandingkan Pilihan A.", "key": 0 }
+    "text": "Seorang petugas kebersihan sekolah menyimpan air cadangan di dalam sebuah drum berbentuk tabung yang diletakkan secara horizontal. Volume air di dalam drum adalah 98,56 liter.\n (Gunakan π = 22/7)\nPerhatikan pernyataan-pernyataan berikut. Berilah tanda centang pada kolom Benar atau Salah",
+    "image": "images/soal-24.jpg",
+    "catLabels": [
+      "Benar",
+      "Salah"
     ],
-    "discussion": "Volume awal = 308 liter (keuntungan Rp1.540.000).\nVolume A = 616 liter (2x awal, keuntungan Rp3.080.000).\nVolume B = 1.232 liter (4x awal, keuntungan Rp6.160.000).\nPernyataan 1 Benar, Pernyataan 2 Salah (4x), Pernyataan 3 Salah (Rp3.080.000), Pernyataan 4 Benar (6.160.000 / 3.080.000 = 2x)."
+    "catRows": [
+      {
+        "id": "row-1",
+        "text": "Jari-jari drum lebih dari 25 cm.",
+        "key": 0
+      },
+      {
+        "id": "row-2",
+        "text": "Ketinggian air di dalam drum sama dengan jari-jari drum.",
+        "key": 0
+      },
+      {
+        "id": "row-3",
+        "text": "Diameter drum tersebut adalah 58 cm.",
+        "key": 1
+      }
+    ],
+    "discussion": "Pernyataan (1 ) Jari-jari drum lebih dari 25  cm     ( Benar) Jari-jari=28 \nPernyataan (2)\n“Ketinggian air di dalam drum sama dengan jari-jari drum.”\nDrum terisi setengah bagian dan diletakkan horizontal.\n Pada kondisi ini:\nPenampang air berbentuk setengah lingkaran\n\nTinggi air dari dasar drum tepat mencapai pusat lingkaran\nArtinya, tinggi air = jari-jari drum. Pernyataan (2) benar\n Pernyataan (3)\n“Diameter drum tersebut adalah 58 cm”\nJari-jari 28 cm  diameter 56 cm ( salah)"
   },
   {
     "id": "soal-25",
     "number": 25,
     "element": "Data dan Peluang",
     "subElement": "Data",
-    "type": "PG",
-    "points": 2,
-    "text": "Perolehan medali Kontingen Indonesia pada Asian Games 2026 dicatat sebagai berikut:\n• Perunggu: 23 medali\n• Emas: 5 medali\n• Perak: 11 medali\n\nDiagram batang dan kesimpulan yang tepat sesuai data di atas ditunjukkan oleh…",
-    "image": "images/soal-25.png",
+    "type": "PGK",
+    "text": "Perjalanan dengan menggunakan kereta api dari Malang menuju ke Jogjakarta dapat dilakukan pada pagi, siang dan malam hari. Banyaknya jenis tiket yang tersedia pada tanggal tertentu disajikan dalam tabel berikut\n\nBerdasarkan data tersebut, berilah tanda centang (V) pada pernyataan-pernyataan  di bawah ini yang benar.\nJika dipilih secara acak, peluang mendapatkan tiket kereta malam paling besar dibandingkan yang lain\nJika dipilih secara acak, peluang mendapatkan tiket kereta ekonomi lebih kecil dari eksekutif\nPeluang mendapatkan tiket kereta ekonomi pagi sebesar 1 dari keseluruhan\n4\nPeluang mendapatkan tiket eksekutif siang paling kecil jika dibandingkan yang lain",
+    "image": "images/soal-25.jpg",
     "options": [
-      { "id": "opt-a", "text": "Diagram A (Kesimpulan: Medali emas paling banyak diraih)", "image": "" },
-      { "id": "opt-b", "text": "Diagram B (Kesimpulan: Medali emas paling sedikit diraih)", "image": "" },
-      { "id": "opt-c", "text": "Diagram C (Kesimpulan: Medali perunggu paling banyak diraih)", "image": "" },
-      { "id": "opt-d", "text": "Diagram D (Kesimpulan: Medali perak paling banyak diraih)", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "Jika dipilih secara acak, peluang mendapatkan tiket kereta malam paling besar dibandingkan yang lain",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "Jika dipilih secara acak, peluang mendapatkan tiket kereta ekonomi lebih kecil dari eksekutif",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "Peluang mendapatkan tiket kereta ekonomi pagi sebesar 1 dari keseluruhan 4",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "Peluang mendapatkan tiket eksekutif siang paling kecil jika dibandingkan yang lain",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Diagram B menunjukkan tinggi batang Perunggu = 23, Emas = 5, dan Perak = 11 dengan kesimpulan tepat: Medali emas paling sedikit diraih (Jawaban B)."
+    "correctKeys": [
+      0,
+      3
+    ],
+    "discussion": "Berdasarkan data tersebut, berilah tanda centang (V) pada pernyataan di bawah ini yang benar\nJika dipilih secara acak, peluang mendapatkan tiket kereta malam paling besar dibandingkan yang lain\nP(A) = 14/35 (peluang paling besar dibandingkan yang lain)\nJika dipilih secara acak, peluang mendapatkan tiket kereta ekonomi lebih kecil dari eksekutif\nPernyataan tersebut salah, karena peluang mendapatkan tiket ekonomi  sebesar 22/35 lebih besar dari tiket eksekutif yaitu 13/35\nPeluang mendapatkan tiket kereta ekonomi pagi sebesar ¼ dari keseluruhan   P(A)= P(A) = 7/35 = 1 /35 (Pernyataan tersebut salah)\n                  Peluang mendapatkan tiket eksekutif siang paling kecil jika dibandingkan yang lain\nPernyataan tersebut tepat, karena tiket pada eksekutif siang lebih kecil dibandingkan yang lain\nJika dilakukan percobaan mengambil 14 kali tiket untuk perjalanan ke Jogja, maka frekuensi harapan munculnya tiket ekonomi malam adalah 4\nFrekuensi Harapan  = 10/35 x 14 = 4 ( pernyataan tersebut benar )"
   },
   {
     "id": "soal-26",
@@ -530,20 +862,35 @@
     "element": "Data dan Peluang",
     "subElement": "Data",
     "type": "PGK",
-    "points": 3,
-    "text": "Berikut data penjualan berbagai merek buku tulis di koperasi sekolah selama seminggu:\n• Merek A: 45 eksemplar\n• Merek B: 78 eksemplar\n• Merek C: 60 eksemplar\n• Merek D: 78 eksemplar\n• Merek E: 52 eksemplar\n\nBerdasarkan data tersebut, tentukan pernyataan-pernyataan berikut yang benar mengenai modus! (Pilihlah semua jawaban yang benar)",
-    "image": "images/soal-26.png",
+    "text": "SMP Bintang Harapan sedang menjalankan program “Sekolah Sehat”. Salah satu kegiatan dalam program ini adalah mengamati kebiasaan siswa dalam membawa bekal dan botol minum dari rumah.\nSetelah dilakukan survey terhadap seluruh siswa, diperoleh data sebagai berikut:\n●       70% siswa membawa bekal makanan dari rumah.\n●       50% siswa membawa botol minum sendiri.\n●       30% siswa membawa keduanya.\nBerdasarkan data tersebut, berilah tanda centang (V) pada pernyataan-pernyataan  di bawah ini yang benar.\nPeluang siswa yang membawa bekal tetapi tidak membawa botol minum adalah 40%.\nPeluang siswa yang membawa salah satu saja (bekal atau botol minum) adalah 50%.\nPeluang siswa yang membawa bekal atau botol minum (atau keduanya) adalah 80%.\nPeluang siswa yang tidak membawa bekal maupun botol minum adalah 10%.",
+    "image": "",
     "options": [
-      { "id": "opt-1", "text": "Modus dari data penjualan buku tulis tersebut adalah 78.", "image": "" },
-      { "id": "opt-2", "text": "Merek buku tulis yang paling banyak diminati atau paling sering terjual adalah Merek B dan Merek D.", "image": "" },
-      { "id": "opt-3", "text": "Modus dari data tersebut hanya ada satu, yaitu Merek B saja.", "image": "" },
-      { "id": "opt-4", "text": "Data penjualan di atas termasuk ke dalam jenis data bimodal (memiliki dua modus).", "image": "" }
+      {
+        "id": "opt-1",
+        "text": "Peluang siswa yang membawa bekal tetapi tidak membawa botol minum adalah 40%.",
+        "image": ""
+      },
+      {
+        "id": "opt-2",
+        "text": "Peluang siswa yang membawa salah satu saja (bekal atau botol minum) adalah 50%.",
+        "image": ""
+      },
+      {
+        "id": "opt-3",
+        "text": "Peluang siswa yang membawa bekal atau botol minum (atau keduanya) adalah 80%.",
+        "image": ""
+      },
+      {
+        "id": "opt-4",
+        "text": "Peluang siswa yang tidak membawa bekal maupun botol minum adalah 10%.",
+        "image": ""
+      }
     ],
-    "correctKey": 0,
-    "correctKeys": [0, 1, 3],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Penjualan tertinggi adalah 78 eksemplar (Merek B dan Merek D). Data memiliki dua modus sehingga disebut bimodal. Pernyataan 1, 2, dan 4 benar."
+    "correctKeys": [
+      0,
+      3
+    ],
+    "discussion": "Misal:\n \n𝑃(𝐴): peluang siswa yang membawa bekal makanan\n𝑃(𝐵): peluang siswa yang membawa botol minum\n𝑃(𝐴 ∩ 𝐵): peluang siswa yang membawa keduanya\n \n·         Peluang siswa yang membawa bekal tetapi tidak membawa botol minum adalah 40%.\n𝑃(𝐴 − 𝐵) = 𝑃(𝐴) − 𝑃(𝐴 ∩ 𝐵)\n \n= 70% − 30%\n= 40%\n∴ pernyataan tersebut benar\n Peluang siswa yang membawa salah satu saja (bekal atau botol minum) adalah 50%.\n𝑃(𝐵 − 𝐴) = 𝑃(𝐵) − 𝑃(𝐴 ∩ 𝐵)\n                  = 50% − 30% = 20%\n𝑃(𝐴 − 𝐵) + 𝑃(𝐵 − 𝐴) = 40% + 20% = 60%\n∴ pernyataan tersebut salah\n·         Peluang siswa yang membawa bekal atau botol minum (atau keduanya) adalah 80%.\n𝑃(𝐴 ∪ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵) − 𝑃(𝐴 ∩ 𝐵))\n= 70% + 50% − 30%\n= 90%\n∴ pernyataan tersebut salah\n·         Peluang siswa yang tidak membawa bekal maupun botol minum adalah 10%.\n𝑃((𝐴 ∪ 𝐵)′) = 100% − 𝑃(𝐴 ∪ 𝐵)\n= 100% − 90%\n= 10%\n∴ pernyataan tersebut benar\nPembahasan alternativ:\nSetelah murid dibekali dengan pendekatan diagram venn selain konsep peluang"
   },
   {
     "id": "soal-27",
@@ -551,41 +898,68 @@
     "element": "Data dan Peluang",
     "subElement": "Data",
     "type": "PG",
-    "points": 3,
-    "text": "Dalam kegiatan ulangan matematika, nilai matematika 20 siswa kelas IX memiliki rata-rata 78. Setelah dilakukan pemeriksaan ulang, guru menemukan satu nilai siswa salah dicatat: nilai yang tercatat adalah 62, padahal nilai yang benar adalah 82.\n\nBerapakah rata-rata nilai matematika 20 siswa setelah data diperbaiki?",
+    "text": "Salah satu kelas di SMP Berjaya berjumlah 15 murid. Pada suatu hari guru memberikan ulangan harian pada kelas tersebut dan memperoleh rata-rata nilai 75. Pada saat itu dua siswa tidak masuk dan mengikuti ulangan susulan dengan nilai 80 dan 85. Rata-rata nilai terbaru yang dihasilkan oleh kelas tersebut adalah….\nA.\t76\nB.\t78\nC.   80\nD.  82",
     "image": "",
     "options": [
-      { "id": "opt-a", "text": "78,5", "image": "" },
-      { "id": "opt-b", "text": "79", "image": "" },
-      { "id": "opt-c", "text": "79,5", "image": "" },
-      { "id": "opt-d", "text": "80", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "76",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "78",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "80",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "82",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Jumlah nilai awal = 20 × 78 = 1.560.\nPenambahan nilai = 82 - 62 = +20.\nJumlah nilai baru = 1.560 + 20 = 1.580.\nRata-rata baru = 1.580 / 20 = 79 (Jawaban B)."
+    "correctKey": 0,
+    "discussion": "Mencari rata-rata dari 15 siswa\n13 x 75 = 975\n975 + 80 + 85 = 1.140\nSehingga rata-rata nilainya\n1.140 dibagi 15 diperoleh 76\nJawaban A\n\nJawaban Pengecoh\nC. 80\n75 + 80 + 85 = 240\n240 dibagi 3 diperoleh 80"
   },
   {
     "id": "soal-28",
     "number": 28,
     "element": "Data dan Peluang",
-    "subElement": "Peluang",
+    "subElement": "Data",
     "type": "KAT",
-    "points": 6,
-    "text": "Dua orang pekerja memproduksi bakso biasa dan bakso isi telur setiap harinya dengan hasil yang ditunjukkan pada tabel\n\nBakso yang baru diproduksi oleh pekerja A dan pekerja B biasanya akan langsung tenggelam dan baru mengapung diatas air yang mendidih setelah 2 menit serta matang sempurna setelah 10 menit. Diketahui bakso tersebut diletakkan secara acak pada satu panci yang sama.\nTentukan Benar atau Salah pada setiap pernyataan berikut:",
-    "image": "images/soal-28.png",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
-    "catRows": [
-      { "id": "row-1", "text": "Jika diproduksi dalam waktu 1 menit, peluang terambilnya bakso biasa adalah \\(\\frac{2}{3}\\).", "key": 0 },
-      { "id": "row-2", "text": "Jika diproduksi dalam 11 menit, peluang terambilnya bakso yang matang sempurna adalah \\(\\frac{2}{11}\\).", "key": 1 },
-      { "id": "row-3", "text": "Setelah 4 menit, peluang terambilnya bakso yang sudah mengapung adalah \\(\\frac{1}{3}\\).", "key": 1 },
-      { "id": "row-4", "text": "Setelah 3 menit, bakso isi telur diambil sebanyak 4 karena rusak. Peluang terambilnya bakso biasa yang sudah mengapung adalah \\(\\frac{6}{25}\\).", "key": 0 }
+    "text": "Sebuah aplikasi pemesanan mencatat ulasan penilaian yang diperoleh dari 2 rumah makan yang menjual ayam goreng dan disajikan pada tabel berikut:\n\nRumah Makan A\n\nRumah Makan B\n\nSeorang anak memesan ayam goreng dari kedua rumah makan tersebut dan memberikan ulasan bintang 5 pada Rumah Makan A dan bintang 4 pada Rumah Makan B. Berilah tanda centang pada pernyataan-pernyataan  berikut yang benar.….\nMedian kedua rumah makan tersebut sama \nJangkauan rumah makan A dan rumah makan B selisihnya 1\nModus rumah makan A bintang 5 sedangkan rumah makan B bintang 4\nRata-rata penilaian rumah makan A lebih tinggi dibandingkan Rumah Makan B",
+    "image": "",
+    "catLabels": [
+      "Benar",
+      "Salah"
     ],
-    "discussion": "1. Benar: 12 / (12 + 6) = 12/18 = 2/3.\n2. Salah: Bakso matang sempurna dibuat menit ke-1 (18 butir dari 198 butir = 18/198 = 1/11).\n3. Salah: Bakso mengapung adalah buatan 2 menit pertama (36 butir dari 72 butir = 36/72 = 1/2).\n4. Benar: Total sisa = 36 + 14 = 50. Bakso biasa mengapung (menit ke-1) = 12 => 12/50 = 6/25."
+    "catRows": [
+      {
+        "id": "row-1",
+        "text": "Median kedua rumah makan tersebut sama.",
+        "key": 1
+      },
+      {
+        "id": "row-2",
+        "text": "Jangkauan rumah makan A dan rumah makan B selisihnya 1.",
+        "key": 0
+      },
+      {
+        "id": "row-3",
+        "text": "Modus rumah makan A bintang 5 sedangkan rumah makan B bintang 4.",
+        "key": 0
+      },
+      {
+        "id": "row-4",
+        "text": "Rata-rata penilaian rumah makan A lebih tinggi dibandingkan Rumah Makan B.",
+        "key": 1
+      }
+    ],
+    "discussion": "Data setelah ditambah penilaian seorang anak\nRumah Makan A\n\nRumah Makan B\n\nPernyataan 1 salah\nMedian data Rumah Makan A adalah 4,5 sedangkan median data Rumah Makan B adalah 4\n\nPernyataan 2 benar\nJangkauan Rumah Makan A\n5 - 1 = 4\nJangkauan Rumah Makan B\n5 - 2 = 3\n\nPernyataan 3 benar\nModus data rumah makan A bintang 5 dan rumah makan B bintang 4\nPernyataan 4 dan 5 salah\nRata - rata penilaian rumah makan A terlihat lebih besar karena memiliki bintang 5 yang lebih besar dari rumah makan B\nRata - Rata Penilaian Rumah Makan A\n(10 x 5) + (6 x 4) + (2 x 3) + (1 x 2) + (1 x 1) = 83 dibagi 20\nRata - Rata Penilaian Rumah Makan B\n(8 x 5) + (10 x 4) + (1 x 3) + (1 x 2) = 85 dibagi 20\nDari jumlah sudah terlihat bahwa rata-rata rumah makan B lebih besar meskipun jumlah penilaian bintang 5 tidak sebanyak dirumah makan A"
   },
   {
     "id": "soal-29",
@@ -593,20 +967,32 @@
     "element": "Data dan Peluang",
     "subElement": "Peluang",
     "type": "PG",
-    "points": 3,
-    "text": "Dalam program Adiwiyata, siswa mengumpulkan botol plastik untuk didaur ulang. Dari 100 botol yang diperiksa, terdapat 35 botol yang masih layak digunakan kembali.\n\nBerdasarkan proporsi tersebut, jika terkumpul 240 botol plastik pada minggu berikutnya, perkiraan jumlah botol yang masih layak digunakan akan memiliki proporsi yang sama. Berapa perkiraan jumlah botol yang masih layak digunakan kembali?",
-    "image": "",
+    "text": "Pak Ahmad adalah seorang petani sayuran di Desa Pandanlandung.Selama . Sesuai dengan kriteria yang ditetapkan . dalam 10 kali masa panen ia mencatat hasil panennya sebagai berikut:\n 5 kali panen menghasilkan hasil melimpah\n3 kali panen menghasilkan hasil sedang\n 2 kali panen hasilnya kurang baik\nPak Ahmad ingin menggunakan data ini untuk memperkirakan hasil panen di masa depan.Ia berencana menanam dan memanen sayuran sebanyak 50 kali lagi dalam beberapa tahun ke depan.Jika kondisi dan cara bertani tidak berubah,maka perkiraan jumlah panen dengan hasil kategori sedang adalah … .\nA. 10 kali\nB. 12 kali\nC. 15 kali\nD. 25 kali",
+    "image": "images/soal-29.jpg",
     "options": [
-      { "id": "opt-a", "text": "72 botol", "image": "" },
-      { "id": "opt-b", "text": "84 botol", "image": "" },
-      { "id": "opt-c", "text": "96 botol", "image": "" },
-      { "id": "opt-d", "text": "105 botol", "image": "" }
+      {
+        "id": "opt-a",
+        "text": "10 kali",
+        "image": ""
+      },
+      {
+        "id": "opt-b",
+        "text": "12 kali",
+        "image": ""
+      },
+      {
+        "id": "opt-c",
+        "text": "15 kali",
+        "image": ""
+      },
+      {
+        "id": "opt-d",
+        "text": "25 kali",
+        "image": ""
+      }
     ],
-    "correctKey": 1,
-    "correctKeys": [1],
-    "catLabels": [],
-    "catRows": [],
-    "discussion": "Frekuensi relatif = 35 / 100 = 0,35.\nPerkiraan = 0,35 × 240 = 84 botol (Jawaban B)."
+    "correctKey": 2,
+    "discussion": "Peluang hasil sedang = 3/10\nPerkiraan hasil sedang dalam 50 kali panen:\n                                                                      3/10   X 50 kali = 15 kali\nJadi, diperkirakan 15 kali panen akan menghasilkan hasil sedang."
   },
   {
     "id": "soal-30",
@@ -614,35 +1000,34 @@
     "element": "Data dan Peluang",
     "subElement": "Peluang",
     "type": "KAT",
-    "points": 4,
-    "text": "Analisis Keberhasilan Tendangan Penalti:\n\nDalam sepak bola, tendangan penalti merupakan salah satu situasi yang dapat menentukan hasil pertandingan. Keberhasilan tendangan dipengaruhi oleh berbagai faktor, seperti ketepatan arah tendangan, kecepatan bola, kemampuan penjaga gawang, dan tekanan psikologis pemain.\n\nTim analisis sebuah akademi sepak bola melakukan penelitian terhadap keberhasilan tendangan penalti untuk mengevaluasi efektivitas latihan. Dari sejumlah tendangan penalti yang dilakukan dalam kondisi latihan terstandar, dipilih secara acak sampel sebanyak 100 tendangan dari beberapa pemain. Hasil pengamatan disajikan pada gambar tabel berikut.\n\nTim kemudian menggunakan data sampel tersebut untuk memperkirakan peluang keberhasilan tendangan penalti dan menentukan strategi latihan berikutnya.\n\nBerdasarkan data hasil pengamatan sampel tersebut, tentukan Benar atau Salah pada setiap pernyataan berikut:",
-    "image": "images/soal-30.png",
-    "options": [],
-    "correctKey": 0,
-    "correctKeys": [],
-    "catLabels": ["Benar", "Salah"],
+    "text": "Program Makan Bergizi Gratis\nBu Lana,seorang koordinator Program Makan Bergizi Gratis di SMP Negeri 24 Malang melakukan survei kepada 40 siswa yang telah menikmati program Makan Bergizi Gratis(MBG) tentang buah dan sayur favorit mereka.Hasilnya disajikan dalam tabel berikut\nBerdasarkan data di atas ,berilah  tanda centang (V) pada pernyataan -pernyataan berikut  yang benar.\nPeluang terpilihnya siswa yang menyukai buah Naga adalah 0,25\nPeluang terpilihnya siswa yang menyukai buah kelengkeng adalah 0,3\nPeluang terpilihnya siswa yang menyukai buah Anggur adalah 0,5\nJika Peluang terpilihnya siswa yang menyukai sayur Sawi adalah 0,2,maka peluang terpilihnya siswa yang menyukai sayur wortel adalah 17,5%",
+    "image": "images/soal-30.jpg",
+    "catLabels": [
+      "Benar",
+      "Salah"
+    ],
     "catRows": [
       {
         "id": "row-1",
-        "text": "Peluang empiris sebuah tendangan penalti menghasilkan gol berdasarkan seluruh sampel adalah 74%.",
+        "text": "Peluang terpilihnya siswa yang menyukai buah Naga adalah 0,25",
         "key": 0
       },
       {
         "id": "row-2",
-        "text": "Jika dilakukan 200 tendangan penalti dalam kondisi yang sebanding, jumlah gol yang diperkirakan adalah tepat 148 gol.",
-        "key": 1
+        "text": "Peluang terpilihnya siswa yang menyukai buah kelengkeng adalah 0,3",
+        "key": 0
       },
       {
         "id": "row-3",
-        "text": "Peluang empiris gol dari tendangan ke sisi kanan dan kiri secara keseluruhan adalah 56/70.",
-        "key": 0
+        "text": "Peluang terpilihnya siswa yang menyukai buah Anggur adalah 0,5",
+        "key": 1
       },
       {
         "id": "row-4",
-        "text": "Tendangan ke tengah memiliki peluang empiris gagal sebesar 40%, lebih tinggi daripada tendangan ke sisi kanan maupun kiri.",
+        "text": "Jika Peluang terpilihnya siswa yang menyukai sayur Sawi adalah 0,2,maka peluang terpilihnya siswa yang menyukai sayur wortel adalah 17,5%",
         "key": 0
       }
     ],
-    "discussion": "1. Benar: P(Gol) = 74/100 = 74%.\n2. Salah: 200 × 0,74 = 148 gol adalah nilai harapan (ekspektasi/perkiraan), bukan kepastian tepat 148 gol.\n3. Benar: Gol kanan + kiri = 32 + 24 = 56 dari total 40 + 30 = 70 tendangan (P = 56/70).\n4. Benar: Peluang gagal ke tengah adalah 12/30 = 40%, sedangkan gagal ke kanan adalah 8/40 = 20% dan ke kiri 6/30 = 20%."
+    "discussion": "Pernyataan 1\nP(Naga)  = 10/40  =1/4 = 0,25\nJadi Peluang terpilihnya siswa yang menyukai buah Naga adalah 0,25\nPernyataan 2\nP(Kelengkeng )  = 12/40 = 3/10 = 0,3\nJadi Peluang terpilihnya siswa yang menyukai buah kelengkeng adalah 0,3\nPernyataan 3\n P(Anggur)  = 8/40 =1/5  = 0,2\nJadi Peluang terpilihnya siswa yang menyukai buah Anggur adalah 0,2 (bukan 0,5)\n Pernyataan 4\nP(Sawi)  = 0,2\n            0,2 = x / 40\n               X = 8\nMaka jumlah siswa yang memilih Sawi adalah 8 orang\nJumlah siswa yang memilih Wortel = 40 - ( 8+10+15)\n                                                      = 40 - 33\n                                                      = 7 orang\nP(Wortel)    = 7/10 x 100%\n                    = 17,5%\n Jadi Peluang terpilihnya siswa yang menyukai Wortel adalah 17,5%"
   }
 ]
