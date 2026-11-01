@@ -102,6 +102,11 @@
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased" oncontextmenu="return false;">
 
+    <!-- Elemen Audio Alarm -->
+    <audio id="alarmAudio" loop preload="auto">
+        <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+    </audio>
+
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
 
@@ -272,6 +277,7 @@
                             class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
                     </div>
                 </div>
+
                 <!-- Input Token Registrasi Sekolah -->
                 <div>
                     <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">
@@ -563,6 +569,7 @@
         let violations = 0;
         let currentStudent = null;
         let wakeLock = null;
+        let lastViolationTime = 0;
 
         document.addEventListener('DOMContentLoaded', () => {
             loadSchoolList();
@@ -686,7 +693,6 @@
             const boxLogin = document.getElementById('box-login');
             const boxRegister = document.getElementById('box-register');
             
-            // Reset error dan input saat berpindah menu
             document.getElementById('reg-error').classList.add('hidden');
             document.getElementById('login-error').classList.add('hidden');
             if (document.getElementById('reg-token')) document.getElementById('reg-token').value = '';
@@ -702,102 +708,97 @@
         
         // --- 4. PENDAFTARAN SISWA MANDIRI ---
         async function handleStudentRegister() {
-    let npsn = document.getElementById('regSelectedNpsn').value.trim();
-    const schoolText = document.getElementById('regSchoolInput').value.trim();
-    const nisn = document.getElementById('reg-nisn').value.trim().toUpperCase();
-    const studentName = document.getElementById('reg-name').value.trim();
-    const regToken = document.getElementById('reg-token').value.trim().toUpperCase();
-    
-    const errBox = document.getElementById('reg-error');
-    const succBox = document.getElementById('reg-success');
-    const btnSpinner = document.getElementById('btn-reg-spinner');
-    const btnText = document.getElementById('btn-reg-text');
+            let npsn = document.getElementById('regSelectedNpsn').value.trim();
+            const schoolText = document.getElementById('regSchoolInput').value.trim();
+            const nisn = document.getElementById('reg-nisn').value.trim().toUpperCase();
+            const studentName = document.getElementById('reg-name').value.trim();
+            const regToken = document.getElementById('reg-token').value.trim().toUpperCase();
+            
+            const errBox = document.getElementById('reg-error');
+            const succBox = document.getElementById('reg-success');
+            const btnSpinner = document.getElementById('btn-reg-spinner');
+            const btnText = document.getElementById('btn-reg-text');
 
-    errBox.classList.add('hidden');
-    succBox.classList.add('hidden');
+            errBox.classList.add('hidden');
+            succBox.classList.add('hidden');
 
-    // Pencocokan otomatis jika sekolah diketik manual tanpa klik dropdown
-    if (!npsn && schoolText) {
-        const match = schoolList.find(s => String(s.npsn) === schoolText || String(s.school_name).toLowerCase() === schoolText.toLowerCase());
-        if (match) npsn = match.npsn;
-    }
+            if (!npsn && schoolText) {
+                const match = schoolList.find(s => String(s.npsn) === schoolText || String(s.school_name).toLowerCase() === schoolText.toLowerCase());
+                if (match) npsn = match.npsn;
+            }
 
-    if (!npsn) {
-        errBox.innerText = 'Silakan pilih Asal Sekolah dari daftar dropdown!';
-        errBox.classList.remove('hidden');
-        return;
-    }
-    if (!nisn || !studentName) {
-        errBox.innerText = 'NISN dan Nama Lengkap wajib diisi!';
-        errBox.classList.remove('hidden');
-        return;
-    }
-    if (!regToken) {
-        errBox.innerText = 'Token Sekolah wajib diisi untuk verifikasi pendaftaran!';
-        errBox.classList.remove('hidden');
-        return;
-    }
+            if (!npsn) {
+                errBox.innerText = 'Silakan pilih Asal Sekolah dari daftar dropdown!';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (!nisn || !studentName) {
+                errBox.innerText = 'NISN dan Nama Lengkap wajib diisi!';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (!regToken) {
+                errBox.innerText = 'Token Sekolah wajib diisi untuk verifikasi pendaftaran!';
+                errBox.classList.remove('hidden');
+                return;
+            }
 
-    // --- VALIDASI KEAMANAN TOKEN SEKOLAH ---
-    const targetSchool = schoolList.find(s => String(s.npsn) === String(npsn));
-    const validToken = (targetSchool && targetSchool.exam_token) ? targetSchool.exam_token.trim().toUpperCase() : 'TKASMP';
+            const targetSchool = schoolList.find(s => String(s.npsn) === String(npsn));
+            const validToken = (targetSchool && targetSchool.exam_token) ? targetSchool.exam_token.trim().toUpperCase() : 'TKASMP';
 
-    if (regToken !== validToken) {
-        errBox.innerText = 'Token Sekolah salah! Pastikan Anda memasukkan token resmi dari sekolah yang dipilih.';
-        errBox.classList.remove('hidden');
-        return;
-    }
+            if (regToken !== validToken) {
+                errBox.innerText = 'Token Sekolah salah! Pastikan Anda memasukkan token resmi dari sekolah yang dipilih.';
+                errBox.classList.remove('hidden');
+                return;
+            }
 
-    btnSpinner.classList.remove('hidden');
-    btnText.innerText = 'Menyimpan...';
+            btnSpinner.classList.remove('hidden');
+            btnText.innerText = 'Menyimpan...';
 
-    try {
-        // Cek apakah NISN sudah terdaftar di sekolah yang sama
-        const { data: existingStudent } = await supabaseClient
-            .from('students')
-            .select('nisn')
-            .eq('npsn', npsn)
-            .eq('nisn', nisn)
-            .maybeSingle();
+            try {
+                const { data: existingStudent } = await supabaseClient
+                    .from('students')
+                    .select('nisn')
+                    .eq('npsn', npsn)
+                    .eq('nisn', nisn)
+                    .maybeSingle();
 
-        if (existingStudent) {
-            throw new Error('NISN sudah terdaftar. Silakan langsung masuk di menu utama.');
+                if (existingStudent) {
+                    throw new Error('NISN sudah terdaftar. Silakan langsung masuk di menu utama.');
+                }
+
+                const { error: insertErr } = await supabaseClient
+                    .from('students')
+                    .insert([{ npsn, nisn, student_name: studentName }]);
+
+                if (insertErr) {
+                    throw new Error(`Gagal menyimpan data: ${insertErr.message}`);
+                }
+
+                succBox.innerText = 'Pendaftaran berhasil diverifikasi! Mengalihkan ke login...';
+                succBox.classList.remove('hidden');
+
+                localStorage.setItem('to_tka_npsn', npsn);
+                localStorage.setItem('to_tka_nisn', nisn);
+                localStorage.setItem('to_tka_school_name', targetSchool ? targetSchool.school_name : schoolText);
+
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1200);
+
+            } catch (err) {
+                errBox.innerText = err.message;
+                errBox.classList.remove('hidden');
+            } finally {
+                btnSpinner.classList.add('hidden');
+                btnText.innerText = 'Simpan & Daftar';
+            }
         }
 
-        // Simpan data siswa baru
-        const { error: insertErr } = await supabaseClient
-            .from('students')
-            .insert([{ npsn, nisn, student_name: studentName }]);
-
-        if (insertErr) {
-            throw new Error(`Gagal menyimpan data: ${insertErr.message}`);
-        }
-
-        succBox.innerText = 'Pendaftaran berhasil diverifikasi! Mengalihkan ke login...';
-        succBox.classList.remove('hidden');
-
-        // Simpan sesi lokal
-        localStorage.setItem('to_tka_npsn', npsn);
-        localStorage.setItem('to_tka_nisn', nisn);
-        localStorage.setItem('to_tka_school_name', targetSchool ? targetSchool.school_name : schoolText);
-
-        setTimeout(() => {
-            window.location.reload();
-        }, 1200);
-
-    } catch (err) {
-        errBox.innerText = err.message;
-        errBox.classList.remove('hidden');
-    } finally {
-        btnSpinner.classList.add('hidden');
-        btnText.innerText = 'Simpan & Daftar';
-    }
-}
         // --- 5. TAHAP 1: VERIFIKASI LOGIN SISWA (MASUK KE SCREEN KONFIRMASI) ---
         function isCurrentTimeInSlot(examTimeStr) {
             if (!examTimeStr) return true;
             
-            // Mencari dua waktu seperti 07.00 - 08.00 atau 07:00 - 08:00
             const match = examTimeStr.match(/(\d{1,2})[.:](\d{2})\s*(?:-|s\.?d\.?)\s*(\d{1,2})[.:](\d{2})/i);
             if (!match) return true; 
 
@@ -807,11 +808,13 @@
             const now = new Date();
             const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-            // Toleransi login 15 menit sebelum waktu mulai s.d. waktu selesai
             return currentMinutes >= (startMinutes - 15) && currentMinutes <= endMinutes;
         }
 
         async function handleStudentLogin() {
+            // Unlock audio context di peramban saat ada aksi pengguna
+            unlockAudio();
+
             let npsn = document.getElementById('selectedNpsn').value.trim();
             const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
             const nisn = document.getElementById('inp-nisn').value.trim().toUpperCase();
@@ -924,13 +927,14 @@
             document.getElementById('screen-confirm').classList.add('hidden');
             document.getElementById('screen-login').classList.remove('hidden');
             
-            // Bersihkan input agar siswa bisa login ulang dengan benar
             document.getElementById('inp-nisn').value = '';
             localStorage.removeItem('to_tka_nisn');
         }
 
         // --- 6. TAHAP 2: VALIDASI TOKEN & MULAI UJIAN ---
         async function validateTokenAndStartExam() {
+            unlockAudio();
+
             const inputToken = document.getElementById('inp-token').value.trim().toUpperCase();
             const tokenErr = document.getElementById('token-error');
             tokenErr.classList.add('hidden');
@@ -974,7 +978,6 @@
         }
 
         // --- 7. KEAMANAN FULLSCREEN & DETEKSI PELANGGARAN ---
-        // 1. Fungsi helper untuk mendeteksi perangkat iOS (iPhone, iPad, iPod)
         function isIOSDevice() {
             return [
                 'iPad Simulator',
@@ -984,12 +987,10 @@
                 'iPhone',
                 'iPod'
             ].includes(navigator.platform)
-                // Deteksi iPadOS modern yang melapor sebagai MacIntel
             || (navigator.userAgent.includes("Mac") && "ontouchend" in document);
         }
         
         function requestFullscreen() {
-            // Jika iOS, lewati permintaan fullscreen agar tidak memicu error/glitch
             if (isIOSDevice()) {
                 console.log("Perangkat iOS terdeteksi: Menjalankan mode kompatibilitas layar.");
                 return;
@@ -1003,12 +1004,11 @@
         function resumeExamFromWarning() {
             requestFullscreen();
             requestWakeLock();
-            stopViolationAlarm();
+            stopViolationAlarm(); // Berhenti berbunyi
             document.getElementById('fs-warning').classList.add('hidden');
         }
 
         document.addEventListener('fullscreenchange', () => {
-            // Abaikan pemeriksaan fullscreen jika siswa menggunakan iOS
             if (isIOSDevice()) return;
             if (examRunning && !document.fullscreenElement) {
                 recordViolation();
@@ -1025,19 +1025,17 @@
             }
         });
 
-        let lastViolationTime = 0;
         function recordViolation() {
             const now = Date.now();
-            // Cegah pencatatan dobel jika pemicu terjadi dalam rentang kurang dari 1.2 detik
             if (now - lastViolationTime < 1200) return;
             
             lastViolationTime = now;
             violations++;
             document.getElementById('violation-count').innerText = violations;
 
-            // Nyalakan sirine alarm berulang-ulang
             startViolationAlarm();
         }
+
         window.addEventListener('keydown', (e) => {
             if (examRunning) {
                 if (e.key === 'F5' || e.key === 'F12' || 
@@ -1530,7 +1528,6 @@
                     recordViolation();
                     document.getElementById('fs-warning').classList.remove('hidden');
                 } else if (document.visibilityState === 'visible') {
-                    // Aktifkan kembali Wake Lock saat kembali ke tab ujian
                     if (wakeLock === null) {
                         await requestWakeLock();
                     }
@@ -1538,68 +1535,35 @@
             }
         });
 
-        // --- VARIABEL & FUNGSI ALARM LOOPING ---
-let alarmInterval = null;
-let alarmAudioCtx = null;
-
-// Fungsi menyalakan alarm terus-menerus
-function startViolationAlarm() {
-    // Jika alarm sudah menyala, jangan buat tumpukan baru
-    if (alarmInterval !== null) return;
-
-    try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        
-        if (!alarmAudioCtx) {
-            alarmAudioCtx = new AudioContext();
-        } else if (alarmAudioCtx.state === 'suspended') {
-            alarmAudioCtx.resume();
+        // --- 15. ALARM AUDIO ELEMENT ---
+        function unlockAudio() {
+            const audio = document.getElementById('alarmAudio');
+            if (audio) {
+                // Pancing play & pause instan saat ada interaksi pertama user agar bypass autoplay policy
+                audio.play().then(() => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }).catch(() => {});
+            }
         }
 
-        const triggerSirene = () => {
-            if (!alarmAudioCtx || alarmAudioCtx.state === 'closed') return;
+        function startViolationAlarm() {
+            const audio = document.getElementById('alarmAudio');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(e => {
+                    console.warn("Gagal memutar audio alarm:", e);
+                });
+            }
+        }
 
-            // Buat osilator nada sirine peringatan (tit-tit dua nada)
-            const osc = alarmAudioCtx.createOscillator();
-            const gain = alarmAudioCtx.createGain();
-
-            osc.type = 'sawtooth';
-            const now = alarmAudioCtx.currentTime;
-
-            // Frekuensi berganti-ganti (efek sirine darurat)
-            osc.frequency.setValueAtTime(800, now);
-            osc.frequency.linearRampToValueAtTime(1200, now + 0.2);
-
-            gain.gain.setValueAtTime(0.3, now);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-
-            osc.connect(gain);
-            gain.connect(alarmAudioCtx.destination);
-
-            osc.start(now);
-            osc.stop(now + 0.35);
-        };
-
-        // Bunyikan langsung saat terdeteksi
-        triggerSirene();
-
-        // Ulangi bunyi setiap 450 milidetik (berbunyi tanpa henti)
-        alarmInterval = setInterval(triggerSirene, 450);
-
-    } catch (e) {
-        console.warn("Gagal membunyikan alarm:", e);
-    }
-}
-
-// Fungsi mematikan alarm
-function stopViolationAlarm() {
-    if (alarmInterval !== null) {
-        clearInterval(alarmInterval);
-        alarmInterval = null;
-    }
-}
-        
+        function stopViolationAlarm() {
+            const audio = document.getElementById('alarmAudio');
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        }
     </script>
 </body>
 </html>
