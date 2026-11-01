@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Try Out TKA Matematika - MGMP SMP Kota Malang</title>
     
     <!-- Google Font: Plus Jakarta Sans -->
@@ -568,6 +568,12 @@
             loadSchoolList();
             restoreSavedStudentId();
 
+            // Sesuaikan label tombol peringatan jika diakses dari iOS
+            if (isIOSDevice()) {
+                const resumeBtn = document.querySelector('#fs-warning button');
+                if (resumeBtn) resumeBtn.innerText = 'Lanjutkan Ujian';
+            }
+
             // Menutup dropdown saat klik di luar area
             document.addEventListener('click', (e) => {
                 if (!e.target.closest('#schoolSearchInput') && !e.target.closest('#schoolDropdown')) {
@@ -698,7 +704,7 @@
         async function handleStudentRegister() {
     let npsn = document.getElementById('regSelectedNpsn').value.trim();
     const schoolText = document.getElementById('regSchoolInput').value.trim();
-    const nisn = document.getElementById('reg-nisn').value.trim();
+    const nisn = document.getElementById('reg-nisn').value.trim().toUpperCase();
     const studentName = document.getElementById('reg-name').value.trim();
     const regToken = document.getElementById('reg-token').value.trim().toUpperCase();
     
@@ -808,7 +814,7 @@
         async function handleStudentLogin() {
             let npsn = document.getElementById('selectedNpsn').value.trim();
             const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
-            const nisn = document.getElementById('inp-nisn').value.trim();
+            const nisn = document.getElementById('inp-nisn').value.trim().toUpperCase();
             const rememberMe = document.getElementById('chk-remember-me').checked;
             
             const errBox = document.getElementById('login-error');
@@ -917,6 +923,10 @@
             document.getElementById('token-error').classList.add('hidden');
             document.getElementById('screen-confirm').classList.add('hidden');
             document.getElementById('screen-login').classList.remove('hidden');
+            
+            // Bersihkan input agar siswa bisa login ulang dengan benar
+            document.getElementById('inp-nisn').value = '';
+            localStorage.removeItem('to_tka_nisn');
         }
 
         // --- 6. TAHAP 2: VALIDASI TOKEN & MULAI UJIAN ---
@@ -964,7 +974,27 @@
         }
 
         // --- 7. KEAMANAN FULLSCREEN & DETEKSI PELANGGARAN ---
+        // 1. Fungsi helper untuk mendeteksi perangkat iOS (iPhone, iPad, iPod)
+        function isIOSDevice() {
+            return [
+                'iPad Simulator',
+                'iPhone Simulator',
+                'iPod Simulator',
+                'iPad',
+                'iPhone',
+                'iPod'
+            ].includes(navigator.platform)
+                // Deteksi iPadOS modern yang melapor sebagai MacIntel
+            || (navigator.userAgent.includes("Mac") && "ontouchend" in document);
+        }
+        
         function requestFullscreen() {
+            // Jika iOS, lewati permintaan fullscreen agar tidak memicu error/glitch
+            if (isIOSDevice()) {
+                console.log("Perangkat iOS terdeteksi: Menjalankan mode kompatibilitas layar.");
+                return;
+            }
+            
             const doc = document.documentElement;
             if (doc.requestFullscreen) doc.requestFullscreen().catch(() => {});
             else if (doc.webkitRequestFullscreen) doc.webkitRequestFullscreen().catch(() => {});
@@ -977,6 +1007,8 @@
         }
 
         document.addEventListener('fullscreenchange', () => {
+            // Abaikan pemeriksaan fullscreen jika siswa menggunakan iOS
+            if (isIOSDevice()) return;
             if (examRunning && !document.fullscreenElement) {
                 recordViolation();
                 document.getElementById('fs-warning').classList.remove('hidden');
@@ -992,7 +1024,13 @@
             }
         });
 
+        let lastViolationTime = 0;
         function recordViolation() {
+            const now = Date.now();
+            // Cegah pencatatan dobel jika pemicu terjadi dalam rentang kurang dari 1.2 detik
+            if (now - lastViolationTime < 1200) return;
+            
+            lastViolationTime = now;
             violations++;
             document.getElementById('violation-count').innerText = violations;
         }
@@ -1483,8 +1521,16 @@
         }
 
         document.addEventListener('visibilitychange', async () => {
-            if (wakeLock === null && document.visibilityState === 'visible' && examRunning) {
-                await requestWakeLock();
+            if (examRunning) {
+                if (document.visibilityState === 'hidden') {
+                    recordViolation();
+                    document.getElementById('fs-warning').classList.remove('hidden');
+                } else if (document.visibilityState === 'visible') {
+                    // Aktifkan kembali Wake Lock saat kembali ke tab ujian
+                    if (wakeLock === null) {
+                        await requestWakeLock();
+                    }
+                }
             }
         });
     </script>
