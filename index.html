@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- =========================================================================
-         [HEADER & ASSETS] Meta, Font Plus Jakarta Sans, Icons, Tailwind, KaTeX, Supabase
-         ========================================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Try Out TKA Matematika - MGMP SMP Kota Malang</title>
@@ -23,9 +20,6 @@
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- =========================================================================
-         [CSS STYLES] Glassmorphism & Print Media Setup
-         ========================================================================= -->
     <style>
         * {
             user-select: none;
@@ -111,9 +105,7 @@
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
 
-    <!-- =========================================================================
-         [SECTION: MODAL PERINGATAN FULLSCREEN & ANTI-CURANG]
-         ========================================================================= -->
+    <!-- MODAL PERINGATAN FULLSCREEN & ANTI-CURANG -->
     <div id="fs-warning" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 no-print">
         <div class="glass-card bg-slate-900/90 border border-slate-700/80 rounded-[2.5rem] max-w-md w-full p-8 text-center shadow-2xl text-white">
             <div class="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-3xl flex items-center justify-center mx-auto mb-4 text-3xl font-black border border-amber-500/30">
@@ -134,9 +126,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [SECTION: MODAL KONFIRMASI PENGUMPULAN]
-         ========================================================================= -->
+    <!-- MODAL KONFIRMASI PENGUMPULAN -->
     <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="glass-card rounded-[2.5rem] max-w-md w-full p-7 shadow-2xl space-y-4">
             <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto text-xl">
@@ -173,9 +163,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [SECTION: 1. SCREEN LOGIN & PENDAFTARAN SISWA]
-         ========================================================================= -->
+    <!-- SCREEN 1: LOGIN -->
     <div id="screen-login" class="flex-1 flex items-center justify-center p-4">
         <div class="w-full max-w-md glass-card rounded-[2.5rem] p-8 relative overflow-hidden my-auto">
             
@@ -190,7 +178,6 @@
                 <p class="text-slate-500 text-xs mt-1 font-semibold">MGMP Matematika SMP Kota Malang</p>
             </div>
 
-            <!-- Form Login -->
             <div id="box-login" class="space-y-4">
                 <div class="relative">
                     <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Asal Sekolah</label>
@@ -198,7 +185,9 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-school text-purple-400"></i>
                         </div>
-                        <input type="text" id="schoolSearchInput" placeholder="Ketik nama sekolah atau NPSN..." autocomplete="off" oninput="filterSchoolOptions(this.value)"
+                        <input type="text" id="schoolSearchInput" placeholder="Ketik atau pilih asal sekolah..." autocomplete="off" 
+                            onfocus="filterSchoolOptions(this.value)"
+                            oninput="filterSchoolOptions(this.value)"
                             class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
                         <input type="hidden" id="selectedNpsn" value="">
                     </div>
@@ -238,7 +227,7 @@
                 </p>
             </div>
 
-            <!-- Form Pendaftaran Siswa Mandiri -->
+            <!-- Form Pendaftaran -->
             <div id="box-register" class="hidden space-y-4">
                 <div class="border-b pb-2 mb-2 border-slate-100 flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Pendaftaran Siswa Baru</span>
@@ -253,7 +242,9 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-school text-purple-400"></i>
                         </div>
-                        <input type="text" id="regSchoolInput" placeholder="Ketik nama sekolah atau NPSN..." autocomplete="off" oninput="filterRegSchoolOptions(this.value)"
+                        <input type="text" id="regSchoolInput" placeholder="Ketik atau pilih asal sekolah..." autocomplete="off" 
+                            onfocus="filterRegSchoolOptions(this.value)"
+                            oninput="filterRegSchoolOptions(this.value)"
                             class="block w-full pl-11 pr-4 py-3 bg-white/70 border border-white/80 rounded-2xl text-slate-700 text-xs font-semibold focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-400/10 outline-none transition shadow-sm">
                         <input type="hidden" id="regSelectedNpsn" value="">
                     </div>
@@ -308,9 +299,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [SECTION: 1.5 SCREEN WAITING ROOM / KONFIRMASI IDENTITAS & TOKEN UJIAN]
-         ========================================================================= -->
+    <!-- SCREEN 1.5: CONFIRMATION / WAITING ROOM -->
     <div id="screen-confirm" class="hidden flex-1 flex items-center justify-center p-4">
         <div class="w-full max-w-lg glass-card rounded-[2.5rem] p-7 sm:p-9 relative overflow-hidden my-auto space-y-5">
             
@@ -322,7 +311,6 @@
                 <p class="text-xs text-slate-500 font-medium">Periksa kebenaran data dan masukkan token sesi ujian Anda</p>
             </div>
 
-            <!-- Tabel Identitas Peserta -->
             <div class="bg-white/70 border border-slate-200/80 rounded-2xl p-4 text-xs space-y-2.5">
                 <div class="flex justify-between">
                     <span class="text-slate-400 font-semibold">Nama Peserta:</span>
@@ -342,7 +330,6 @@
                 </div>
             </div>
 
-            <!-- Input Token Ujian -->
             <div class="space-y-1.5">
                 <label class="block text-[10px] font-extrabold text-slate-500 uppercase tracking-widest ml-1">
                     Token Ujian Sesi Ini <span class="text-rose-500">*</span>
@@ -359,7 +346,6 @@
 
             <div id="token-error" class="hidden text-xs text-rose-600 font-bold bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center"></div>
 
-            <!-- Tombol Mulai Ujian -->
             <div class="pt-1 flex gap-2">
                 <button type="button" onclick="cancelToLogin()" class="w-1/3 py-3 rounded-2xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-100 transition">
                     Bukan Saya
@@ -372,9 +358,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [SECTION: 2. SCREEN EXAM / LEMBAR UJIAN AKTIF]
-         ========================================================================= -->
+    <!-- SCREEN 2: EXAM -->
     <div id="screen-exam" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col space-y-4">
         
         <div class="glass-card rounded-[2rem] p-4 sm:p-5 flex items-center justify-between shadow-sm">
@@ -479,9 +463,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [SECTION: 3. SCREEN RESULT / RESUME BERSIH & CETAK PDF]
-         ========================================================================= -->
+    <!-- SCREEN 3: RESULT -->
     <div id="screen-result" class="hidden flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6">
         <div class="glass-card rounded-[2.5rem] p-6 sm:p-8 my-6 space-y-6 print-card">
             
@@ -537,9 +519,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [SECTION: MODAL PRATINJAU GAMBAR / LIGHTBOX ZOOM]
-         ========================================================================= -->
+    <!-- MODAL LIGHTBOX ZOOM -->
     <div id="image-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out no-print" onclick="closeImageModal()">
         <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
             <button type="button" onclick="closeImageModal()" class="absolute -top-12 right-0 text-white/80 hover:text-white text-2xl font-bold bg-white/10 hover:bg-white/20 w-10 h-10 rounded-full flex items-center justify-center transition">
@@ -550,9 +530,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         [JAVASCRIPT ENGINE]
-         ========================================================================= -->
+    <!-- JAVASCRIPT ENGINE -->
     <script>
         // --- 1. KONFIGURASI SUPABASE ---
         const SUPABASE_URL = "https://nzbuaukqssdaihbpndke.supabase.co";
@@ -560,7 +538,7 @@
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // --- 2. GLOBAL STATE ---
-        let schoolList = [];      // Cache daftar sekolah
+        let schoolList = [];
         let examQuestions = [];
         let currentIdx = 0;
         let answers = {};
@@ -570,13 +548,24 @@
         let examRunning = false;
         let violations = 0;
         let currentStudent = null;
+        let wakeLock = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             loadSchoolList();
             restoreSavedStudentId();
+
+            // Menutup dropdown saat klik di luar area
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#schoolSearchInput') && !e.target.closest('#schoolDropdown')) {
+                    document.getElementById('schoolDropdown')?.classList.add('hidden');
+                }
+                if (!e.target.closest('#regSchoolInput') && !e.target.closest('#regSchoolDropdown')) {
+                    document.getElementById('regSchoolDropdown')?.classList.add('hidden');
+                }
+            });
         });
 
-        // Ambil Data Sekolah Termasuk Token & Jadwal Ujian (jika disediakan kolomnya)
+        // Ambil Data Sekolah
         async function loadSchoolList() {
             try {
                 const { data, error } = await supabaseClient
@@ -610,16 +599,13 @@
             const hiddenNpsn = document.getElementById('selectedNpsn');
             dropdown.innerHTML = '';
             
-            const q = query.trim().toLowerCase();
-            if (!q) {
-                dropdown.classList.add('hidden');
-                hiddenNpsn.value = '';
-                return;
-            }
-
-            const filtered = schoolList.filter(s => 
-                s.school_name.toLowerCase().includes(q) || s.npsn.includes(q)
-            );
+            const q = (query || '').trim().toLowerCase();
+            const filtered = q
+                ? schoolList.filter(s => 
+                    String(s.school_name || '').toLowerCase().includes(q) || 
+                    String(s.npsn || '').toLowerCase().includes(q)
+                  )
+                : schoolList.slice(0, 50);
 
             if (filtered.length === 0) {
                 dropdown.innerHTML = `<div class="p-3 text-slate-400 text-center">Sekolah tidak ditemukan</div>`;
@@ -629,7 +615,7 @@
 
             filtered.forEach(s => {
                 const item = document.createElement('div');
-                item.className = "p-3 hover:bg-purple-50 cursor-pointer flex justify-between items-center transition";
+                item.className = "p-3 hover:bg-purple-50 cursor-pointer flex justify-between items-center transition border-b border-slate-50 last:border-none";
                 item.innerHTML = `<span>${escapeHtml(s.school_name)}</span><span class="text-[10px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">${s.npsn}</span>`;
                 item.onclick = () => {
                     document.getElementById('schoolSearchInput').value = s.school_name;
@@ -647,16 +633,13 @@
             const hiddenNpsn = document.getElementById('regSelectedNpsn');
             dropdown.innerHTML = '';
             
-            const q = query.trim().toLowerCase();
-            if (!q) {
-                dropdown.classList.add('hidden');
-                hiddenNpsn.value = '';
-                return;
-            }
-
-            const filtered = schoolList.filter(s => 
-                s.school_name.toLowerCase().includes(q) || s.npsn.includes(q)
-            );
+            const q = (query || '').trim().toLowerCase();
+            const filtered = q
+                ? schoolList.filter(s => 
+                    String(s.school_name || '').toLowerCase().includes(q) || 
+                    String(s.npsn || '').toLowerCase().includes(q)
+                  )
+                : schoolList.slice(0, 50);
 
             if (filtered.length === 0) {
                 dropdown.innerHTML = `<div class="p-3 text-slate-400 text-center">Sekolah tidak ditemukan</div>`;
@@ -666,7 +649,7 @@
 
             filtered.forEach(s => {
                 const item = document.createElement('div');
-                item.className = "p-3 hover:bg-purple-50 cursor-pointer flex justify-between items-center transition";
+                item.className = "p-3 hover:bg-purple-50 cursor-pointer flex justify-between items-center transition border-b border-slate-50 last:border-none";
                 item.innerHTML = `<span>${escapeHtml(s.school_name)}</span><span class="text-[10px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">${s.npsn}</span>`;
                 item.onclick = () => {
                     document.getElementById('regSchoolInput').value = s.school_name;
@@ -708,7 +691,7 @@
             succBox.classList.add('hidden');
 
             if (!npsn && schoolText) {
-                const match = schoolList.find(s => s.npsn === schoolText || s.school_name.toLowerCase() === schoolText.toLowerCase());
+                const match = schoolList.find(s => String(s.npsn) === schoolText || String(s.school_name).toLowerCase() === schoolText.toLowerCase());
                 if (match) npsn = match.npsn;
             }
 
@@ -767,133 +750,129 @@
         }
 
         // --- 5. TAHAP 1: VERIFIKASI LOGIN SISWA (MASUK KE SCREEN KONFIRMASI) ---
-        // Fungsi pembantu untuk membedah teks jam: "Sesi 1 (07.00 - 08.00 WIB)"
-function isCurrentTimeInSlot(examTimeStr) {
-    if (!examTimeStr) return false;
-    
-    // Cari pola dua waktu dengan format JJ.MM atau JJ:MM
-    const match = examTimeStr.match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/);
-    if (!match) return true; // Jika format teks bebas tanpa jam, anggap aktif seharian
+        function isCurrentTimeInSlot(examTimeStr) {
+            if (!examTimeStr) return true;
+            
+            // Mencari dua waktu seperti 07.00 - 08.00 atau 07:00 - 08:00
+            const match = examTimeStr.match(/(\d{1,2})[.:](\d{2})\s*(?:-|s\.?d\.?)\s*(\d{1,2})[.:](\d{2})/i);
+            if (!match) return true; 
 
-    const startMinutes = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-    const endMinutes = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
+            const startMinutes = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+            const endMinutes = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
 
-    const now = new Date();
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-    // Berikan toleransi (misal boleh login 15 menit sebelum mulai s.d. jam selesai)
-    return currentMinutes >= (startMinutes - 15) && currentMinutes <= endMinutes;
-}
-
-// Fungsi login dan verifikasi jadwal
-async function handleStudentLogin() {
-    let npsn = document.getElementById('selectedNpsn').value.trim();
-    const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
-    const nisn = document.getElementById('inp-nisn').value.trim();
-    const rememberMe = document.getElementById('chk-remember-me').checked;
-    
-    const errBox = document.getElementById('login-error');
-    const btnSpinner = document.getElementById('btn-login-spinner');
-    const btnText = document.getElementById('btn-login-text');
-
-    errBox.classList.add('hidden');
-
-    if (!npsn && schoolSearchText) {
-        const match = schoolList.find(s => s.npsn === schoolSearchText || s.school_name.toLowerCase() === schoolSearchText.toLowerCase());
-        if (match) npsn = match.npsn;
-        else npsn = schoolSearchText;
-    }
-
-    if (!npsn || !nisn) {
-        errBox.innerText = 'Pilih Asal Sekolah dan masukkan NISN Anda!';
-        errBox.classList.remove('hidden');
-        return;
-    }
-
-    btnSpinner.classList.remove('hidden');
-    btnText.innerText = 'Memverifikasi...';
-
-    try {
-        // 1. Verifikasi Siswa di tabel students
-        const { data: studentData, error: studentErr } = await supabaseClient
-            .from('students')
-            .select('*')
-            .eq('npsn', npsn)
-            .eq('nisn', nisn)
-            .maybeSingle();
-
-        if (studentErr) throw new Error(`Koneksi database bermasalah: ${studentErr.message}`);
-        if (!studentData) {
-            throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat.');
+            // Toleransi login 15 menit sebelum waktu mulai s.d. waktu selesai
+            return currentMinutes >= (startMinutes - 15) && currentMinutes <= endMinutes;
         }
 
-        // 2. Format tanggal lokal hari ini (YYYY-MM-DD)
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = String(now.getMonth() + 1).padStart(2, '0');
-        const day = String(now.getDate()).padStart(2, '0');
-        const todayDateStr = `${year}-${month}-${day}`;
+        async function handleStudentLogin() {
+            let npsn = document.getElementById('selectedNpsn').value.trim();
+            const schoolSearchText = document.getElementById('schoolSearchInput').value.trim();
+            const nisn = document.getElementById('inp-nisn').value.trim();
+            const rememberMe = document.getElementById('chk-remember-me').checked;
+            
+            const errBox = document.getElementById('login-error');
+            const btnSpinner = document.getElementById('btn-login-spinner');
+            const btnText = document.getElementById('btn-login-text');
 
-        // 3. Ambil jadwal sekolah dari tabel school_schedules untuk hari ini
-        const { data: schedules, error: schedErr } = await supabaseClient
-            .from('school_schedules')
-            .select('*')
-            .eq('npsn', npsn)
-            .eq('exam_date', todayDateStr);
+            errBox.classList.add('hidden');
 
-        if (schedErr) throw new Error(`Gagal membaca jadwal: ${schedErr.message}`);
+            if (!npsn && schoolSearchText) {
+                const match = schoolList.find(s => String(s.npsn) === schoolSearchText || String(s.school_name).toLowerCase() === schoolSearchText.toLowerCase());
+                if (match) npsn = match.npsn;
+                else npsn = schoolSearchText;
+            }
 
-        if (!schedules || schedules.length === 0) {
-            throw new Error(`Tidak ada jadwal ujian untuk sekolah Anda pada hari ini (${todayDateStr}).`);
+            if (!npsn || !nisn) {
+                errBox.innerText = 'Pilih Asal Sekolah dan masukkan NISN Anda!';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            btnSpinner.classList.remove('hidden');
+            btnText.innerText = 'Memverifikasi...';
+
+            try {
+                // 1. Verifikasi Siswa
+                const { data: studentData, error: studentErr } = await supabaseClient
+                    .from('students')
+                    .select('*')
+                    .eq('npsn', npsn)
+                    .eq('nisn', nisn)
+                    .maybeSingle();
+
+                if (studentErr) throw new Error(`Koneksi database bermasalah: ${studentErr.message}`);
+                if (!studentData) {
+                    throw new Error('Data peserta tidak ditemukan. Pastikan asal sekolah dan NISN sudah tepat.');
+                }
+
+                // 2. Format tanggal lokal hari ini (YYYY-MM-DD)
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const todayDateStr = `${year}-${month}-${day}`;
+
+                // 3. Ambil jadwal sekolah dari tabel school_schedules untuk hari ini
+                const { data: schedules, error: schedErr } = await supabaseClient
+                    .from('school_schedules')
+                    .select('*')
+                    .eq('npsn', npsn)
+                    .eq('exam_date', todayDateStr);
+
+                if (schedErr) throw new Error(`Gagal membaca jadwal: ${schedErr.message}`);
+
+                if (!schedules || schedules.length === 0) {
+                    throw new Error(`Tidak ada jadwal ujian untuk sekolah Anda pada hari ini (${todayDateStr}).`);
+                }
+
+                // 4. Cari sesi aktif
+                const activeSlot = schedules.find(s => isCurrentTimeInSlot(s.exam_time));
+
+                if (!activeSlot) {
+                    const daftarSesi = schedules.map(s => s.exam_time).join(', ');
+                    throw new Error(`Belum masuk jam sesi ujian atau sesi telah selesai. Jadwal hari ini: ${daftarSesi}`);
+                }
+
+                // 5. Ambil data master sekolah
+                const schoolObj = schoolList.find(s => String(s.npsn) === String(npsn));
+                currentStudent = {
+                    ...studentData,
+                    school_name: schoolObj ? schoolObj.school_name : npsn,
+                    exam_token: (schoolObj && schoolObj.exam_token) ? schoolObj.exam_token.trim().toUpperCase() : 'TKASMP',
+                    active_schedule_text: `${activeSlot.exam_date} | ${activeSlot.exam_time}`
+                };
+
+                if (rememberMe) {
+                    localStorage.setItem('to_tka_npsn', npsn);
+                    localStorage.setItem('to_tka_nisn', nisn);
+                    localStorage.setItem('to_tka_school_name', currentStudent.school_name);
+                } else {
+                    localStorage.removeItem('to_tka_npsn');
+                    localStorage.removeItem('to_tka_nisn');
+                    localStorage.removeItem('to_tka_school_name');
+                }
+
+                // 6. Tampilkan Identitas & Jadwal Aktif
+                document.getElementById('conf-student-name').innerText = currentStudent.student_name;
+                document.getElementById('conf-student-nisn').innerText = currentStudent.nisn;
+                document.getElementById('conf-school-name').innerText = currentStudent.school_name;
+                document.getElementById('conf-exam-schedule').innerText = currentStudent.active_schedule_text;
+
+                document.getElementById('screen-login').classList.add('hidden');
+                document.getElementById('screen-confirm').classList.remove('hidden');
+
+            } catch (err) {
+                errBox.innerText = err.message;
+                errBox.classList.remove('hidden');
+            } finally {
+                btnSpinner.classList.add('hidden');
+                btnText.innerText = 'Verifikasi Identitas';
+            }
         }
 
-        // 4. Cari sesi yang jamnya sedang aktif saat ini
-        const activeSlot = schedules.find(s => isCurrentTimeInSlot(s.exam_time));
-
-        if (!activeSlot) {
-            // Jika ada jadwal hari ini tapi jamnya belum mulai / sudah lewat
-            const daftarSesi = schedules.map(s => s.exam_time).join(', ');
-            throw new Error(`Belum masuk jam sesi ujian atau sesi telah selesai. Jadwal sesi hari ini: ${daftarSesi}`);
-        }
-
-        // 5. Ambil data master sekolah & exam_token
-        const schoolObj = schoolList.find(s => s.npsn === npsn);
-        currentStudent = {
-            ...studentData,
-            school_name: schoolObj ? schoolObj.school_name : npsn,
-            exam_token: (schoolObj && schoolObj.exam_token) ? schoolObj.exam_token.trim().toUpperCase() : 'TKASMP',
-            active_schedule_text: `${activeSlot.exam_date} | ${activeSlot.exam_time}`
-        };
-
-        // Simpan ke storage jika dicentang
-        if (rememberMe) {
-            localStorage.setItem('to_tka_npsn', npsn);
-            localStorage.setItem('to_tka_nisn', nisn);
-            localStorage.setItem('to_tka_school_name', currentStudent.school_name);
-        } else {
-            localStorage.removeItem('to_tka_npsn');
-            localStorage.removeItem('to_tka_nisn');
-            localStorage.removeItem('to_tka_school_name');
-        }
-
-        // 6. Tampilkan Identitas & Jadwal Aktif di Modal / Layar Konfirmasi
-        document.getElementById('conf-student-name').innerText = currentStudent.student_name;
-        document.getElementById('conf-student-nisn').innerText = currentStudent.nisn;
-        document.getElementById('conf-school-name').innerText = currentStudent.school_name;
-        document.getElementById('conf-exam-schedule').innerText = currentStudent.active_schedule_text;
-
-        document.getElementById('screen-login').classList.add('hidden');
-        document.getElementById('screen-confirm').classList.remove('hidden');
-
-    } catch (err) {
-        errBox.innerText = err.message;
-        errBox.classList.remove('hidden');
-    } finally {
-        btnSpinner.classList.add('hidden');
-        btnText.innerText = 'Verifikasi Identitas';
-    }
-}
-        // Batal / Kembali ke Layar Login Utama
         function cancelToLogin() {
             currentStudent = null;
             document.getElementById('inp-token').value = '';
@@ -902,7 +881,7 @@ async function handleStudentLogin() {
             document.getElementById('screen-login').classList.remove('hidden');
         }
 
-        // --- 6. TAHAP 2: VALIDASI TOKEN SECARA CLIENT-SIDE (ANTI SERVER DOWN) ---
+        // --- 6. TAHAP 2: VALIDASI TOKEN & MULAI UJIAN ---
         async function validateTokenAndStartExam() {
             const inputToken = document.getElementById('inp-token').value.trim().toUpperCase();
             const tokenErr = document.getElementById('token-error');
@@ -914,7 +893,6 @@ async function handleStudentLogin() {
                 return;
             }
 
-            // Validasi lokal instan (0 beban ke database server)
             if (inputToken !== currentStudent.exam_token) {
                 tokenErr.innerText = 'Token ujian tidak valid atau belum dirilis untuk sesi ini!';
                 tokenErr.classList.remove('hidden');
@@ -922,14 +900,12 @@ async function handleStudentLogin() {
             }
 
             try {
-                // Muat bank soal (dapat di-cache oleh browser pengguna)
                 if (examQuestions.length === 0) {
                     const res = await fetch('./soal.json');
                     if (!res.ok) throw new Error('Gagal memuat berkas soal ujian.');
                     examQuestions = await res.json();
                 }
 
-                // Masuk ke Mode Layar Penuh & Layar Soal Ujian
                 document.getElementById('disp-s-name').innerText = currentStudent.student_name;
                 document.getElementById('disp-s-identity').innerText = `${currentStudent.school_name} | NISN: ${currentStudent.nisn}`;
 
@@ -941,6 +917,7 @@ async function handleStudentLogin() {
                 renderNav();
                 loadQ(0);
                 startTimer();
+                requestWakeLock();
 
             } catch (err) {
                 tokenErr.innerText = err.message;
@@ -957,6 +934,7 @@ async function handleStudentLogin() {
 
         function resumeExamFromWarning() {
             requestFullscreen();
+            requestWakeLock();
             document.getElementById('fs-warning').classList.add('hidden');
         }
 
@@ -1303,6 +1281,7 @@ async function handleStudentLogin() {
         async function finishExam() {
             examRunning = false;
             clearInterval(timerInterval);
+            releaseWakeLock();
             closeSubmitModal();
 
             if (document.exitFullscreen) {
@@ -1437,6 +1416,39 @@ async function handleStudentLogin() {
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
         }
+
+        // --- 14. SCREEN WAKE LOCK API ---
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    console.log('Screen Wake Lock berhasil diaktifkan.');
+
+                    wakeLock.addEventListener('release', () => {
+                        console.log('Screen Wake Lock dilepas.');
+                        wakeLock = null;
+                    });
+                } catch (err) {
+                    console.warn(`Gagal mengaktifkan Wake Lock: ${err.name}, ${err.message}`);
+                }
+            } else {
+                console.warn('Browser tidak mendukung Screen Wake Lock API.');
+            }
+        }
+
+        function releaseWakeLock() {
+            if (wakeLock !== null) {
+                wakeLock.release().then(() => {
+                    wakeLock = null;
+                });
+            }
+        }
+
+        document.addEventListener('visibilitychange', async () => {
+            if (wakeLock === null && document.visibilityState === 'visible' && examRunning) {
+                await requestWakeLock();
+            }
+        });
     </script>
 </body>
 </html>
