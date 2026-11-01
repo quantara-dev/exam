@@ -581,7 +581,7 @@
             try {
                 const { data, error } = await supabaseClient
                     .from('schools')
-                    .select('npsn, school_name, exam_token, exam_schedule')
+                    .select('npsn, school_name, exam_token')
                     .order('school_name', { ascending: true });
                 if (data) {
                     schoolList = data;
