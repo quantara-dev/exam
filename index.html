@@ -1003,6 +1003,7 @@
         function resumeExamFromWarning() {
             requestFullscreen();
             requestWakeLock();
+            stopViolationAlarm();
             document.getElementById('fs-warning').classList.add('hidden');
         }
 
@@ -1033,8 +1034,10 @@
             lastViolationTime = now;
             violations++;
             document.getElementById('violation-count').innerText = violations;
-        }
 
+            // Nyalakan sirine alarm berulang-ulang
+            startViolationAlarm();
+        }
         window.addEventListener('keydown', (e) => {
             if (examRunning) {
                 if (e.key === 'F5' || e.key === 'F12' || 
@@ -1357,6 +1360,7 @@
         async function finishExam() {
             examRunning = false;
             clearInterval(timerInterval);
+            stopViolationAlarm();
             releaseWakeLock();
             closeSubmitModal();
 
@@ -1533,6 +1537,69 @@
                 }
             }
         });
+
+        // --- VARIABEL & FUNGSI ALARM LOOPING ---
+let alarmInterval = null;
+let alarmAudioCtx = null;
+
+// Fungsi menyalakan alarm terus-menerus
+function startViolationAlarm() {
+    // Jika alarm sudah menyala, jangan buat tumpukan baru
+    if (alarmInterval !== null) return;
+
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        
+        if (!alarmAudioCtx) {
+            alarmAudioCtx = new AudioContext();
+        } else if (alarmAudioCtx.state === 'suspended') {
+            alarmAudioCtx.resume();
+        }
+
+        const triggerSirene = () => {
+            if (!alarmAudioCtx || alarmAudioCtx.state === 'closed') return;
+
+            // Buat osilator nada sirine peringatan (tit-tit dua nada)
+            const osc = alarmAudioCtx.createOscillator();
+            const gain = alarmAudioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            const now = alarmAudioCtx.currentTime;
+
+            // Frekuensi berganti-ganti (efek sirine darurat)
+            osc.frequency.setValueAtTime(800, now);
+            osc.frequency.linearRampToValueAtTime(1200, now + 0.2);
+
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+
+            osc.connect(gain);
+            gain.connect(alarmAudioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.35);
+        };
+
+        // Bunyikan langsung saat terdeteksi
+        triggerSirene();
+
+        // Ulangi bunyi setiap 450 milidetik (berbunyi tanpa henti)
+        alarmInterval = setInterval(triggerSirene, 450);
+
+    } catch (e) {
+        console.warn("Gagal membunyikan alarm:", e);
+    }
+}
+
+// Fungsi mematikan alarm
+function stopViolationAlarm() {
+    if (alarmInterval !== null) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+    }
+}
+        
     </script>
 </body>
 </html>
