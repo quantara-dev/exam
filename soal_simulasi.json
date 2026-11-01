@@ -306,7 +306,7 @@
       { "id": "opt-b", "text": "Rp4.200.000,00", "image": "" },
       { "id": "opt-c", "text": "Rp4.410.000,00", "image": "" },
       { "id": "opt-d", "text": "Rp4.620.000,00", "image": "" }
-    ]
+    ],
     "correctKey": 2,
     "correctKeys": [2],
     "catLabels": [],
